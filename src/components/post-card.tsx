@@ -1,3 +1,6 @@
+// src/components/post-card.tsx
+"use client";
+
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -12,13 +15,17 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { Post } from '@/lib/types';
 import { BookOpen, BrainCircuit, Heart, MessageCircle } from 'lucide-react';
+import { useTranslation } from '@/hooks/use-translation';
 
 type PostCardProps = {
   post: Post;
 };
 
 export default function PostCard({ post }: PostCardProps) {
+  const { t } = useTranslation();
   const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
+
+  const postType = post.type === 'method' ? t('post.type_method_short') : t('post.type_knowledge_short');
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
@@ -33,7 +40,7 @@ export default function PostCard({ post }: PostCardProps) {
           />
            <Badge variant="secondary" className="absolute top-2 right-2 flex items-center gap-1">
              <Icon className="h-3 w-3" />
-             {post.type === 'method' ? 'Method' : 'Knowledge'}
+             {postType}
            </Badge>
         </div>
       </Link>
@@ -73,7 +80,7 @@ export default function PostCard({ post }: PostCardProps) {
         </div>
         <Button size="sm" variant="ghost" asChild>
           <Link href={`/posts/${post.id}`}>
-            View
+            {t('post.view_button')}
           </Link>
         </Button>
       </CardFooter>

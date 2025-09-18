@@ -1,3 +1,4 @@
+// src/components/content-moderation-form.tsx
 "use client";
 
 import { useState } from "react";
@@ -32,6 +33,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent } from "./ui/card";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { submitPost } from "@/app/actions";
+import { useTranslation } from "@/hooks/use-translation";
 
 const formSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters."),
@@ -42,6 +44,7 @@ const formSchema = z.object({
 });
 
 export default function ContentModerationForm() {
+  const { t } = useTranslation();
   const [moderationResult, setModerationResult] =
     useState<ModerateContentOutput | null>(null);
   const [isChecking, setIsChecking] = useState(false);
@@ -75,8 +78,8 @@ export default function ContentModerationForm() {
     } catch (error) {
       console.error("Moderation failed:", error);
       toast({
-        title: "Error",
-        description: "Failed to check content. Please try again.",
+        title: t('share_form.toast.check_error.title'),
+        description: t('share_form.toast.check_error.description'),
         variant: "destructive",
       });
     } finally {
@@ -87,8 +90,8 @@ export default function ContentModerationForm() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     if (!moderationResult) {
       toast({
-        title: "Please check your content",
-        description: "You must check your content with our AI assistant before submitting.",
+        title: t('share_form.toast.not_checked.title'),
+        description: t('share_form.toast.not_checked.description'),
         variant: "destructive",
       });
       return;
@@ -98,15 +101,15 @@ export default function ContentModerationForm() {
     try {
       await submitPost(values);
       toast({
-        title: "Success!",
-        description: "Your post has been submitted successfully.",
+        title: t('share_form.toast.success.title'),
+        description: t('share_form.toast.success.description'),
       });
       form.reset();
       setModerationResult(null);
     } catch (error) {
       toast({
-        title: "Submission Failed",
-        description: "There was an error submitting your post. Please try again.",
+        title: t('share_form.toast.submit_error.title'),
+        description: t('share_form.toast.submit_error.description'),
         variant: "destructive",
       });
     } finally {
@@ -124,9 +127,9 @@ export default function ContentModerationForm() {
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Title</FormLabel>
+                  <FormLabel>{t('share_form.title_label')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Fun Ways to Teach Algebra" {...field} />
+                    <Input placeholder={t('share_form.title_placeholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -138,19 +141,19 @@ export default function ContentModerationForm() {
                 name="subject"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Subject</FormLabel>
+                    <FormLabel>{t('share_form.subject_label')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a subject" />
+                          <SelectValue placeholder={t('share_form.subject_placeholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="mathematics">Mathematics</SelectItem>
-                        <SelectItem value="science">Science</SelectItem>
-                        <SelectItem value="history">History</SelectItem>
-                        <SelectItem value="language">Language</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
+                        <SelectItem value="mathematics">{t('share_form.subjects.mathematics')}</SelectItem>
+                        <SelectItem value="science">{t('share_form.subjects.science')}</SelectItem>
+                        <SelectItem value="history">{t('share_form.subjects.history')}</SelectItem>
+                        <SelectItem value="language">{t('share_form.subjects.language')}</SelectItem>
+                        <SelectItem value="other">{t('share_form.subjects.other')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -162,19 +165,19 @@ export default function ContentModerationForm() {
                 name="gradeLevel"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Grade/Form</FormLabel>
+                    <FormLabel>{t('share_form.grade_label')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a level" />
+                          <SelectValue placeholder={t('share_form.grade_placeholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="form1">Form 1</SelectItem>
-                        <SelectItem value="form2">Form 2</SelectItem>
-                        <SelectItem value="form3">Form 3</SelectItem>
-                        <SelectItem value="form4">Form 4</SelectItem>
-                        <SelectItem value="form5">Form 5</SelectItem>
+                        <SelectItem value="form1">{t('share_form.grades.form1')}</SelectItem>
+                        <SelectItem value="form2">{t('share_form.grades.form2')}</SelectItem>
+                        <SelectItem value="form3">{t('share_form.grades.form3')}</SelectItem>
+                        <SelectItem value="form4">{t('share_form.grades.form4')}</SelectItem>
+                        <SelectItem value="form5">{t('share_form.grades.form5')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -186,16 +189,16 @@ export default function ContentModerationForm() {
                 name="type"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Content Type</FormLabel>
+                    <FormLabel>{t('share_form.type_label')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a type" />
+                          <SelectValue placeholder={t('share_form.type_placeholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="knowledge">Knowledge</SelectItem>
-                        <SelectItem value="method">Teaching Method</SelectItem>
+                        <SelectItem value="knowledge">{t('share_form.types.knowledge')}</SelectItem>
+                        <SelectItem value="method">{t('share_form.types.method')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -208,10 +211,10 @@ export default function ContentModerationForm() {
               name="content"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Content</FormLabel>
+                  <FormLabel>{t('share_form.content_label')}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Share your detailed knowledge or teaching method here..."
+                      placeholder={t('share_form.content_placeholder')}
                       className="min-h-[200px]"
                       {...field}
                     />
@@ -225,13 +228,13 @@ export default function ContentModerationForm() {
               <Alert variant={moderationResult.isSensitive || moderationResult.isIncorrect ? "destructive" : "default"}>
                 <AlertTriangle className="h-4 w-4" />
                 <AlertTitle>
-                  {moderationResult.isSensitive || moderationResult.isIncorrect ? "Potential Issues Found" : "Content Looks Good!"}
+                  {moderationResult.isSensitive || moderationResult.isIncorrect ? t('share_form.moderation.issues_title') : t('share_form.moderation.looks_good_title')}
                 </AlertTitle>
                 <AlertDescription>
-                  {moderationResult.isSensitive && <p><strong>Sensitive Content:</strong> {moderationResult.sensitiveReason}</p>}
-                  {moderationResult.isIncorrect && <p><strong>Potential Inaccuracy:</strong> {moderationResult.incorrectReason}</p>}
-                  {!moderationResult.isSensitive && !moderationResult.isIncorrect && <p>Our AI assistant didn't find any issues. You can now submit your post.</p>}
-                   {(moderationResult.isSensitive || moderationResult.isIncorrect) && <p className="mt-2 text-xs">Please review the feedback and edit your content. You can still submit, but reviewed content is prioritized.</p>}
+                  {moderationResult.isSensitive && <p><strong>{t('share_form.moderation.sensitive_label')}:</strong> {moderationResult.sensitiveReason}</p>}
+                  {moderationResult.isIncorrect && <p><strong>{t('share_form.moderation.inaccuracy_label')}:</strong> {moderationResult.incorrectReason}</p>}
+                  {!moderationResult.isSensitive && !moderationResult.isIncorrect && <p>{t('share_form.moderation.looks_good_description')}</p>}
+                   {(moderationResult.isSensitive || moderationResult.isIncorrect) && <p className="mt-2 text-xs">{t('share_form.moderation.review_feedback')}</p>}
                 </AlertDescription>
               </Alert>
             )}
@@ -249,7 +252,7 @@ export default function ContentModerationForm() {
                 ) : (
                   <Sparkles className="mr-2 h-4 w-4" />
                 )}
-                Check Content
+                {t('share_form.check_content_button')}
               </Button>
               <Button
                 type="submit"
@@ -257,7 +260,7 @@ export default function ContentModerationForm() {
                 className="w-full sm:w-auto"
               >
                  {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Submit Post
+                {t('share_form.submit_post_button')}
               </Button>
             </div>
           </form>

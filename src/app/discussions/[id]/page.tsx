@@ -1,3 +1,6 @@
+// src/app/discussions/[id]/page.tsx
+"use client";
+
 import { dummyDiscussions } from '@/lib/dummy-data';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -7,8 +10,10 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { ChevronLeft } from 'lucide-react';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
+  const { t } = useTranslation();
   const discussion = dummyDiscussions.find((d) => d.id === params.id);
 
   if (!discussion) {
@@ -21,7 +26,7 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
         <Button variant="ghost" asChild>
           <Link href="/discussions">
             <ChevronLeft className="mr-2 h-4 w-4" />
-            Back to all discussions
+            {t('discussion_detail.back_button')}
           </Link>
         </Button>
       </div>
@@ -33,13 +38,13 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
             {discussion.title}
           </h1>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>Started by</span>
+            <span>{t('discussion_detail.started_by')}</span>
             <Avatar className="h-6 w-6">
               <AvatarImage src={discussion.author.avatarUrl} alt={discussion.author.name} />
               <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <span className="font-medium text-foreground">{discussion.author.name}</span>
-            <span>on {discussion.createdAt}</span>
+            <span>{t('discussion_detail.on')} {discussion.createdAt}</span>
           </div>
         </header>
         
@@ -68,16 +73,16 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
         <Separator />
 
         <div className="pt-6">
-            <h3 className="text-xl font-semibold mb-4">Post a reply</h3>
+            <h3 className="text-xl font-semibold mb-4">{t('discussion_detail.post_reply_title')}</h3>
             <div className="flex gap-4">
             <Avatar>
                 <AvatarImage src="https://picsum.photos/seed/currentUser/200/200" alt="Current User" />
                 <AvatarFallback>U</AvatarFallback>
             </Avatar>
             <div className="flex-1 space-y-2">
-                <Textarea placeholder="Write your reply..." className="min-h-[120px]" />
+                <Textarea placeholder={t('discussion_detail.reply_placeholder')} className="min-h-[120px]" />
                 <div className="flex justify-end">
-                <Button>Post Reply</Button>
+                <Button>{t('discussion_detail.post_reply_button')}</Button>
                 </div>
             </div>
             </div>

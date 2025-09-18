@@ -1,15 +1,19 @@
+// src/components/discussion-card.tsx
+"use client";
+
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { type Discussion } from "@/lib/types";
 import { MessageSquare } from "lucide-react";
+import { useTranslation } from "@/hooks/use-translation";
 
 type DiscussionCardProps = {
   discussion: Discussion;
 };
 
 export default function DiscussionCard({ discussion }: DiscussionCardProps) {
+  const { t } = useTranslation();
   return (
     <Card className="hover:border-primary/50 transition-colors">
       <CardContent className="p-4 grid grid-cols-12 gap-4 items-center">
@@ -28,15 +32,15 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
               <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <span className="font-medium text-foreground">{discussion.author.name}</span>
-            <span>started {discussion.createdAt}</span>
+            <span>{t('discussion_card.started')} {discussion.createdAt}</span>
           </div>
         </div>
         <div className="col-span-6 md:col-span-1 text-center">
           <div className="font-bold text-lg">{discussion.messageCount}</div>
-          <div className="text-sm text-muted-foreground">replies</div>
+          <div className="text-sm text-muted-foreground">{t('discussion_card.replies')}</div>
         </div>
         <div className="col-span-6 md:col-span-2 text-sm text-muted-foreground text-right">
-            <div>Last activity</div>
+            <div>{t('discussion_card.last_activity')}</div>
             <div>{discussion.lastActivity}</div>
         </div>
       </CardContent>

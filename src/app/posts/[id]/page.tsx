@@ -1,3 +1,6 @@
+// src/app/posts/[id]/page.tsx
+"use client";
+
 import { dummyPosts } from '@/lib/dummy-data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -6,8 +9,10 @@ import { Badge } from '@/components/ui/badge';
 import { BookOpen, BrainCircuit } from 'lucide-react';
 import CommentSection from '@/components/comment-section';
 import { Separator } from '@/components/ui/separator';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function PostDetailPage({ params }: { params: { id: string } }) {
+  const { t } = useTranslation();
   const post = dummyPosts.find((p) => p.id === params.id);
 
   if (!post) {
@@ -15,6 +20,7 @@ export default function PostDetailPage({ params }: { params: { id: string } }) {
   }
 
   const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
+  const postType = post.type === 'method' ? t('post.type_method') : t('post.type_knowledge');
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
@@ -23,7 +29,7 @@ export default function PostDetailPage({ params }: { params: { id: string } }) {
           <div className="flex items-center gap-2">
             <Badge variant="secondary" className="flex items-center gap-2">
               <Icon className="h-4 w-4" />
-              <span>{post.type === 'method' ? 'Teaching Method' : 'Knowledge'}</span>
+              <span>{postType}</span>
             </Badge>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight text-primary">

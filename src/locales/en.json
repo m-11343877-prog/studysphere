@@ -14,6 +14,177 @@
             "logout": "Logout"
         }
     },
+    "home": {
+        "title": "Explore Collective Wisdom",
+        "description": "Discover innovative teaching methods and a wealth of knowledge shared by educators and students from across Malaysia.",
+        "search_placeholder": "Search by keywords, subjects, or grade levels...",
+        "filters_button": "Filters",
+        "tabs": {
+            "all": "All",
+            "methods": "Teaching Methods",
+            "knowledge": "Knowledge Base"
+        }
+    },
+    "post": {
+        "type_method": "Teaching Method",
+        "type_knowledge": "Knowledge",
+        "type_method_short": "Method",
+        "type_knowledge_short": "Knowledge",
+        "view_button": "View"
+    },
+    "comments": {
+        "discussion_title": "Discussion",
+        "join_conversation_title": "Join the conversation",
+        "placeholder": "Write a comment...",
+        "post_button": "Post Comment"
+    },
+    "discussions": {
+        "title": "Community Discussions",
+        "description": "Connect with peers, ask questions, and share your thoughts on various topics.",
+        "search_placeholder": "Search discussions...",
+        "filter_placeholder": "Filter by category",
+        "new_discussion_button": "New Discussion",
+        "category_all": "All Categories",
+        "category_spm_prep": "SPM Prep",
+        "category_resource_sharing": "Resource Sharing",
+        "category_activities_events": "Activities & Events",
+        "category_general": "General",
+        "no_discussions_title": "No discussions yet",
+        "no_discussions_description": "Be the first to start a conversation!"
+    },
+    "discussion_card": {
+        "started": "started",
+        "replies": "replies",
+        "last_activity": "Last activity"
+    },
+    "discussion_detail": {
+        "back_button": "Back to all discussions",
+        "started_by": "Started by",
+        "on": "on",
+        "post_reply_title": "Post a reply",
+        "reply_placeholder": "Write your reply...",
+        "post_reply_button": "Post Reply"
+    },
+    "new_discussion": {
+        "cancel_button": "Cancel",
+        "title": "Start a New Discussion",
+        "description": "Share your question or topic with the community.",
+        "discussion_title_label": "Discussion Title",
+        "discussion_title_placeholder": "e.g., How to prepare for the SPM English exam?",
+        "category_label": "Category",
+        "category_placeholder": "Select a category",
+        "message_label": "Your Message",
+        "message_placeholder": "Write your message here. You can include details, context, or ask specific questions.",
+        "start_button": "Start Discussion"
+    },
+    "login": {
+        "title": "Welcome Back!",
+        "description": "Enter your credentials to access your account",
+        "email_label": "Email",
+        "password_label": "Password",
+        "forgot_password": "Forgot your password?",
+        "login_button": "Login",
+        "no_account": "Don't have an account?",
+        "signup_link": "Sign up"
+    },
+    "signup": {
+        "title": "Join the Community",
+        "description": "Choose your role to get started",
+        "student": {
+            "tab": "I'm a Student",
+            "email_label": "MOE Email",
+            "email_description": "Please use your official Malaysian Ministry of Education email.",
+            "create_account_button": "Create Student Account"
+        },
+        "teacher": {
+            "tab": "I'm a Teacher",
+            "email_label": "Email",
+            "school_name_label": "School Name",
+            "proof_label": "Proof of Employment",
+            "proof_placeholder": "Upload a document...",
+            "proof_description": "Please upload a document for verification (e.g., offer letter). Your account will be pending approval for up to 30 days.",
+            "create_account_button": "Create Teacher Account"
+        },
+        "full_name_label": "Full Name",
+        "password_label": "Password",
+        "already_have_account": "Already have an account?",
+        "login_link": "Log in"
+    },
+    "profile": {
+        "edit_profile_button": "Edit Profile",
+        "about_me_title": "About Me",
+        "about_me_content": "Passionate Science teacher from SMK Taman Indah. Focused on making learning interactive and fun. Always looking for new ways to engage students.",
+        "interests_title": "Interests & Expertise",
+        "interest_gamification": "Gamification",
+        "interest_active_learning": "Active Learning",
+        "interest_biology": "Biology",
+        "interest_chemistry": "Chemistry",
+        "interest_edtech": "EdTech",
+        "my_contributions_title": "My Contributions",
+        "no_contributions": "You haven't made any contributions yet."
+    },
+    "share": {
+        "title": "Share Your Insight",
+        "description": "Contribute a new teaching method or piece of knowledge to the community. Our AI assistant will help review your content for clarity and safety."
+    },
+    "share_form": {
+        "title_label": "Title",
+        "title_placeholder": "e.g., Fun Ways to Teach Algebra",
+        "subject_label": "Subject",
+        "subject_placeholder": "Select a subject",
+        "subjects": {
+            "mathematics": "Mathematics",
+            "science": "Science",
+            "history": "History",
+            "language": "Language",
+            "other": "Other"
+        },
+        "grade_label": "Grade/Form",
+        "grade_placeholder": "Select a level",
+        "grades": {
+            "form1": "Form 1",
+            "form2": "Form 2",
+            "form3": "Form 3",
+            "form4": "Form 4",
+            "form5": "Form 5"
+        },
+        "type_label": "Content Type",
+        "type_placeholder": "Select a type",
+        "types": {
+            "knowledge": "Knowledge",
+            "method": "Teaching Method"
+        },
+        "content_label": "Content",
+        "content_placeholder": "Share your detailed knowledge or teaching method here...",
+        "check_content_button": "Check Content",
+        "submit_post_button": "Submit Post",
+        "moderation": {
+            "issues_title": "Potential Issues Found",
+            "looks_good_title": "Content Looks Good!",
+            "sensitive_label": "Sensitive Content",
+            "inaccuracy_label": "Potential Inaccuracy",
+            "looks_good_description": "Our AI assistant didn't find any issues. You can now submit your post.",
+            "review_feedback": "Please review the feedback and edit your content. You can still submit, but reviewed content is prioritized."
+        },
+        "toast": {
+            "check_error": {
+                "title": "Error",
+                "description": "Failed to check content. Please try again."
+            },
+            "not_checked": {
+                "title": "Please check your content",
+                "description": "You must check your content with our AI assistant before submitting."
+            },
+            "success": {
+                "title": "Success!",
+                "description": "Your post has been submitted successfully."
+            },
+            "submit_error": {
+                "title": "Submission Failed",
+                "description": "There was an error submitting your post. Please try again."
+            }
+        }
+    },
     "settings": {
         "title": "Settings",
         "description": "Manage your account and site settings.",

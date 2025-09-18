@@ -1,17 +1,23 @@
+// src/components/comment-section.tsx
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { type Comment } from "@/lib/types";
+import { useTranslation } from "@/hooks/use-translation";
 
 type CommentSectionProps = {
     comments: Comment[];
 };
 
 export default function CommentSection({ comments }: CommentSectionProps) {
+  const { t } = useTranslation();
+
   return (
     <section className="space-y-6">
       <h2 className="text-2xl font-bold font-headline">
-        Discussion ({comments.length})
+        {t('comments.discussion_title')} ({comments.length})
       </h2>
       <div className="space-y-6">
         {comments.map((comment) => (
@@ -31,16 +37,16 @@ export default function CommentSection({ comments }: CommentSectionProps) {
         ))}
       </div>
       <div className="pt-6">
-        <h3 className="text-lg font-semibold mb-2">Join the conversation</h3>
+        <h3 className="text-lg font-semibold mb-2">{t('comments.join_conversation_title')}</h3>
         <div className="flex gap-4">
           <Avatar>
             <AvatarImage src="https://picsum.photos/seed/currentUser/200/200" alt="Current User" />
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
           <div className="flex-1 space-y-2">
-            <Textarea placeholder="Write a comment..." />
+            <Textarea placeholder={t('comments.placeholder')} />
             <div className="flex justify-end">
-              <Button>Post Comment</Button>
+              <Button>{t('comments.post_button')}</Button>
             </div>
           </div>
         </div>

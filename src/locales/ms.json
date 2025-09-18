@@ -14,6 +14,177 @@
             "logout": "Log Keluar"
         }
     },
+    "home": {
+        "title": "Terokai Kebijaksanaan Kolektif",
+        "description": "Temui kaedah pengajaran inovatif dan pelbagai ilmu yang dikongsi oleh para pendidik dan pelajar dari seluruh Malaysia.",
+        "search_placeholder": "Cari mengikut kata kunci, subjek, atau tahap gred...",
+        "filters_button": "Penapis",
+        "tabs": {
+            "all": "Semua",
+            "methods": "Kaedah Pengajaran",
+            "knowledge": "Pangkalan Ilmu"
+        }
+    },
+    "post": {
+        "type_method": "Kaedah Pengajaran",
+        "type_knowledge": "Ilmu",
+        "type_method_short": "Kaedah",
+        "type_knowledge_short": "Ilmu",
+        "view_button": "Lihat"
+    },
+    "comments": {
+        "discussion_title": "Perbincangan",
+        "join_conversation_title": "Sertai perbualan",
+        "placeholder": "Tulis komen...",
+        "post_button": "Hantar Komen"
+    },
+    "discussions": {
+        "title": "Perbincangan Komuniti",
+        "description": "Berhubung dengan rakan sebaya, ajukan soalan, dan kongsi pandangan anda mengenai pelbagai topik.",
+        "search_placeholder": "Cari perbincangan...",
+        "filter_placeholder": "Tapis mengikut kategori",
+        "new_discussion_button": "Perbincangan Baharu",
+        "category_all": "Semua Kategori",
+        "category_spm_prep": "Persediaan SPM",
+        "category_resource_sharing": "Perkongsian Sumber",
+        "category_activities_events": "Aktiviti & Acara",
+        "category_general": "Umum",
+        "no_discussions_title": "Belum ada perbincangan",
+        "no_discussions_description": "Jadilah yang pertama memulakan perbualan!"
+    },
+    "discussion_card": {
+        "started": "dimulakan",
+        "replies": "balasan",
+        "last_activity": "Aktiviti terakhir"
+    },
+    "discussion_detail": {
+        "back_button": "Kembali ke semua perbincangan",
+        "started_by": "Dimulakan oleh",
+        "on": "pada",
+        "post_reply_title": "Hantar balasan",
+        "reply_placeholder": "Tulis balasan anda...",
+        "post_reply_button": "Hantar Balasan"
+    },
+    "new_discussion": {
+        "cancel_button": "Batal",
+        "title": "Mulakan Perbincangan Baharu",
+        "description": "Kongsi soalan atau topik anda dengan komuniti.",
+        "discussion_title_label": "Tajuk Perbincangan",
+        "discussion_title_placeholder": "Cth., Bagaimana untuk bersedia untuk peperiksaan Bahasa Inggeris SPM?",
+        "category_label": "Kategori",
+        "category_placeholder": "Pilih kategori",
+        "message_label": "Mesej Anda",
+        "message_placeholder": "Tulis mesej anda di sini. Anda boleh memasukkan butiran, konteks, atau bertanya soalan khusus.",
+        "start_button": "Mulakan Perbincangan"
+    },
+    "login": {
+        "title": "Selamat Kembali!",
+        "description": "Masukkan kelayakan anda untuk mengakses akaun anda",
+        "email_label": "E-mel",
+        "password_label": "Kata Laluan",
+        "forgot_password": "Lupa kata laluan anda?",
+        "login_button": "Log Masuk",
+        "no_account": "Tiada akaun?",
+        "signup_link": "Daftar"
+    },
+    "signup": {
+        "title": "Sertai Komuniti",
+        "description": "Pilih peranan anda untuk bermula",
+        "student": {
+            "tab": "Saya seorang Pelajar",
+            "email_label": "E-mel MOE",
+            "email_description": "Sila gunakan e-mel rasmi Kementerian Pendidikan Malaysia anda.",
+            "create_account_button": "Buat Akaun Pelajar"
+        },
+        "teacher": {
+            "tab": "Saya seorang Guru",
+            "email_label": "E-mel",
+            "school_name_label": "Nama Sekolah",
+            "proof_label": "Bukti Pekerjaan",
+            "proof_placeholder": "Muat naik dokumen...",
+            "proof_description": "Sila muat naik dokumen untuk pengesahan (cth., surat tawaran). Akaun anda akan menunggu kelulusan sehingga 30 hari.",
+            "create_account_button": "Buat Akaun Guru"
+        },
+        "full_name_label": "Nama Penuh",
+        "password_label": "Kata Laluan",
+        "already_have_account": "Sudah mempunyai akaun?",
+        "login_link": "Log masuk"
+    },
+    "profile": {
+        "edit_profile_button": "Sunting Profil",
+        "about_me_title": "Tentang Saya",
+        "about_me_content": "Guru Sains yang bersemangat dari SMK Taman Indah. Berfokus untuk menjadikan pembelajaran interaktif dan menyeronokkan. Sentiasa mencari cara baharu untuk melibatkan pelajar.",
+        "interests_title": "Minat & Kepakaran",
+        "interest_gamification": "Gamifikasi",
+        "interest_active_learning": "Pembelajaran Aktif",
+        "interest_biology": "Biologi",
+        "interest_chemistry": "Kimia",
+        "interest_edtech": "EdTech",
+        "my_contributions_title": "Sumbangan Saya",
+        "no_contributions": "Anda belum membuat sebarang sumbangan."
+    },
+    "share": {
+        "title": "Kongsi Wawasan Anda",
+        "description": "Sumbangkan kaedah pengajaran atau ilmu baharu kepada komuniti. Pembantu AI kami akan membantu menyemak kandungan anda untuk kejelasan dan keselamatan."
+    },
+    "share_form": {
+        "title_label": "Tajuk",
+        "title_placeholder": "Cth., Cara Seronok Mengajar Algebra",
+        "subject_label": "Subjek",
+        "subject_placeholder": "Pilih subjek",
+        "subjects": {
+            "mathematics": "Matematik",
+            "science": "Sains",
+            "history": "Sejarah",
+            "language": "Bahasa",
+            "other": "Lain-lain"
+        },
+        "grade_label": "Tingkatan/Darjah",
+        "grade_placeholder": "Pilih tahap",
+        "grades": {
+            "form1": "Tingkatan 1",
+            "form2": "Tingkatan 2",
+            "form3": "Tingkatan 3",
+            "form4": "Tingkatan 4",
+            "form5": "Tingkatan 5"
+        },
+        "type_label": "Jenis Kandungan",
+        "type_placeholder": "Pilih jenis",
+        "types": {
+            "knowledge": "Ilmu",
+            "method": "Kaedah Pengajaran"
+        },
+        "content_label": "Kandungan",
+        "content_placeholder": "Kongsi ilmu atau kaedah pengajaran terperinci anda di sini...",
+        "check_content_button": "Semak Kandungan",
+        "submit_post_button": "Hantar Catatan",
+        "moderation": {
+            "issues_title": "Isu Berpotensi Ditemui",
+            "looks_good_title": "Kandungan Nampak Baik!",
+            "sensitive_label": "Kandungan Sensitif",
+            "inaccuracy_label": "Potensi Ketidaktepatan",
+            "looks_good_description": "Pembantu AI kami tidak menemui sebarang isu. Anda kini boleh menghantar catatan anda.",
+            "review_feedback": "Sila semak maklum balas dan edit kandungan anda. Anda masih boleh menghantar, tetapi kandungan yang disemak diberi keutamaan."
+        },
+        "toast": {
+            "check_error": {
+                "title": "Ralat",
+                "description": "Gagal menyemak kandungan. Sila cuba lagi."
+            },
+            "not_checked": {
+                "title": "Sila semak kandungan anda",
+                "description": "Anda mesti menyemak kandungan anda dengan pembantu AI kami sebelum menghantar."
+            },
+            "success": {
+                "title": "Berjaya!",
+                "description": "Catatan anda telah berjaya dihantar."
+            },
+            "submit_error": {
+                "title": "Penghantaran Gagal",
+                "description": "Terdapat ralat semasa menghantar catatan anda. Sila cuba lagi."
+            }
+        }
+    },
     "settings": {
         "title": "Tetapan",
         "description": "Urus tetapan akaun dan laman web anda.",

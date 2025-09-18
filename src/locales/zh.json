@@ -14,6 +14,177 @@
             "logout": "登出"
         }
     },
+    "home": {
+        "title": "探索集体智慧",
+        "description": "发现马来西亚各地的教育工作者和学生分享的创新教学方法和丰富知识。",
+        "search_placeholder": "按关键字、科目或年级搜索...",
+        "filters_button": "筛选",
+        "tabs": {
+            "all": "全部",
+            "methods": "教学方法",
+            "knowledge": "知识库"
+        }
+    },
+    "post": {
+        "type_method": "教学方法",
+        "type_knowledge": "知识",
+        "type_method_short": "方法",
+        "type_knowledge_short": "知识",
+        "view_button": "查看"
+    },
+    "comments": {
+        "discussion_title": "讨论",
+        "join_conversation_title": "加入对话",
+        "placeholder": "写下你的评论...",
+        "post_button": "发表评论"
+    },
+    "discussions": {
+        "title": "社区讨论",
+        "description": "与同行联系，提出问题，并就各种主题分享您的想法。",
+        "search_placeholder": "搜索讨论...",
+        "filter_placeholder": "按类别筛选",
+        "new_discussion_button": "新讨论",
+        "category_all": "所有类别",
+        "category_spm_prep": "SPM 备考",
+        "category_resource_sharing": "资源共享",
+        "category_activities_events": "活动与事件",
+        "category_general": "综合",
+        "no_discussions_title": "暂无讨论",
+        "no_discussions_description": "成为第一个开始对话的人！"
+    },
+    "discussion_card": {
+        "started": "发起于",
+        "replies": "回复",
+        "last_activity": "最后活动"
+    },
+    "discussion_detail": {
+        "back_button": "返回所有讨论",
+        "started_by": "发起人",
+        "on": "于",
+        "post_reply_title": "发表回复",
+        "reply_placeholder": "写下你的回复...",
+        "post_reply_button": "发表回复"
+    },
+    "new_discussion": {
+        "cancel_button": "取消",
+        "title": "发起新讨论",
+        "description": "与社区分享您的问题或话题。",
+        "discussion_title_label": "讨论标题",
+        "discussion_title_placeholder": "例如，如何准备 SPM 英语考试？",
+        "category_label": "类别",
+        "category_placeholder": "选择一个类别",
+        "message_label": "您的留言",
+        "message_placeholder": "在此处写下您的留言。您可以包含详细信息、背景或提出具体问题。",
+        "start_button": "发起讨论"
+    },
+    "login": {
+        "title": "欢迎回来！",
+        "description": "输入您的凭据以访问您的帐户",
+        "email_label": "电子邮件",
+        "password_label": "密码",
+        "forgot_password": "忘记密码？",
+        "login_button": "登录",
+        "no_account": "没有帐户？",
+        "signup_link": "注册"
+    },
+    "signup": {
+        "title": "加入社区",
+        "description": "选择您的角色以开始",
+        "student": {
+            "tab": "我是一名学生",
+            "email_label": "MOE 电子邮件",
+            "email_description": "请使用您的马来西亚教育部官方电子邮件。",
+            "create_account_button": "创建学生帐户"
+        },
+        "teacher": {
+            "tab": "我是一名教师",
+            "email_label": "电子邮件",
+            "school_name_label": "学校名称",
+            "proof_label": "工作证明",
+            "proof_placeholder": "上传文件...",
+            "proof_description": "请上传文件以供验证（例如，录取通知书）。您的帐户将在 30 天内等待批准。",
+            "create_account_button": "创建教师帐户"
+        },
+        "full_name_label": "全名",
+        "password_label": "密码",
+        "already_have_account": "已有帐户？",
+        "login_link": "登录"
+    },
+    "profile": {
+        "edit_profile_button": "编辑个人资料",
+        "about_me_title": "关于我",
+        "about_me_content": "来自 SMK Taman Indah 的充满热情的科学老师。专注于让学习变得互动有趣。总是在寻找吸引学生的新方法。",
+        "interests_title": "兴趣与专长",
+        "interest_gamification": "游戏化",
+        "interest_active_learning": "主动学习",
+        "interest_biology": "生物学",
+        "interest_chemistry": "化学",
+        "interest_edtech": "教育技术",
+        "my_contributions_title": "我的贡献",
+        "no_contributions": "您还没有做出任何贡献。"
+    },
+    "share": {
+        "title": "分享您的见解",
+        "description": "向社区贡献一种新的教学方法或知识。我们的 AI 助手将帮助您审查内容的清晰度和安全性。"
+    },
+    "share_form": {
+        "title_label": "标题",
+        "title_placeholder": "例如，教授代数的有趣方法",
+        "subject_label": "科目",
+        "subject_placeholder": "选择一个科目",
+        "subjects": {
+            "mathematics": "数学",
+            "science": "科学",
+            "history": "历史",
+            "language": "语言",
+            "other": "其他"
+        },
+        "grade_label": "年级/中",
+        "grade_placeholder": "选择一个级别",
+        "grades": {
+            "form1": "中一",
+            "form2": "中二",
+            "form3": "中三",
+            "form4": "中四",
+            "form5": "中五"
+        },
+        "type_label": "内容类型",
+        "type_placeholder": "选择一种类型",
+        "types": {
+            "knowledge": "知识",
+            "method": "教学方法"
+        },
+        "content_label": "内容",
+        "content_placeholder": "在此分享您详细的知识或教学方法...",
+        "check_content_button": "检查内容",
+        "submit_post_button": "提交帖子",
+        "moderation": {
+            "issues_title": "发现潜在问题",
+            "looks_good_title": "内容看起来不错！",
+            "sensitive_label": "敏感内容",
+            "inaccuracy_label": "潜在不准确",
+            "looks_good_description": "我们的 AI 助手没有发现任何问题。您现在可以提交您的帖子了。",
+            "review_feedback": "请查看反馈并编辑您的内容。您仍然可以提交，但经过审核的内容会优先显示。"
+        },
+        "toast": {
+            "check_error": {
+                "title": "错误",
+                "description": "检查内容失败。请再试一次。"
+            },
+            "not_checked": {
+                "title": "请检查您的内容",
+                "description": "提交前，您必须使用我们的 AI 助手检查您的内容。"
+            },
+            "success": {
+                "title": "成功！",
+                "description": "您的帖子已成功提交。"
+            },
+            "submit_error": {
+                "title": "提交失败",
+                "description": "提交您的帖子时出错。请再试一次。"
+            }
+        }
+    },
     "settings": {
         "title": "设置",
         "description": "管理您的帐户和网站设置。",

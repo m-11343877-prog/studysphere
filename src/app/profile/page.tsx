@@ -1,3 +1,6 @@
+// src/app/profile/page.tsx
+"use client";
+
 import Image from "next/image";
 import {
   Card,
@@ -12,8 +15,10 @@ import { dummyUsers, dummyPosts } from "@/lib/dummy-data";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
 import { User, Edit } from "lucide-react";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function ProfilePage() {
+  const { t } = useTranslation();
   const user = dummyUsers[0]; // Mocking the logged-in user
   const userPosts = dummyPosts.filter(post => post.author.id === user.id);
 
@@ -43,7 +48,7 @@ export default function ProfilePage() {
             </div>
             <Button variant="outline">
               <Edit className="mr-2 h-4 w-4" />
-              Edit Profile
+              {t('profile.edit_profile_button')}
             </Button>
           </div>
         </CardContent>
@@ -53,27 +58,27 @@ export default function ProfilePage() {
         <div className="md:col-span-1 space-y-8">
             <Card>
                 <CardHeader>
-                    <CardTitle>About Me</CardTitle>
+                    <CardTitle>{t('profile.about_me_title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">Passionate Science teacher from SMK Taman Indah. Focused on making learning interactive and fun. Always looking for new ways to engage students.</p>
+                    <p className="text-muted-foreground">{t('profile.about_me_content')}</p>
                 </CardContent>
             </Card>
             <Card>
                 <CardHeader>
-                    <CardTitle>Interests & Expertise</CardTitle>
+                    <CardTitle>{t('profile.interests_title')}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-2">
-                    <Badge>Gamification</Badge>
-                    <Badge>Active Learning</Badge>
-                    <Badge>Biology</Badge>
-                    <Badge>Chemistry</Badge>
-                    <Badge>EdTech</Badge>
+                    <Badge>{t('profile.interest_gamification')}</Badge>
+                    <Badge>{t('profile.interest_active_learning')}</Badge>
+                    <Badge>{t('profile.interest_biology')}</Badge>
+                    <Badge>{t('profile.interest_chemistry')}</Badge>
+                    <Badge>{t('profile.interest_edtech')}</Badge>
                 </CardContent>
             </Card>
         </div>
         <div className="md:col-span-2">
-            <h2 className="text-2xl font-bold font-headline mb-4">My Contributions ({userPosts.length})</h2>
+            <h2 className="text-2xl font-bold font-headline mb-4">{t('profile.my_contributions_title')} ({userPosts.length})</h2>
             <Separator className="mb-6"/>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {userPosts.map(post => (
@@ -81,7 +86,7 @@ export default function ProfilePage() {
                 ))}
             </div>
             {userPosts.length === 0 && (
-                <p className="text-muted-foreground text-center py-8">You haven't made any contributions yet.</p>
+                <p className="text-muted-foreground text-center py-8">{t('profile.no_contributions')}</p>
             )}
         </div>
       </div>
