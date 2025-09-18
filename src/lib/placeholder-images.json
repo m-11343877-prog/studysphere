@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-1",
+      "description": "Avatar for user 1",
+      "imageUrl": "https://picsum.photos/seed/user1/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-2",
+      "description": "Avatar for user 2",
+      "imageUrl": "https://picsum.photos/seed/user2/200/200",
+      "imageHint": "person happy"
+    },
+    {
+      "id": "user-3",
+      "description": "Avatar for user 3",
+      "imageUrl": "https://picsum.photos/seed/user3/200/200",
+      "imageHint": "person professional"
+    },
+    {
+      "id": "user-4",
+      "description": "Avatar for user 4",
+      "imageUrl": "https://picsum.photos/seed/user4/200/200",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "post-1",
+      "description": "Image for post 1",
+      "imageUrl": "https://picsum.photos/seed/post1/600/400",
+      "imageHint": "classroom education"
+    },
+    {
+      "id": "post-2",
+      "description": "Image for post 2",
+      "imageUrl": "https://picsum.photos/seed/post2/600/400",
+      "imageHint": "science experiment"
+    },
+    {
+      "id": "post-3",
+      "description": "Image for post 3",
+      "imageUrl": "https://picsum.photos/seed/post3/600/400",
+      "imageHint": "library books"
+    },
+    {
+      "id": "post-4",
+      "description": "Image for post 4",
+      "imageUrl": "https://picsum.photos/seed/post4/600/400",
+      "imageHint": "students collaborating"
+    },
+    {
+      "id": "post-5",
+      "description": "Image for post 5",
+      "imageUrl": "https://picsum.photos/seed/post5/600/400",
+      "imageHint": "teacher presentation"
+    },
+    {
+      "id": "post-6",
+      "description": "Image for post 6",
+      "imageUrl": "https://picsum.photos/seed/post6/600/400",
+      "imageHint": "coding computer"
+    }
+  ]
 }

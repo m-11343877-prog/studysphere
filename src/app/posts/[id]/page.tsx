@@ -1,0 +1,70 @@
+import { dummyPosts } from '@/lib/dummy-data';
+import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { BookOpen, BrainCircuit } from 'lucide-react';
+import CommentSection from '@/components/comment-section';
+import { Separator } from '@/components/ui/separator';
+
+export default function PostDetailPage({ params }: { params: { id: string } }) {
+  const post = dummyPosts.find((p) => p.id === params.id);
+
+  if (!post) {
+    notFound();
+  }
+
+  const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
+
+  return (
+    <div className="container mx-auto max-w-4xl px-4 py-8">
+      <div className="space-y-6">
+        <header className="space-y-4">
+          <div className="flex items-center gap-2">
+            <Badge variant="secondary" className="flex items-center gap-2">
+              <Icon className="h-4 w-4" />
+              <span>{post.type === 'method' ? 'Teaching Method' : 'Knowledge'}</span>
+            </Badge>
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight text-primary">
+            {post.title}
+          </h1>
+          <div className="flex items-center gap-4 text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <Avatar className="h-10 w-10">
+                <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
+                <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <div>
+                <p className="font-semibold text-foreground">{post.author.name}</p>
+                <p className="text-sm">{post.createdAt}</p>
+              </div>
+            </div>
+            <div className="flex gap-2">
+                <Badge variant="outline">{post.subject}</Badge>
+                <Badge variant="outline">{post.gradeLevel}</Badge>
+            </div>
+          </div>
+        </header>
+        
+        <div className="relative h-64 md:h-96 w-full rounded-lg overflow-hidden shadow-lg">
+          <Image
+            src={post.imageUrl}
+            alt={post.title}
+            fill
+            className="object-cover"
+            data-ai-hint={post.imageHint}
+          />
+        </div>
+        
+        <article className="prose prose-lg max-w-none text-foreground leading-relaxed">
+          <p>{post.content}</p>
+        </article>
+        
+        <Separator />
+        
+        <CommentSection comments={post.comments} />
+      </div>
+    </div>
+  );
+}
