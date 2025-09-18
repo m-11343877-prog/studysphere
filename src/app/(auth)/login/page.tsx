@@ -30,10 +30,12 @@ export default function LoginPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
+    // This is a mock login, it will always succeed with any input
     const success = login(email);
     if (success) {
       router.push("/");
     } else {
+      // This part is currently unreachable with the mock login
       toast({
         title: "Login Failed",
         description: "Invalid credentials. Please try again.",
@@ -75,10 +77,12 @@ export default function LoginPage() {
               <Input 
                 id="password" 
                 type="password" 
-                required 
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
+               <p className="text-xs text-muted-foreground pt-1">
+                For this demo, any email and password will work.
+              </p>
             </div>
             <Button type="submit" className="w-full">
               {t('login.login_button')}
