@@ -1,3 +1,6 @@
+// src/components/layout/header.tsx
+"use client";
+
 import Link from 'next/link';
 import {
   Bell,
@@ -7,6 +10,7 @@ import {
   PlusCircle,
   Search,
   Settings,
+  User,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -22,9 +26,11 @@ import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Logo from './logo';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { useTranslation } from '@/hooks/use-translation';
 
 export default function Header() {
   const isLoggedIn = true; // Mock state
+  const { t } = useTranslation();
 
   return (
     <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-card px-4 md:px-6 z-50">
@@ -35,21 +41,21 @@ export default function Header() {
           className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
         >
           <Home className="h-5 w-5" />
-          Home
+          {t('header.home')}
         </Link>
          <Link
           href="/discussions"
           className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
         >
           <MessageSquare className="h-5 w-5" />
-          Discussions
+          {t('header.discussions')}
         </Link>
         <Link
           href="/share"
           className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
         >
           <PlusCircle className="h-5 w-5" />
-          Share
+          {t('header.share')}
         </Link>
       </nav>
       <Sheet>
@@ -64,15 +70,15 @@ export default function Header() {
             <Logo />
             <Link href="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <Home className="h-5 w-5" />
-              Home
+              {t('header.home')}
             </Link>
              <Link href="/discussions" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <MessageSquare className="h-5 w-5" />
-              Discussions
+              {t('header.discussions')}
             </Link>
             <Link href="/share" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <PlusCircle className="h-5 w-5" />
-              Share
+              {t('header.share')}
             </Link>
           </nav>
         </SheetContent>
@@ -83,7 +89,7 @@ export default function Header() {
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search..."
+              placeholder={t('header.search_placeholder')}
               className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
             />
           </div>
@@ -104,21 +110,21 @@ export default function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('header.user_menu.my_account')}</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem asChild><Link href="/profile">Profile</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/settings">Settings</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/profile" className="flex items-center gap-2"><User className="h-4 w-4" />{t('header.user_menu.profile')}</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/settings" className="flex items-center gap-2"><Settings className="h-4 w-4" />{t('header.user_menu.settings')}</Link></DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Logout</DropdownMenuItem>
+              <DropdownMenuItem>{t('header.user_menu.logout')}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
           <div className="flex items-center gap-2">
             <Button asChild variant="outline">
-                <Link href="/login">Login</Link>
+                <Link href="/login">{t('header.login')}</Link>
             </Button>
             <Button asChild>
-                <Link href="/signup">Sign Up</Link>
+                <Link href="/signup">{t('header.signup')}</Link>
             </Button>
           </div>
         )}

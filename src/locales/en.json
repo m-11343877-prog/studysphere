@@ -1,0 +1,45 @@
+
+{
+    "header": {
+        "home": "Home",
+        "discussions": "Discussions",
+        "share": "Share",
+        "search_placeholder": "Search...",
+        "login": "Login",
+        "signup": "Sign Up",
+        "user_menu": {
+            "my_account": "My Account",
+            "profile": "Profile",
+            "settings": "Settings",
+            "logout": "Logout"
+        }
+    },
+    "settings": {
+        "title": "Settings",
+        "description": "Manage your account and site settings.",
+        "save_button": "Save Preferences",
+        "general": {
+            "title": "General",
+            "description": "Update your language and notification preferences.",
+            "language": {
+                "label": "Language",
+                "description": "Set your preferred language for the user interface."
+            },
+            "email_notifications": {
+                "label": "Email Notifications",
+                "description": "Receive emails about new replies and important updates."
+            }
+        },
+        "appearance": {
+            "title": "Appearance",
+            "description": "Customize the look and feel of the application.",
+            "theme": {
+                "label": "Theme",
+                "description": "Choose between light and dark mode.",
+                "light": "Light",
+                "dark": "Dark",
+                "system": "System"
+            }
+        }
+    }
+}

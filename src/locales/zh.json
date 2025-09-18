@@ -1,0 +1,45 @@
+
+{
+    "header": {
+        "home": "首页",
+        "discussions": "讨论区",
+        "share": "分享",
+        "search_placeholder": "搜索...",
+        "login": "登录",
+        "signup": "注册",
+        "user_menu": {
+            "my_account": "我的账户",
+            "profile": "个人资料",
+            "settings": "设置",
+            "logout": "登出"
+        }
+    },
+    "settings": {
+        "title": "设置",
+        "description": "管理您的帐户和网站设置。",
+        "save_button": "保存偏好",
+        "general": {
+            "title": "通用",
+            "description": "更新您的语言和通知偏好。",
+            "language": {
+                "label": "语言",
+                "description": "为用户界面设置您的首选语言。"
+            },
+            "email_notifications": {
+                "label": "电子邮件通知",
+                "description": "接收有关新回复和重要更新的电子邮件。"
+            }
+        },
+        "appearance": {
+            "title": "外观",
+            "description": "自定义应用程序的外观和感觉。",
+            "theme": {
+                "label": "主题",
+                "description": "在浅色和深色模式之间选择。",
+                "light": "浅色",
+                "dark": "深色",
+                "system": "系统"
+            }
+        }
+    }
+}

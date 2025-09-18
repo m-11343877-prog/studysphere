@@ -1,0 +1,45 @@
+
+{
+    "header": {
+        "home": "Laman Utama",
+        "discussions": "Perbincangan",
+        "share": "Kongsi",
+        "search_placeholder": "Cari...",
+        "login": "Log Masuk",
+        "signup": "Daftar",
+        "user_menu": {
+            "my_account": "Akaun Saya",
+            "profile": "Profil",
+            "settings": "Tetapan",
+            "logout": "Log Keluar"
+        }
+    },
+    "settings": {
+        "title": "Tetapan",
+        "description": "Urus tetapan akaun dan laman web anda.",
+        "save_button": "Simpan Pilihan",
+        "general": {
+            "title": "Am",
+            "description": "Kemas kini pilihan bahasa dan pemberitahuan anda.",
+            "language": {
+                "label": "Bahasa",
+                "description": "Tetapkan bahasa pilihan anda untuk antara muka pengguna."
+            },
+            "email_notifications": {
+                "label": "Pemberitahuan E-mel",
+                "description": "Terima e-mel mengenai balasan baharu dan kemas kini penting."
+            }
+        },
+        "appearance": {
+            "title": "Penampilan",
+            "description": "Sesuaikan rupa dan rasa aplikasi.",
+            "theme": {
+                "label": "Tema",
+                "description": "Pilih antara mod cerah dan gelap.",
+                "light": "Cerah",
+                "dark": "Gelap",
+                "system": "Sistem"
+            }
+        }
+    }
+}
