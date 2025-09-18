@@ -1,6 +1,7 @@
 // src/app/posts/[id]/page.tsx
 "use client";
 
+import * as React from 'react';
 import { dummyPosts } from '@/lib/dummy-data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -11,7 +12,8 @@ import CommentSection from '@/components/comment-section';
 import { Separator } from '@/components/ui/separator';
 import { useTranslation } from '@/hooks/use-translation';
 
-export default function PostDetailPage({ params }: { params: { id: string } }) {
+export default function PostDetailPage({ params: paramsProp }: { params: { id: string } }) {
+  const params = React.use(paramsProp as any) as { id: string };
   const { t } = useTranslation();
   const post = dummyPosts.find((p) => p.id === params.id);
 
