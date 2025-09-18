@@ -26,3 +26,21 @@ export type Post = {
   imageUrl: string;
   imageHint: string;
 };
+
+export type DiscussionMessage = {
+  id: string;
+  author: User;
+  createdAt: string;
+  text: string;
+};
+
+export type Discussion = {
+  id: string;
+  title: string;
+  author: User;
+  createdAt: string;
+  lastActivity: string;
+  messageCount: number;
+  messages: DiscussionMessage[];
+  category: string;
+};

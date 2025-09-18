@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { type Discussion } from "@/lib/types";
+import { MessageSquare } from "lucide-react";
+
+type DiscussionCardProps = {
+  discussion: Discussion;
+};
+
+export default function DiscussionCard({ discussion }: DiscussionCardProps) {
+  return (
+    <Card className="hover:border-primary/50 transition-colors">
+      <CardContent className="p-4 grid grid-cols-12 gap-4 items-center">
+        <div className="col-span-1 text-center hidden md:block">
+          <MessageSquare className="h-8 w-8 mx-auto text-primary" />
+        </div>
+        <div className="col-span-12 md:col-span-8">
+          <Link href={`/discussions/${discussion.id}`}>
+            <h3 className="font-semibold text-lg hover:text-primary transition-colors">
+              {discussion.title}
+            </h3>
+          </Link>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
+             <Avatar className="h-6 w-6">
+              <AvatarImage src={discussion.author.avatarUrl} alt={discussion.author.name} />
+              <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <span className="font-medium text-foreground">{discussion.author.name}</span>
+            <span>started {discussion.createdAt}</span>
+          </div>
+        </div>
+        <div className="col-span-6 md:col-span-1 text-center">
+          <div className="font-bold text-lg">{discussion.messageCount}</div>
+          <div className="text-sm text-muted-foreground">replies</div>
+        </div>
+        <div className="col-span-6 md:col-span-2 text-sm text-muted-foreground text-right">
+            <div>Last activity</div>
+            <div>{discussion.lastActivity}</div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

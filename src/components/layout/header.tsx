@@ -3,9 +3,9 @@ import {
   Bell,
   Home,
   Menu,
+  MessageSquare,
   PlusCircle,
   Search,
-  UserCircle,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -36,6 +36,13 @@ export default function Header() {
           <Home className="h-5 w-5" />
           Home
         </Link>
+         <Link
+          href="/discussions"
+          className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <MessageSquare className="h-5 w-5" />
+          Discussions
+        </Link>
         <Link
           href="/share"
           className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
@@ -57,6 +64,10 @@ export default function Header() {
             <Link href="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <Home className="h-5 w-5" />
               Home
+            </Link>
+             <Link href="/discussions" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+              <MessageSquare className="h-5 w-5" />
+              Discussions
             </Link>
             <Link href="/share" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <PlusCircle className="h-5 w-5" />

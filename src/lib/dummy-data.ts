@@ -1,4 +1,4 @@
-import type { User, Post, Comment } from './types';
+import type { User, Post, Comment, Discussion, DiscussionMessage } from './types';
 
 export const dummyUsers: User[] = [
   { id: 'user-1', name: 'Ahmad Farid', avatarUrl: 'https://picsum.photos/seed/user1/200/200', role: 'teacher' },
@@ -97,4 +97,43 @@ export const dummyPosts: Post[] = [
     imageUrl: 'https://picsum.photos/seed/post6/600/400',
     imageHint: 'plant leaf'
   },
+];
+
+const dummyDiscussionMessages: DiscussionMessage[] = [
+    { id: 'msg-1', author: dummyUsers[1], createdAt: '3 hours ago', text: 'I\'m having trouble with question 5 on the latest SPM practice paper. Can anyone help explain the best way to approach it?'},
+    { id: 'msg-2', author: dummyUsers[0], createdAt: '2 hours ago', text: 'Sure! For question 5, you need to apply the concept of kinematics. Remember the SUVAT equations? Start by listing what you know (s, u, v, a, t).'},
+    { id: 'msg-3', author: dummyUsers[1], createdAt: '1 hour ago', text: 'Oh, right! I forgot about `v^2 = u^2 + 2as`. That makes so much more sense now. Thanks, Cikgu Ahmad!'},
+];
+
+export const dummyDiscussions: Discussion[] = [
+    {
+        id: 'discussion-1',
+        title: 'Tips for SPM Physics Paper 2',
+        author: dummyUsers[1],
+        createdAt: '1 day ago',
+        lastActivity: '1 hour ago',
+        messageCount: 3,
+        messages: dummyDiscussionMessages,
+        category: 'SPM Prep'
+    },
+    {
+        id: 'discussion-2',
+        title: 'Best resources for learning Additional Mathematics?',
+        author: dummyUsers[3],
+        createdAt: '3 days ago',
+        lastActivity: '1 day ago',
+        messageCount: 5,
+        messages: [],
+        category: 'Resource Sharing'
+    },
+     {
+        id: 'discussion-3',
+        title: 'Ideas for National Day classroom activities',
+        author: dummyUsers[2],
+        createdAt: '2 days ago',
+        lastActivity: 'Yesterday',
+        messageCount: 8,
+        messages: [],
+        category: 'Activities & Events'
+    },
 ];
