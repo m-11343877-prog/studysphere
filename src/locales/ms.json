@@ -121,7 +121,18 @@
         "interest_chemistry": "Kimia",
         "interest_edtech": "EdTech",
         "my_contributions_title": "Sumbangan Saya",
-        "no_contributions": "Anda belum membuat sebarang sumbangan."
+        "no_contributions": "Anda belum membuat sebarang sumbangan.",
+        "points": "Mata",
+        "edit_dialog": {
+            "title": "Sunting Profil",
+            "description": "Kemas kini nama paparan dan gambar profil anda.",
+            "real_name_label": "Nama Kerajaan",
+            "real_name_description": "Nama sebenar anda tidak boleh diubah.",
+            "display_name_label": "Nama Paparan",
+            "avatar_label": "Gambar Profil",
+            "cancel_button": "Batal",
+            "save_button": "Simpan Perubahan"
+        }
     },
     "share": {
         "title": "Kongsi Wawasan Anda",

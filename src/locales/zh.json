@@ -121,7 +121,18 @@
         "interest_chemistry": "化学",
         "interest_edtech": "教育技术",
         "my_contributions_title": "我的贡献",
-        "no_contributions": "您还没有做出任何贡献。"
+        "no_contributions": "您还没有做出任何贡献。",
+        "points": "积分",
+        "edit_dialog": {
+            "title": "编辑个人资料",
+            "description": "更新您的显示名称和个人资料图片。",
+            "real_name_label": "政府姓名",
+            "real_name_description": "您的真实姓名无法更改。",
+            "display_name_label": "显示名称",
+            "avatar_label": "个人资料图片",
+            "cancel_button": "取消",
+            "save_button": "保存更改"
+        }
     },
     "share": {
         "title": "分享您的见解",

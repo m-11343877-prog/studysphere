@@ -1,8 +1,10 @@
 export type User = {
   id: string;
   name: string;
+  displayName: string;
   avatarUrl: string;
   role: 'student' | 'teacher';
+  points: number;
 };
 
 export type Comment = {

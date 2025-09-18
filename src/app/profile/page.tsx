@@ -1,6 +1,7 @@
 // src/app/profile/page.tsx
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import {
   Card,
@@ -11,16 +12,54 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { dummyUsers, dummyPosts } from "@/lib/dummy-data";
+import { dummyPosts } from "@/lib/dummy-data";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { User, Edit } from "lucide-react";
+import { User, Edit, Award } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
+import { useAuth } from "@/contexts/auth-context";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function ProfilePage() {
   const { t } = useTranslation();
-  const user = dummyUsers[0]; // Mocking the logged-in user
+  const { user, updateUser, isLoggedIn } = useAuth();
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [displayName, setDisplayName] = useState(user?.displayName || "");
+  const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || "");
+  
+  if (!isLoggedIn || !user) {
+    // Or a loading spinner, or redirect
+    return <p className="text-center p-8">Please log in to view your profile.</p>;
+  }
+
   const userPosts = dummyPosts.filter(post => post.author.id === user.id);
+
+  const handleSave = () => {
+    updateUser({ displayName, avatarUrl });
+    setIsEditDialogOpen(false);
+  };
+  
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAvatarUrl(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -33,20 +72,25 @@ export default function ProfilePage() {
             <div className="relative h-32 w-32 sm:h-40 sm:w-40 rounded-full border-4 border-card shadow-lg">
                 <Image
                 src={user.avatarUrl}
-                alt={user.name}
+                alt={user.displayName}
                 fill
                 className="rounded-full object-cover"
                 data-ai-hint="person portrait"
                 />
             </div>
             <div className="flex-1 text-center sm:text-left">
-              <h1 className="text-3xl font-bold font-headline">{user.name}</h1>
+              <h1 className="text-3xl font-bold font-headline">{user.displayName}</h1>
+              <p className="text-muted-foreground">{user.name}</p>
               <p className="text-muted-foreground capitalize flex items-center justify-center sm:justify-start gap-2">
                 <User className="h-4 w-4" />
                 {user.role}
               </p>
+               <div className="flex items-center justify-center sm:justify-start gap-2 mt-1">
+                <Award className="h-5 w-5 text-yellow-500" />
+                <span className="font-bold text-lg">{user.points} {t('profile.points')}</span>
+              </div>
             </div>
-            <Button variant="outline">
+            <Button variant="outline" onClick={() => setIsEditDialogOpen(true)}>
               <Edit className="mr-2 h-4 w-4" />
               {t('profile.edit_profile_button')}
             </Button>
@@ -90,6 +134,46 @@ export default function ProfilePage() {
             )}
         </div>
       </div>
+      
+      <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('profile.edit_dialog.title')}</DialogTitle>
+            <DialogDescription>{t('profile.edit_dialog.description')}</DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="real-name">{t('profile.edit_dialog.real_name_label')}</Label>
+              <Input id="real-name" value={user.name} disabled />
+              <p className="text-xs text-muted-foreground">{t('profile.edit_dialog.real_name_description')}</p>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="display-name">{t('profile.edit_dialog.display_name_label')}</Label>
+              <Input
+                id="display-name"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="avatar">{t('profile.edit_dialog.avatar_label')}</Label>
+              <div className="flex items-center gap-4">
+                 <Avatar className="h-16 w-16">
+                    <AvatarImage src={avatarUrl} />
+                    <AvatarFallback>{displayName.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <Input id="avatar" type="file" onChange={handleFileChange} className="max-w-xs" accept="image/*" />
+              </div>
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="secondary">{t('profile.edit_dialog.cancel_button')}</Button>
+            </DialogClose>
+            <Button onClick={handleSave}>{t('profile.edit_dialog.save_button')}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -2,7 +2,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useTranslation } from "@/hooks/use-translation";
+import { useAuth } from "@/contexts/auth-context";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,9 +18,29 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Logo from "@/components/layout/logo";
+import { useToast } from "@/hooks/use-toast";
 
 export default function LoginPage() {
   const { t } = useTranslation();
+  const { login } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    const success = login(email);
+    if (success) {
+      router.push("/");
+    } else {
+      toast({
+        title: "Login Failed",
+        description: "Invalid credentials. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background p-4">
@@ -30,7 +53,7 @@ export default function LoginPage() {
           <CardDescription>{t('login.description')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4">
+          <form onSubmit={handleLogin} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="email">{t('login.email_label')}</Label>
               <Input
@@ -38,6 +61,8 @@ export default function LoginPage() {
                 type="email"
                 placeholder="name@moe-dl.edu.my"
                 required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div className="grid gap-2">
@@ -47,12 +72,18 @@ export default function LoginPage() {
                   {t('login.forgot_password')}
                 </Link>
               </div>
-              <Input id="password" type="password" required />
+              <Input 
+                id="password" 
+                type="password" 
+                required 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
             <Button type="submit" className="w-full">
               {t('login.login_button')}
             </Button>
-          </div>
+          </form>
           <div className="mt-4 text-center text-sm">
             {t('login.no_account')}{" "}
             <Link href="/signup" className="underline">
