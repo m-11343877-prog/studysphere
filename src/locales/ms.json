@@ -19,14 +19,18 @@
     "home": {
         "title": "Terokai Kebijaksanaan Kolektif",
         "description": "Temui kaedah pengajaran inovatif dan pelbagai ilmu yang dikongsi oleh para pendidik dan pelajar dari seluruh Malaysia.",
-        "tagline": "Platform di mana guru memberi inspirasi, dan pelajar berkembang bersama.",
+        "tagline": "Platform di mana guru berkongsi inspirasi, murid berkembang bersama.",
         "search_placeholder": "Cari mengikut kata kunci, seperti: sains, sejarah, kerja kumpulan...",
+        "search_placeholder_new": "Cari mengikut: Sains, Sejarah, Kerja Kumpulan…",
         "filters_button": "Penapis",
         "cta_button": "Mula Meneroka",
+        "cta_button_new": "Mula Terokai",
         "tabs": {
             "all": "Semua",
             "methods": "Kaedah Pengajaran",
-            "knowledge": "Pangkalan Ilmu"
+            "methods_description": "Cara-cara mengajar matematik menggunakan permainan",
+            "knowledge": "Pangkalan Ilmu",
+            "knowledge_description": "Penjelasan dan sumber"
         },
         "featured_contribution": {
             "title": "Paling Popular Minggu Ini",

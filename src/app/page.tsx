@@ -4,68 +4,109 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowRight, Filter, Search } from "lucide-react";
+import { ArrowRight, Search, Lightbulb, BookCopy } from "lucide-react";
 import PostCard from "@/components/post-card";
 import { dummyPosts } from "@/lib/dummy-data";
 import { useTranslation } from "@/hooks/use-translation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import Link from "next/link";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const teachingMethods = dummyPosts.filter(p => p.type === 'method');
   const knowledgePosts = dummyPosts.filter(p => p.type === 'knowledge');
   const featuredPost = dummyPosts[2]; // Using post-3 as the featured one
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <header className="text-center mb-12">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-6">
+      <header className="text-center mb-16">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
           <div className="md:w-1/2 text-left">
             <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight text-primary mb-4">
               {t('home.title')}
             </h1>
-            <p className="text-lg text-muted-foreground max-w-3xl">
-              {t('home.description')}
-            </p>
-            <p className="text-md text-muted-foreground/80 mt-2">
-              {t('home.tagline')}
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              {language === 'ms' ? 'Platform di mana guru berkongsi inspirasi, murid berkembang bersama.' : t('home.description')}
             </p>
           </div>
           <div className="md:w-1/2">
             <Image
-              src="https://picsum.photos/seed/hero/600/400"
-              alt="Students and teachers collaborating"
+              src="https://picsum.photos/seed/hero-new/600/400"
+              alt="Teacher and students collaborating on a laptop"
               width={600}
               height={400}
-              className="rounded-lg shadow-lg"
-              data-ai-hint="students teachers collaborating"
+              className="rounded-lg"
+              data-ai-hint="teacher students collaboration cartoon"
             />
           </div>
         </div>
         
-        <div className="max-w-2xl mx-auto">
-          <div className="relative w-full mb-4">
+        <div className="max-w-2xl mx-auto space-y-4">
+          <div className="relative w-full">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input 
-              placeholder={t('home.search_placeholder')} 
-              className="w-full pl-12 py-3 text-base rounded-full shadow-md" 
+              placeholder={t('home.search_placeholder_new')}
+              className="w-full pl-12 py-6 text-base rounded-full shadow-sm" 
             />
           </div>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button variant="outline" className="w-full sm:w-auto rounded-full">
-              <Filter className="mr-2 h-4 w-4 text-accent-foreground" />
-              {t('home.filters_button')}
-            </Button>
-             <Button className="w-full sm:w-auto rounded-full bg-accent text-accent-foreground hover:bg-accent/90">
-                {t('home.cta_button')}
-                <ArrowRight className="ml-2 h-4 w-4" />
-             </Button>
-          </div>
+          <Button size="lg" className="w-full sm:w-auto rounded-full bg-[#007BFF] hover:bg-[#0056b3] text-white">
+             {t('home.cta_button_new')}
+             <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
         </div>
-
       </header>
+
+      <Tabs defaultValue="all" className="w-full mb-16">
+        <TabsList className="grid w-full grid-cols-3 gap-4 bg-transparent p-0">
+          <TabsTrigger value="all" className="p-0">
+            <Card className="w-full text-left bg-blue-50 dark:bg-blue-900/20 hover:shadow-md transition-shadow">
+                <CardHeader>
+                    <CardTitle className="font-headline">{t('home.tabs.all')}</CardTitle>
+                </CardHeader>
+            </Card>
+          </TabsTrigger>
+          <TabsTrigger value="methods" className="p-0">
+             <Card className="w-full text-left bg-yellow-50 dark:bg-yellow-900/20 hover:shadow-md transition-shadow">
+                <CardHeader>
+                    <Lightbulb className="h-6 w-6 text-yellow-500 mb-2" />
+                    <CardTitle className="font-headline">{t('home.tabs.methods')}</CardTitle>
+                    <CardDescription>{t('home.tabs.methods_description')}</CardDescription>
+                </CardHeader>
+            </Card>
+          </TabsTrigger>
+          <TabsTrigger value="knowledge" className="p-0">
+             <Card className="w-full text-left bg-green-50 dark:bg-green-900/20 hover:shadow-md transition-shadow">
+                <CardHeader>
+                    <BookCopy className="h-6 w-6 text-green-500 mb-2" />
+                    <CardTitle className="font-headline">{t('home.tabs.knowledge')}</CardTitle>
+                    <CardDescription>{t('home.tabs.knowledge_description')}</CardDescription>
+                </CardHeader>
+            </Card>
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="all" className="mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {dummyPosts.map(post => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        </TabsContent>
+        <TabsContent value="methods" className="mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {teachingMethods.map(post => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        </TabsContent>
+        <TabsContent value="knowledge" className="mt-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {knowledgePosts.map(post => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+        </TabsContent>
+      </Tabs>
       
       {/* Featured Contribution Section */}
       <section className="mb-16">
@@ -100,35 +141,6 @@ export default function Home() {
           </div>
         </Card>
       </section>
-
-      <Tabs defaultValue="all" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 mb-6">
-          <TabsTrigger value="all">{t('home.tabs.all')}</TabsTrigger>
-          <TabsTrigger value="methods">{t('home.tabs.methods')}</TabsTrigger>
-          <TabsTrigger value="knowledge">{t('home.tabs.knowledge')}</TabsTrigger>
-        </TabsList>
-        <TabsContent value="all">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {dummyPosts.map(post => (
-              <PostCard key={post.id} post={post} />
-            ))}
-          </div>
-        </TabsContent>
-        <TabsContent value="methods">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {teachingMethods.map(post => (
-              <PostCard key={post.id} post={post} />
-            ))}
-          </div>
-        </TabsContent>
-        <TabsContent value="knowledge">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {knowledgePosts.map(post => (
-              <PostCard key={post.id} post={post} />
-            ))}
-          </div>
-        </TabsContent>
-      </Tabs>
     </div>
   );
 }

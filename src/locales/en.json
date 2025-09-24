@@ -18,15 +18,19 @@
     },
     "home": {
         "title": "Explore Collective Wisdom",
-        "description": "Discover innovative teaching methods and a wealth of knowledge shared by educators and students from across Malaysia.",
+        "description": "A platform where teachers share inspiration, and students grow together.",
         "tagline": "A platform where teachers inspire, and students grow together.",
         "search_placeholder": "Search by keywords, like: science, history, group work...",
+        "search_placeholder_new": "Search by: Science, History, Group Work…",
         "filters_button": "Filters",
         "cta_button": "Start Exploring",
+        "cta_button_new": "Start Exploring",
         "tabs": {
             "all": "All",
             "methods": "Teaching Methods",
-            "knowledge": "Knowledge Base"
+            "methods_description": "Ways to teach math using games",
+            "knowledge": "Knowledge Base",
+            "knowledge_description": "Explanations and resources"
         },
         "featured_contribution": {
             "title": "Most Popular This Week",
