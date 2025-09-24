@@ -32,7 +32,7 @@ export default function Home() {
           </div>
           <div className="md:w-1/2">
             <Image
-              src="https://picsum.photos/seed/hero-new/600/400"
+              src="https://i.pinimg.com/564x/a3/13/c5/a313c53578759508544a7f93822a0482.jpg"
               alt="Teacher and students collaborating on a laptop"
               width={600}
               height={400}
