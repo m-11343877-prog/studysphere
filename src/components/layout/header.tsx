@@ -14,6 +14,7 @@ import {
   User,
   LogOut,
   AreaChart,
+  Info,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -74,6 +75,13 @@ export default function Header() {
           <AreaChart className="h-5 w-5" />
           {t('header.dashboard')}
         </Link>
+         <Link
+          href="/about"
+          className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <Info className="h-5 w-5" />
+          {t('header.about')}
+        </Link>
       </nav>
       <Sheet>
         <SheetTrigger asChild>
@@ -101,19 +109,16 @@ export default function Header() {
               <AreaChart className="h-5 w-5" />
               {t('header.dashboard')}
             </Link>
+            <Link href="/about" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+              <Info className="h-5 w-5" />
+              {t('header.about')}
+            </Link>
           </nav>
         </SheetContent>
       </Sheet>
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
         <form className="ml-auto flex-1 sm:flex-initial">
-          <div className="relative">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder={t('header.search_placeholder')}
-              className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
-            />
-          </div>
+          {/* This is a dummy form for layout purposes */}
         </form>
         <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-5 w-5" />
@@ -141,10 +146,10 @@ export default function Header() {
           </DropdownMenu>
         ) : (
           <div className="flex items-center gap-2">
-            <Button asChild variant="outline">
+            <Button asChild variant="ghost">
                 <Link href="/login">{t('header.login')}</Link>
             </Button>
-            <Button asChild>
+            <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
                 <Link href="/signup">{t('header.signup')}</Link>
             </Button>
           </div>

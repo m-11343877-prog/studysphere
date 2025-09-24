@@ -3,8 +3,9 @@
     "header": {
         "home": "首页",
         "discussions": "讨论区",
-        "share": "分享",
+        "share": "贡献",
         "dashboard": "仪表板",
+        "about": "关于",
         "search_placeholder": "搜索...",
         "login": "登录",
         "signup": "注册",
@@ -18,12 +19,18 @@
     "home": {
         "title": "探索集体智慧",
         "description": "发现马来西亚各地的教育工作者和学生分享的创新教学方法和丰富知识。",
-        "search_placeholder": "按关键字、科目或年级搜索...",
+        "tagline": "一个教师启发、学生共同成长的平台。",
+        "search_placeholder": "按关键字搜索，例如：科学、历史、小组合作...",
         "filters_button": "筛选",
+        "cta_button": "开始探索",
         "tabs": {
             "all": "全部",
             "methods": "教学方法",
             "knowledge": "知识库"
+        },
+        "featured_contribution": {
+            "title": "本周最受欢迎",
+            "read_more": "阅读更多"
         }
     },
     "post": {
@@ -236,6 +243,10 @@
             "new_users_month": {
                 "title": "新用户（本月）",
                 "description": "比上个月增加15%"
+            },
+             "total_contributions": {
+                "title": "总贡献",
+                "description": "跨所有用户"
             },
             "active_now": {
                 "title": "当前在线",

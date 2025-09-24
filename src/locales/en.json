@@ -3,8 +3,9 @@
     "header": {
         "home": "Home",
         "discussions": "Discussions",
-        "share": "Share",
+        "share": "Contribute",
         "dashboard": "Dashboard",
+        "about": "About",
         "search_placeholder": "Search...",
         "login": "Login",
         "signup": "Sign Up",
@@ -18,12 +19,18 @@
     "home": {
         "title": "Explore Collective Wisdom",
         "description": "Discover innovative teaching methods and a wealth of knowledge shared by educators and students from across Malaysia.",
-        "search_placeholder": "Search by keywords, subjects, or grade levels...",
+        "tagline": "A platform where teachers inspire, and students grow together.",
+        "search_placeholder": "Search by keywords, like: science, history, group work...",
         "filters_button": "Filters",
+        "cta_button": "Start Exploring",
         "tabs": {
             "all": "All",
             "methods": "Teaching Methods",
             "knowledge": "Knowledge Base"
+        },
+        "featured_contribution": {
+            "title": "Most Popular This Week",
+            "read_more": "Read More"
         }
     },
     "post": {
@@ -236,6 +243,10 @@
             "new_users_month": {
                 "title": "New Users (Month)",
                 "description": "+15% from last month"
+            },
+            "total_contributions": {
+                "title": "Total Contributions",
+                "description": "Across all users"
             },
             "active_now": {
                 "title": "Active Now",

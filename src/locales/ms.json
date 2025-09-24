@@ -3,8 +3,9 @@
     "header": {
         "home": "Laman Utama",
         "discussions": "Perbincangan",
-        "share": "Kongsi",
+        "share": "Sumbang",
         "dashboard": "Papan Pemuka",
+        "about": "Tentang",
         "search_placeholder": "Cari...",
         "login": "Log Masuk",
         "signup": "Daftar",
@@ -18,12 +19,18 @@
     "home": {
         "title": "Terokai Kebijaksanaan Kolektif",
         "description": "Temui kaedah pengajaran inovatif dan pelbagai ilmu yang dikongsi oleh para pendidik dan pelajar dari seluruh Malaysia.",
-        "search_placeholder": "Cari mengikut kata kunci, subjek, atau tahap gred...",
+        "tagline": "Platform di mana guru memberi inspirasi, dan pelajar berkembang bersama.",
+        "search_placeholder": "Cari mengikut kata kunci, seperti: sains, sejarah, kerja kumpulan...",
         "filters_button": "Penapis",
+        "cta_button": "Mula Meneroka",
         "tabs": {
             "all": "Semua",
             "methods": "Kaedah Pengajaran",
             "knowledge": "Pangkalan Ilmu"
+        },
+        "featured_contribution": {
+            "title": "Paling Popular Minggu Ini",
+            "read_more": "Baca Lagi"
         }
     },
     "post": {
@@ -236,6 +243,10 @@
             "new_users_month": {
                 "title": "Pengguna Baharu (Bulan)",
                 "description": "+15% dari bulan lepas"
+            },
+            "total_contributions": {
+                "title": "Jumlah Sumbangan",
+                "description": "Merentasi semua pengguna"
             },
             "active_now": {
                 "title": "Aktif Sekarang",
