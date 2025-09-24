@@ -83,14 +83,6 @@ export default function Home() {
         </Carousel>
       </section>
 
-      <section className="mb-16">
-        <h2 className="text-3xl font-bold font-headline text-center mb-8">{t('home.featured_contribution.title')}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {dummyPosts.map(post => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </div>
-      </section>
     </div>
   );
 }
