@@ -257,5 +257,28 @@
             "title": "New User Growth",
             "description": "Monthly new users over the last 6 months."
         }
+    },
+    "about": {
+        "title": "About EduNation Connect",
+        "description": "Learn more about our mission, our team, and the technology that powers this platform.",
+        "creators_title": "Meet the Creators",
+        "creators": {
+            "creator_one": {
+                "role": "Lead Developer",
+                "description": "The visionary behind the project, leading the development with passion and expertise."
+            },
+            "creator_two": {
+                "role": "UI/UX Designer",
+                "description": "Crafting beautiful and intuitive user experiences to make the platform a joy to use."
+            },
+            "creator_three": {
+                "role": "AI Specialist",
+                "description": "Integrating cutting-edge AI to enhance content moderation and user interaction."
+            },
+            "creator_four": {
+                "role": "Community Manager",
+                "description": "Fostering a vibrant and supportive community of educators and learners."
+            }
+        }
     }
 }

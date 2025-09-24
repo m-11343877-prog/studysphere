@@ -257,5 +257,28 @@
             "title": "新用户增长",
             "description": "过去6个月的每月新用户。"
         }
+    },
+    "about": {
+        "title": "关于 EduNation Connect",
+        "description": "了解更多关于我们的使命、我们的团队以及驱动这个平台的技术。",
+        "creators_title": "认识创造者",
+        "creators": {
+            "creator_one": {
+                "role": "首席开发人员",
+                "description": "项目背后的远见卓识者，以热情和专业知识领导开发。"
+            },
+            "creator_two": {
+                "role": "UI/UX 设计师",
+                "description": "打造美观直观的用户体验，让平台使用起来充满乐趣。"
+            },
+            "creator_three": {
+                "role": "人工智能专家",
+                "description": "集成尖端人工智能以增强内容审核和用户互动。"
+            },
+            "creator_four": {
+                "role": "社区经理",
+                "description": "培养一个充满活力和支持性的教育工作者和学习者社区。"
+            }
+        }
     }
 }

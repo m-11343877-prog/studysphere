@@ -257,5 +257,28 @@
             "title": "Pertumbuhan Pengguna Baharu",
             "description": "Pengguna baharu bulanan sepanjang 6 bulan yang lalu."
         }
+    },
+    "about": {
+        "title": "Tentang EduNation Connect",
+        "description": "Ketahui lebih lanjut tentang misi kami, pasukan kami, dan teknologi yang menggerakkan platform ini.",
+        "creators_title": "Kenali Pencipta",
+        "creators": {
+            "creator_one": {
+                "role": "Ketua Pembangun",
+                "description": "Wawasan di sebalik projek, memimpin pembangunan dengan semangat dan kepakaran."
+            },
+            "creator_two": {
+                "role": "Pereka UI/UX",
+                "description": "Mencipta pengalaman pengguna yang cantik dan intuitif untuk menjadikan platform ini menyeronokkan untuk digunakan."
+            },
+            "creator_three": {
+                "role": "Pakar AI",
+                "description": "Mengintegrasikan AI canggih untuk meningkatkan penyederhanaan kandungan dan interaksi pengguna."
+            },
+            "creator_four": {
+                "role": "Pengurus Komuniti",
+                "description": "Memupuk komuniti pendidik dan pelajar yang bersemangat dan menyokong."
+            }
+        }
     }
 }
