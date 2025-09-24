@@ -58,16 +58,16 @@ export default function Home() {
       </header>
 
       <Tabs defaultValue="all" className="w-full mb-16">
-        <TabsList className="grid w-full grid-cols-3 gap-4 bg-transparent p-0">
-          <TabsTrigger value="all" className="p-0">
-            <Card className="w-full text-left bg-blue-50 dark:bg-blue-900/20 hover:shadow-md transition-shadow">
+        <TabsList className="grid w-full grid-cols-3 gap-4 bg-transparent p-0 h-auto">
+          <TabsTrigger value="all" className="p-0 h-full">
+            <Card className="w-full text-left bg-blue-50 dark:bg-blue-900/20 hover:shadow-md transition-shadow h-full">
                 <CardHeader>
                     <CardTitle className="font-headline">{t('home.tabs.all')}</CardTitle>
                 </CardHeader>
             </Card>
           </TabsTrigger>
-          <TabsTrigger value="methods" className="p-0">
-             <Card className="w-full text-left bg-yellow-50 dark:bg-yellow-900/20 hover:shadow-md transition-shadow">
+          <TabsTrigger value="methods" className="p-0 h-full">
+             <Card className="w-full text-left bg-yellow-50 dark:bg-yellow-900/20 hover:shadow-md transition-shadow h-full">
                 <CardHeader>
                     <Lightbulb className="h-6 w-6 text-yellow-500 mb-2" />
                     <CardTitle className="font-headline">{t('home.tabs.methods')}</CardTitle>
@@ -75,8 +75,8 @@ export default function Home() {
                 </CardHeader>
             </Card>
           </TabsTrigger>
-          <TabsTrigger value="knowledge" className="p-0">
-             <Card className="w-full text-left bg-green-50 dark:bg-green-900/20 hover:shadow-md transition-shadow">
+          <TabsTrigger value="knowledge" className="p-0 h-full">
+             <Card className="w-full text-left bg-green-50 dark:bg-green-900/20 hover:shadow-md transition-shadow h-full">
                 <CardHeader>
                     <BookCopy className="h-6 w-6 text-green-500 mb-2" />
                     <CardTitle className="font-headline">{t('home.tabs.knowledge')}</CardTitle>
