@@ -71,7 +71,7 @@ export default function Home() {
         >
           <CarouselContent>
             {dummyPosts.map((post) => (
-              <CarouselItem key={post.id} className="md:basis-1/2 lg:basis-1/3">
+              <CarouselItem key={post.id} className="md:basis-half lg:basis-1/3">
                 <div className="p-1">
                   <PostCard post={post} />
                 </div>
