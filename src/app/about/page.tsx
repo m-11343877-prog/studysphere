@@ -7,6 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { useTranslation } from "@/hooks/use-translation";
 import { Github, Linkedin } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 const creators = [
   {
