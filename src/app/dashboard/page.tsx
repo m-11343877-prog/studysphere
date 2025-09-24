@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Users, UserPlus, Activity, BookOpenCheck } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { ChartContainer, ChartTooltipContent, ChartTooltip } from "@/components/ui/chart"
+import { ChartContainer, ChartTooltipContent, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
 import { useTranslation } from "@/hooks/use-translation";
 import { dummyPosts } from "@/lib/dummy-data";
 
@@ -21,9 +21,9 @@ const newUsersData = [
 const chartConfig = {
   newUsers: {
     label: "New Users",
-    color: "#007BFF",
+    color: "hsl(var(--chart-1))",
   },
-}
+} satisfies ChartConfig
 
 export default function DashboardPage() {
     const { t } = useTranslation();
@@ -96,7 +96,7 @@ export default function DashboardPage() {
                 />
                 <YAxis />
                 <Tooltip cursor={false} content={<ChartTooltipContent />} />
-                <Bar dataKey="newUsers" fill="var(--color-newUsers)" radius={4} />
+                <Bar dataKey="newUsers" fill="var(--color-newUsers)" radius={8} />
             </BarChart>
           </ChartContainer>
         </CardContent>

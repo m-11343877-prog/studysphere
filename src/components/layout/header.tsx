@@ -43,7 +43,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6 z-50">
+    <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
       <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
         <Logo />
       </nav>
@@ -55,10 +55,10 @@ export default function Header() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left">
-          <SheetHeader>
-            <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-          </SheetHeader>
-          <nav className="grid gap-6 text-lg font-medium">
+           <SheetHeader className="p-4">
+              <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+            </SheetHeader>
+          <nav className="grid gap-6 text-lg font-medium p-4">
             <Logo />
              <Link href="/dashboard" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <LayoutGrid className="h-5 w-5" />
@@ -79,19 +79,19 @@ export default function Header() {
         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6 ml-auto">
             <Link
                 href="/dashboard"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground font-semibold"
             >
                 {t('header.dashboard')}
             </Link>
             <Link
                 href="/about"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground font-semibold"
             >
                 {t('header.about')}
             </Link>
             <Link
                 href="/share"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground font-semibold"
             >
                 {t('header.share')}
             </Link>
@@ -125,7 +125,7 @@ export default function Header() {
           </div>
         ) : (
           <div className="flex items-center gap-2">
-            <Button asChild className="signup-button rounded-full">
+            <Button asChild className="signup-button rounded-full font-bold">
                 <Link href="/signup">{t('header.signup')}</Link>
             </Button>
           </div>

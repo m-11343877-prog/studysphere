@@ -28,7 +28,7 @@ export default function PostCard({ post }: PostCardProps) {
   const postType = post.type === 'method' ? t('post.type_method_short') : t('post.type_knowledge_short');
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 rounded-2xl">
       <div className="relative h-48 w-full">
         <Link href={`/posts/${post.id}`} className="block h-full w-full">
             <Image
@@ -38,15 +38,17 @@ export default function PostCard({ post }: PostCardProps) {
                 className="object-cover"
                 data-ai-hint={post.imageHint}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
         </Link>
-        <div className="absolute bottom-0 p-4 w-full">
-            <Badge variant="secondary" className="flex items-center gap-1 w-fit mb-2">
-                <Icon className="h-3 w-3" />
-                {postType}
+        <div className="absolute top-2 right-2">
+            <Badge variant="secondary" className="flex items-center gap-1.5 backdrop-blur-sm bg-white/30 text-white border-0">
+                <Icon className="h-3.5 w-3.5" />
+                <span className="font-bold">{postType}</span>
             </Badge>
+        </div>
+        <div className="absolute bottom-0 p-4 w-full">
             <Link href={`/posts/${post.id}`} className="block">
-                <CardTitle className="font-headline text-lg leading-tight text-white hover:text-primary-foreground/80 transition-colors">
+                <CardTitle className="font-bold text-xl leading-tight text-white hover:text-primary-foreground/90 transition-colors">
                     {post.title}
                 </CardTitle>
             </Link>
@@ -54,13 +56,13 @@ export default function PostCard({ post }: PostCardProps) {
       </div>
       
       <CardHeader>
-        <div className="flex items-center gap-2 pt-2">
-          <Avatar className="h-10 w-10">
+        <div className="flex items-center gap-3 pt-2">
+          <Avatar className="h-10 w-10 border-2 border-primary/20">
             <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
             <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div>
-            <p className="text-sm font-medium">{post.author.name}</p>
+            <p className="text-sm font-semibold">{post.author.name}</p>
             <p className="text-xs text-muted-foreground">{post.createdAt}</p>
           </div>
         </div>
@@ -75,12 +77,12 @@ export default function PostCard({ post }: PostCardProps) {
 
       <CardFooter className="flex justify-between items-center bg-muted/50 p-4">
         <div className="flex items-center gap-4 text-muted-foreground">
-            <button className="flex items-center gap-1.5 hover:text-primary transition-colors">
-                <Heart className="h-4 w-4" />
+            <button className="flex items-center gap-1.5 hover:text-pink-500 transition-colors">
+                <Heart className="h-5 w-5" />
                 <span className="text-sm font-medium">{post.likesCount}</span>
             </button>
             <div className="flex items-center gap-1.5">
-                <MessageCircle className="h-4 w-4" />
+                <MessageCircle className="h-5 w-5" />
                 <span className="text-sm font-medium">{post.comments.length}</span>
             </div>
         </div>
