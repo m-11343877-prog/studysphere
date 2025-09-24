@@ -4,6 +4,7 @@
         "home": "Home",
         "discussions": "Discussions",
         "share": "Share",
+        "dashboard": "Dashboard",
         "search_placeholder": "Search...",
         "login": "Login",
         "signup": "Sign Up",
@@ -222,6 +223,28 @@
                 "dark": "Dark",
                 "system": "System"
             }
+        }
+    },
+    "dashboard": {
+        "title": "User Statistics",
+        "description": "An overview of user engagement and growth.",
+        "cards": {
+            "total_users": {
+                "title": "Total Users",
+                "description": "+20.1% from last month"
+            },
+            "new_users_month": {
+                "title": "New Users (Month)",
+                "description": "+15% from last month"
+            },
+            "active_now": {
+                "title": "Active Now",
+                "description": "+2 since last hour"
+            }
+        },
+        "chart": {
+            "title": "New User Growth",
+            "description": "Monthly new users over the last 6 months."
         }
     }
 }

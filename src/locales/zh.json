@@ -4,6 +4,7 @@
         "home": "首页",
         "discussions": "讨论区",
         "share": "分享",
+        "dashboard": "仪表板",
         "search_placeholder": "搜索...",
         "login": "登录",
         "signup": "注册",
@@ -222,6 +223,28 @@
                 "dark": "深色",
                 "system": "系统"
             }
+        }
+    },
+    "dashboard": {
+        "title": "用户统计",
+        "description": "用户参与度和增长概览。",
+        "cards": {
+            "total_users": {
+                "title": "总用户",
+                "description": "比上个月增加20.1%"
+            },
+            "new_users_month": {
+                "title": "新用户（本月）",
+                "description": "比上个月增加15%"
+            },
+            "active_now": {
+                "title": "当前在线",
+                "description": "比上一小时增加2人"
+            }
+        },
+        "chart": {
+            "title": "新用户增长",
+            "description": "过去6个月的每月新用户。"
         }
     }
 }

@@ -13,6 +13,7 @@ import {
   Settings,
   User,
   LogOut,
+  AreaChart,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -66,6 +67,13 @@ export default function Header() {
           <PlusCircle className="h-5 w-5" />
           {t('header.share')}
         </Link>
+         <Link
+          href="/dashboard"
+          className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <AreaChart className="h-5 w-5" />
+          {t('header.dashboard')}
+        </Link>
       </nav>
       <Sheet>
         <SheetTrigger asChild>
@@ -88,6 +96,10 @@ export default function Header() {
             <Link href="/share" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <PlusCircle className="h-5 w-5" />
               {t('header.share')}
+            </Link>
+             <Link href="/dashboard" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+              <AreaChart className="h-5 w-5" />
+              {t('header.dashboard')}
             </Link>
           </nav>
         </SheetContent>
