@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 
 const creators = [
   {
-    name: "Adam salihin",
+    name: "ADAM SALIHIN",
     roleKey: "creator_one.role",
     avatarUrl: "https://picsum.photos/seed/modern-creator1/200/200",
     descriptionKey: "creator_one.description",
@@ -19,7 +19,7 @@ const creators = [
     instagram: "#",
   },
   {
-    name: "Idlan hariez",
+    name: "IDLAN HARIEZ",
     roleKey: "creator_two.role",
     avatarUrl: "https://picsum.photos/seed/modern-creator2/200/200",
     descriptionKey: "creator_two.description",
@@ -27,7 +27,7 @@ const creators = [
     instagram: "#",
   },
   {
-    name: "aqilah ayuni",
+    name: "AQILAH AYUNI",
     roleKey: "creator_three.role",
     avatarUrl: "https://picsum.photos/seed/modern-creator3/200/200",
     descriptionKey: "creator_three.description",
@@ -35,7 +35,7 @@ const creators = [
     instagram: "#",
   },
   {
-    name: "syazwina balqis",
+    name: "SYAZWINA BALQIS",
     roleKey: "creator_four.role",
     avatarUrl: "https://picsum.photos/seed/modern-creator4/200/200",
     descriptionKey: "creator_four.description",
