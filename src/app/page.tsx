@@ -4,18 +4,19 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Search, Lightbulb, BookCopy } from "lucide-react";
 import PostCard from "@/components/post-card";
 import { dummyPosts } from "@/lib/dummy-data";
 import { useTranslation } from "@/hooks/use-translation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
@@ -102,37 +103,47 @@ export default function Home() {
 
         <section id="posts" className="w-full py-12 md:py-24 lg:py-32 bg-muted">
           <div className="container px-4 md:px-6">
-            <Tabs defaultValue="all" className="w-full">
-              <div className="flex justify-center mb-8">
-                <TabsList className="grid grid-cols-3 w-full max-w-lg">
-                  <TabsTrigger value="all">{t('home.tabs.all')}</TabsTrigger>
-                  <TabsTrigger value="methods">{t('home.tabs.methods')}</TabsTrigger>
-                  <TabsTrigger value="knowledge">{t('home.tabs.knowledge')}</TabsTrigger>
-                </TabsList>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+              <Card className="bg-blue-100/50 dark:bg-blue-900/20">
+                <CardHeader>
+                  <CardTitle>{t('home.tabs.all')}</CardTitle>
+                  <CardDescription>Lihat semua kandungan.</CardDescription>
+                </CardHeader>
+              </Card>
+              <Card className="bg-yellow-100/50 dark:bg-yellow-900/20">
+                <CardHeader>
+                  <div className="flex items-start gap-4">
+                    <div className="bg-yellow-200 p-2 rounded-full">
+                      <Lightbulb className="h-6 w-6 text-yellow-600" />
+                    </div>
+                    <div>
+                      <CardTitle>{t('home.tabs.methods')}</CardTitle>
+                      <CardDescription>{t('home.tabs.methods_description')}</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+              </Card>
+              <Card className="bg-green-100/50 dark:bg-green-900/20">
+                <CardHeader>
+                  <div className="flex items-start gap-4">
+                    <div className="bg-green-200 p-2 rounded-full">
+                      <BookCopy className="h-6 w-6 text-green-600" />
+                    </div>
+                    <div>
+                      <CardTitle>{t('home.tabs.knowledge')}</CardTitle>
+                      <CardDescription>{t('home.tabs.knowledge_description')}</CardDescription>
+                    </div>
+                  </div>
+                </CardHeader>
+              </Card>
+            </div>
+            
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+              {dummyPosts.map((post) => (
+                <PostCard key={post.id} post={post} />
+              ))}
+            </div>
 
-              <TabsContent value="all">
-                <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-                  {dummyPosts.map((post) => (
-                    <PostCard key={post.id} post={post} />
-                  ))}
-                </div>
-              </TabsContent>
-              <TabsContent value="methods">
-                <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-                  {dummyPosts.filter(p => p.type === 'method').map((post) => (
-                    <PostCard key={post.id} post={post} />
-                  ))}
-                </div>
-              </TabsContent>
-              <TabsContent value="knowledge">
-                <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-                  {dummyPosts.filter(p => p.type === 'knowledge').map((post) => (
-                    <PostCard key={post.id} post={post} />
-                  ))}
-                </div>
-              </TabsContent>
-            </Tabs>
           </div>
         </section>
       </main>
