@@ -19,6 +19,7 @@ export default {
       fontFamily: {
         body: ['Nunito', 'sans-serif'],
         headline: ['Nunito', 'sans-serif'],
+        serif: ['Times New Roman', 'serif'],
         code: ['monospace'],
       },
       colors: {

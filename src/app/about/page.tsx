@@ -13,7 +13,7 @@ const creators = [
   {
     name: "Adam salihin",
     roleKey: "creator_one.role",
-    avatarUrl: "https://picsum.photos/seed/creator1/200/200",
+    avatarUrl: "https://picsum.photos/seed/modern-creator1/200/200",
     descriptionKey: "creator_one.description",
     github: "#",
     instagram: "#",
@@ -21,7 +21,7 @@ const creators = [
   {
     name: "Idlan hariez",
     roleKey: "creator_two.role",
-    avatarUrl: "https://picsum.photos/seed/creator2/200/200",
+    avatarUrl: "https://picsum.photos/seed/modern-creator2/200/200",
     descriptionKey: "creator_two.description",
     github: "#",
     instagram: "#",
@@ -29,7 +29,7 @@ const creators = [
   {
     name: "aqilah ayuni",
     roleKey: "creator_three.role",
-    avatarUrl: "https://picsum.photos/seed/creator3/200/200",
+    avatarUrl: "https://picsum.photos/seed/modern-creator3/200/200",
     descriptionKey: "creator_three.description",
     github: "#",
     instagram: "#",
@@ -37,7 +37,7 @@ const creators = [
   {
     name: "syazwina balqis",
     roleKey: "creator_four.role",
-    avatarUrl: "https://picsum.photos/seed/creator4/200/200",
+    avatarUrl: "https://picsum.photos/seed/modern-creator4/200/200",
     descriptionKey: "creator_four.description",
     github: "#",
     instagram: "#",
@@ -80,7 +80,7 @@ export default function AboutPage() {
                             <AvatarImage src={creator.avatarUrl} alt={creator.name} />
                             <AvatarFallback>{creator.name.charAt(0)}</AvatarFallback>
                         </Avatar>
-                        <CardTitle className="font-headline">{creator.name}</CardTitle>
+                        <CardTitle className="font-serif">{creator.name}</CardTitle>
                         <p className="text-sm text-muted-foreground">{t(`about.creators.${creator.roleKey}`)}</p>
                     </CardHeader>
                     <CardContent className="flex-grow">
