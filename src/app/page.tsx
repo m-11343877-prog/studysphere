@@ -68,39 +68,6 @@ export default function Home() {
           </div>
         </section>
         
-        <section className="w-full py-12 md:py-24 lg:py-32">
-            <div className="container px-4 md:px-6">
-                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center mb-12 font-headline">{t('home.featured_contribution.title')}</h2>
-                <div className="grid gap-8 lg:grid-cols-2">
-                    <Image 
-                        src={featuredPost.imageUrl}
-                        alt={featuredPost.title}
-                        width={600}
-                        height={400}
-                        className="rounded-lg object-cover w-full aspect-video"
-                        data-ai-hint={featuredPost.imageHint}
-                    />
-                    <div className="flex flex-col justify-center space-y-4">
-                        <Badge className="w-fit">{featuredPost.subject}</Badge>
-                        <h3 className="text-2xl font-bold font-headline">{featuredPost.title}</h3>
-                        <p className="text-muted-foreground line-clamp-3">{featuredPost.content}</p>
-                        <div className="flex items-center gap-2">
-                            <Avatar>
-                                <AvatarImage src={featuredPost.author.avatarUrl} />
-                                <AvatarFallback>{featuredPost.author.name.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <span className="font-semibold">{featuredPost.author.name}</span>
-                        </div>
-                        <Button asChild variant="link" className="p-0 h-fit w-fit">
-                            <Link href={`/posts/${featuredPost.id}`}>
-                                {t('home.featured_contribution.read_more')} <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <section id="posts" className="w-full py-12 md:py-24 lg:py-32 bg-muted">
           <div className="container px-4 md:px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
@@ -145,6 +112,39 @@ export default function Home() {
             </div>
 
           </div>
+        </section>
+
+        <section className="w-full py-12 md:py-24 lg:py-32">
+            <div className="container px-4 md:px-6">
+                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center mb-12 font-headline">{t('home.featured_contribution.title')}</h2>
+                <div className="grid gap-8 lg:grid-cols-2">
+                    <Image 
+                        src={featuredPost.imageUrl}
+                        alt={featuredPost.title}
+                        width={600}
+                        height={400}
+                        className="rounded-lg object-cover w-full aspect-video"
+                        data-ai-hint={featuredPost.imageHint}
+                    />
+                    <div className="flex flex-col justify-center space-y-4">
+                        <Badge className="w-fit">{featuredPost.subject}</Badge>
+                        <h3 className="text-2xl font-bold font-headline">{featuredPost.title}</h3>
+                        <p className="text-muted-foreground line-clamp-3">{featuredPost.content}</p>
+                        <div className="flex items-center gap-2">
+                            <Avatar>
+                                <AvatarImage src={featuredPost.author.avatarUrl} />
+                                <AvatarFallback>{featuredPost.author.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                            <span className="font-semibold">{featuredPost.author.name}</span>
+                        </div>
+                        <Button asChild variant="link" className="p-0 h-fit w-fit">
+                            <Link href={`/posts/${featuredPost.id}`}>
+                                {t('home.featured_contribution.read_more')} <ArrowRight className="ml-2 h-4 w-4" />
+                            </Link>
+                        </Button>
+                    </div>
+                </div>
+            </div>
         </section>
       </main>
     </div>
