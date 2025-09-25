@@ -5,42 +5,42 @@ import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Instagram } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const creators = [
   {
-    name: "Creator One",
+    name: "Adam salihin",
     roleKey: "creator_one.role",
     avatarUrl: "https://picsum.photos/seed/creator1/200/200",
     descriptionKey: "creator_one.description",
     github: "#",
-    linkedin: "#",
+    instagram: "#",
   },
   {
-    name: "Creator Two",
+    name: "Idlan hariez",
     roleKey: "creator_two.role",
     avatarUrl: "https://picsum.photos/seed/creator2/200/200",
     descriptionKey: "creator_two.description",
     github: "#",
-    linkedin: "#",
+    instagram: "#",
   },
   {
-    name: "Creator Three",
+    name: "aqilah ayuni",
     roleKey: "creator_three.role",
     avatarUrl: "https://picsum.photos/seed/creator3/200/200",
     descriptionKey: "creator_three.description",
     github: "#",
-    linkedin: "#",
+    instagram: "#",
   },
   {
-    name: "Creator Four",
+    name: "syazwina balqis",
     roleKey: "creator_four.role",
     avatarUrl: "https://picsum.photos/seed/creator4/200/200",
     descriptionKey: "creator_four.description",
     github: "#",
-    linkedin: "#",
+    instagram: "#",
   },
 ];
 
@@ -92,9 +92,9 @@ export default function AboutPage() {
                                 <Github className="h-5 w-5" />
                             </Button>
                         </Link>
-                        <Link href={creator.linkedin} target="_blank" rel="noopener noreferrer">
+                        <Link href={creator.instagram} target="_blank" rel="noopener noreferrer">
                             <Button variant="outline" size="icon">
-                                <Linkedin className="h-5 w-5" />
+                                <Instagram className="h-5 w-5" />
                             </Button>
                         </Link>
                     </CardFooter>
