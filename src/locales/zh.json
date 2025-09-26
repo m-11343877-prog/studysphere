@@ -286,6 +286,10 @@
             "user": "用户",
             "role": "角色",
             "points": "积分"
+        },
+        "tabs": {
+            "teachers": "教师",
+            "students": "学生"
         }
     }
 }

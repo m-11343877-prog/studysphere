@@ -286,6 +286,10 @@
             "user": "Pengguna",
             "role": "Peranan",
             "points": "Mata"
+        },
+        "tabs": {
+            "teachers": "Guru",
+            "students": "Pelajar"
         }
     }
 }
