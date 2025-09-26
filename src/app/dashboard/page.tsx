@@ -21,7 +21,7 @@ const newUsersData = [
 const chartConfig = {
   newUsers: {
     label: "New Users",
-    color: "hsl(var(--chart-1))",
+    color: "hsl(var(--primary))",
   },
 } satisfies ChartConfig
 
