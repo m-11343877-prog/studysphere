@@ -18,31 +18,21 @@
     },
     "home": {
         "title": "Explore Collective Wisdom",
-        "description": "A platform where teachers share inspiration, and students grow together.",
-        "tagline": "A platform where teachers inspire, and students grow together.",
-        "search_placeholder": "Search by keywords, like: science, history, group work...",
-        "search_placeholder_new": "Search by: Science, History, Group Work…",
-        "filters_button": "Filters",
-        "cta_button": "Start Exploring",
-        "cta_button_new": "Start Exploring Knowledge",
-        "tabs": {
-            "all": "All",
-            "methods": "Teaching Methods",
-            "methods_description": "Ways to teach math using games",
-            "knowledge": "Knowledge Base",
-            "knowledge_description": "Explanations and resources"
-        },
-        "featured_contribution": {
-            "title": "Most Popular This Week",
-            "read_more": "Read More"
-        }
+        "description": "Discover innovative teaching methods and a wealth of knowledge shared by educators and students from across Malaysia.",
+        "search_placeholder_new": "Search for keywords, subjects, or grade levels",
+        "search_button": "Search",
+        "trending_title": "Trending",
+        "weekly_highlight_title": "Weekly Highlight",
+        "see_more_link": "See more",
+        "share_idea_button": "Share your idea"
     },
     "post": {
         "type_method": "Teaching Method",
         "type_knowledge": "Knowledge",
         "type_method_short": "Method",
         "type_knowledge_short": "Knowledge",
-        "view_button": "Read More"
+        "view_button": "Read More",
+        "explore_button": "Explore"
     },
     "comments": {
         "discussion_title": "Discussion",

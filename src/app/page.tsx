@@ -4,7 +4,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Search, Lightbulb, BookCopy } from "lucide-react";
+import { ArrowRight, Search, Lightbulb, BookCopy, Zap, Star } from "lucide-react";
 import PostCard from "@/components/post-card";
 import { dummyPosts } from "@/lib/dummy-data";
 import { useTranslation } from "@/hooks/use-translation";
@@ -24,129 +24,87 @@ export default function Home() {
   const featuredPost = dummyPosts[0];
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <main className="flex-1">
-        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-background">
-          <div className="container px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-              <div className="flex flex-col justify-center space-y-4">
-                <div className="space-y-2">
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline text-primary">
-                    {t('home.title')}
-                  </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    {t('home.description')}
-                  </p>
+    <div className="flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-8">
+      <div className="w-full max-w-5xl bg-white/90 backdrop-blur-sm rounded-3xl shadow-lg p-6 sm:p-8 md:p-12">
+        <header className="flex justify-between items-center mb-8">
+            <div className="flex items-center gap-2">
+                <div className="bg-primary/10 p-2 rounded-full">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#4285F4"/>
+                        <path d="M12 6C9.24 6 7 8.24 7 11C7 12.75 7.97 14.25 9.5 15.18V18H14.5V15.18C16.03 14.25 17 12.75 17 11C17 8.24 14.76 6 12 6ZM12 14C10.34 14 9 12.66 9 11C9 9.34 10.34 8 12 8C13.66 8 15 9.34 15 11C15 12.66 13.66 14 12 14Z" fill="#4285F4"/>
+                    </svg>
                 </div>
-                <div className="w-full max-w-sm space-y-2">
-                  <form className="flex space-x-2">
-                    <Input
-                      type="text"
-                      placeholder={t('home.search_placeholder')}
-                      className="max-w-lg flex-1"
-                    />
-                    <Button type="submit">
-                      {t('home.filters_button')}
-                    </Button>
-                  </form>
-                </div>
-                 <Button asChild className="w-fit signup-button">
-                  <Link href="/signup">
-                    {t('home.cta_button')} <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
+                <span className="font-bold text-lg text-gray-800">EduNation Connect</span>
+            </div>
+            <Button asChild className="rounded-full font-bold signup-button">
+                <Link href="/signup">{t('header.signup')}</Link>
+            </Button>
+        </header>
+
+        <main>
+          <section className="text-center mb-10">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-3 font-headline">
+              {t('home.title')}
+            </h1>
+            <p className="max-w-2xl mx-auto text-gray-500 md:text-lg">
+              {t('home.description')}
+            </p>
+          </section>
+
+          <section className="mb-12">
+            <div className="w-full max-w-xl mx-auto">
+              <form className="flex items-center gap-2 p-2 bg-muted rounded-full shadow-inner">
+                <Search className="h-5 w-5 text-gray-400 ml-3" />
+                <Input
+                  type="text"
+                  placeholder={t('home.search_placeholder_new')}
+                  className="flex-1 bg-transparent border-none focus-visible:ring-0 focus-visible:ring-offset-0 text-base"
+                />
+                <Button type="submit" className="rounded-full px-6">
+                  {t('home.search_button')}
                 </Button>
-              </div>
-              <Image
-                src="https://picsum.photos/seed/hero/600/400"
-                width="600"
-                height="400"
-                alt="Hero"
-                className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last lg:aspect-square"
-                data-ai-hint="collaboration students"
-              />
+              </form>
             </div>
-          </div>
-        </section>
-        
-        <section id="posts" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
-          <div className="container px-4 md:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-              <Card className="bg-blue-100/50 dark:bg-blue-900/20">
-                <CardHeader>
-                  <CardTitle>{t('home.tabs.all')}</CardTitle>
-                  <CardDescription>Lihat semua kandungan.</CardDescription>
-                </CardHeader>
-              </Card>
-              <Card className="bg-yellow-100/50 dark:bg-yellow-900/20">
-                <CardHeader>
-                  <div className="flex items-start gap-4">
-                    <div className="bg-yellow-200 p-2 rounded-full">
-                      <Lightbulb className="h-6 w-6 text-yellow-600" />
-                    </div>
-                    <div>
-                      <CardTitle>{t('home.tabs.methods')}</CardTitle>
-                      <CardDescription>{t('home.tabs.methods_description')}</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-              </Card>
-              <Card className="bg-green-100/50 dark:bg-green-900/20">
-                <CardHeader>
-                  <div className="flex items-start gap-4">
-                    <div className="bg-green-200 p-2 rounded-full">
-                      <BookCopy className="h-6 w-6 text-green-600" />
-                    </div>
-                    <div>
-                      <CardTitle>{t('home.tabs.knowledge')}</CardTitle>
-                      <CardDescription>{t('home.tabs.knowledge_description')}</CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-              </Card>
+          </section>
+
+          <section className="mb-12">
+            <div className="flex items-center gap-2 mb-4">
+               <Zap className="h-6 w-6 text-orange-500" />
+               <h2 className="text-xl font-bold text-gray-800">{t('home.trending_title')}</h2>
             </div>
-            
-            <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {dummyPosts.map((post) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {dummyPosts.slice(0, 3).map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}
             </div>
+          </section>
 
-          </div>
-        </section>
-
-        <section className="w-full py-12 md:py-24 lg:py-32">
-            <div className="container px-4 md:px-6">
-                 <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-center mb-12 font-headline">{t('home.featured_contribution.title')}</h2>
-                <div className="grid gap-8 lg:grid-cols-2">
-                    <Image 
-                        src={featuredPost.imageUrl}
-                        alt={featuredPost.title}
-                        width={600}
-                        height={400}
-                        className="rounded-lg object-cover w-full aspect-video"
-                        data-ai-hint={featuredPost.imageHint}
-                    />
-                    <div className="flex flex-col justify-center space-y-4">
-                        <Badge className="w-fit">{featuredPost.subject}</Badge>
-                        <h3 className="text-2xl font-bold font-headline">{featuredPost.title}</h3>
-                        <p className="text-muted-foreground line-clamp-3">{featuredPost.content}</p>
-                        <div className="flex items-center gap-2">
-                            <Avatar>
-                                <AvatarImage src={featuredPost.author.avatarUrl} />
-                                <AvatarFallback>{featuredPost.author.name.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <span className="font-semibold">{featuredPost.author.name}</span>
-                        </div>
-                        <Button asChild variant="link" className="p-0 h-fit w-fit">
-                            <Link href={`/posts/${featuredPost.id}`}>
-                                {t('home.featured_contribution.read_more')} <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                        </Button>
-                    </div>
+           <section>
+            <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                    <Star className="h-6 w-6 text-yellow-500" />
+                    <h2 className="text-xl font-bold text-gray-800">{t('home.weekly_highlight_title')}</h2>
                 </div>
+                <Button variant="link" asChild>
+                    <Link href="#">{t('home.see_more_link')} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                </Button>
             </div>
-        </section>
-      </main>
+             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {dummyPosts.slice(3, 6).map((post) => (
+                <PostCard key={post.id} post={post} />
+              ))}
+            </div>
+          </section>
+
+        </main>
+      </div>
+
+       <Button asChild className="fixed bottom-8 right-8 rounded-full h-16 w-auto p-4 shadow-lg flex items-center gap-3 signup-button">
+         <Link href="/share">
+          <Lightbulb className="h-6 w-6" />
+          <span className="font-bold text-base">{t('home.share_idea_button')}</span>
+         </Link>
+       </Button>
     </div>
   );
 }

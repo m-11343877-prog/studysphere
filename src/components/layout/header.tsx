@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   Bell,
   Menu,
@@ -14,6 +14,7 @@ import {
   LogOut,
   LayoutGrid,
   Info,
+  Lightbulb,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -31,16 +32,22 @@ import Logo from './logo';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useTranslation } from '@/hooks/use-translation';
 import { useAuth } from '@/contexts/auth-context';
+import { cn } from '@/lib/utils';
 
 export default function Header() {
   const { isLoggedIn, user, logout } = useAuth();
   const { t } = useTranslation();
   const router = useRouter();
+  const pathname = usePathname();
 
   const handleLogout = () => {
     logout();
     router.push('/login');
   };
+  
+  if (pathname === '/') {
+    return null; // Don't render header on the new homepage
+  }
 
   return (
     <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
@@ -124,7 +131,7 @@ export default function Header() {
             </DropdownMenu>
           </div>
         ) : (
-          <div className="flex items-center gap-2">
+          <div className={cn("flex items-center gap-2", pathname !== '/' && "ml-auto")}>
             <Button asChild className="signup-button rounded-full font-bold">
                 <Link href="/signup">{t('header.signup')}</Link>
             </Button>

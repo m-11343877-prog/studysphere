@@ -19,30 +19,20 @@
     "home": {
         "title": "探索集体智慧",
         "description": "发现马来西亚各地的教育工作者和学生分享的创新教学方法和丰富知识。",
-        "tagline": "一个教师启发、学生共同成长的平台。",
-        "search_placeholder": "按关键字搜索，例如：科学、历史、小组合作...",
-        "search_placeholder_new": "搜索：科学、历史、小组合作…",
-        "filters_button": "筛选",
-        "cta_button": "开始探索",
-        "cta_button_new": "开始探索知识",
-        "tabs": {
-            "all": "全部",
-            "methods": "教学方法",
-            "methods_description": "使用游戏教数学的方法",
-            "knowledge": "知识库",
-            "knowledge_description": "解释和资源"
-        },
-        "featured_contribution": {
-            "title": "本周最受欢迎",
-            "read_more": "阅读更多"
-        }
+        "search_placeholder_new": "搜索关键字、科目或年级",
+        "search_button": "搜索",
+        "trending_title": "热门",
+        "weekly_highlight_title": "每周亮点",
+        "see_more_link": "查看更多",
+        "share_idea_button": "分享您的想法"
     },
     "post": {
         "type_method": "教学方法",
         "type_knowledge": "知识",
         "type_method_short": "方法",
         "type_knowledge_short": "知识",
-        "view_button": "阅读更多"
+        "view_button": "阅读更多",
+        "explore_button": "探索"
     },
     "comments": {
         "discussion_title": "讨论",

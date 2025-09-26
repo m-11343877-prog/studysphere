@@ -1,5 +1,21 @@
 import type { User, Post, Comment, Discussion, DiscussionMessage } from './types';
 
+// Replace picsum with more illustrative, cartoon-style images
+const getIllustrativeImageUrl = (seed: string, width: number = 600, height: number = 400) => {
+    // Using a placeholder service that allows for simple illustrations
+    // This is a conceptual example. In a real scenario, you'd use actual illustration URLs.
+    const illustrations: { [key: string]: string } = {
+        'post1': 'https://i.pinimg.com/564x/b6/a8/1c/b6a81c1c4f5e30575b952f47c3f3b1b6.jpg', // Gamified learning
+        'post2': 'https://i.pinimg.com/564x/c7/a4/82/c7a482f342e0084478330b6dbock888c3a.jpg', // Water cycle
+        'post3': 'https://i.pinimg.com/564x/a4/0c/33/a40c33a92a09374005b8b9815b80362f.jpg', // Interactive learning
+        'post4': 'https://i.pinimg.com/564x/d7/a7/3c/d7a73c09b5c2d3345d315993630a99e0.jpg', // Programming
+        'post5': 'https://i.pinimg.com/564x/6c/3a/b9/6c3ab98b67f4a2d815f9b4566c3c54d3.jpg', // History
+        'post6': 'https://i.pinimg.com/564x/f0/6b/9b/f06b9b1e9b2b5f7b0b2e1b1e1b1e1b1e.jpg', // Photosynthesis
+    };
+    return illustrations[seed] || `https://picsum.photos/seed/${seed}/${width}/${height}`;
+};
+
+
 export const dummyUsers: User[] = [
   { id: 'user-1', name: 'Ahmad Farid', displayName: 'Cikgu Ahmad', avatarUrl: 'https://picsum.photos/seed/user1/200/200', role: 'teacher', points: 1250 },
   { id: 'user-2', name: 'Siti Nurhaliza', displayName: 'Siti', avatarUrl: 'https://picsum.photos/seed/user2/200/200', role: 'student', points: 800 },
@@ -24,8 +40,8 @@ export const dummyPosts: Post[] = [
     type: 'method',
     comments: dummyComments,
     likesCount: 128,
-    imageUrl: 'https://picsum.photos/seed/post1/600/400',
-    imageHint: 'classroom education'
+    imageUrl: getIllustrativeImageUrl('post1'),
+    imageHint: 'classroom education game'
   },
   {
     id: 'post-2',
@@ -38,12 +54,12 @@ export const dummyPosts: Post[] = [
     type: 'knowledge',
     comments: [],
     likesCount: 72,
-    imageUrl: 'https://picsum.photos/seed/post2/600/400',
-    imageHint: 'nature water'
+    imageUrl: getIllustrativeImageUrl('post2'),
+    imageHint: 'nature water sun cloud'
   },
   {
     id: 'post-3',
-    title: 'Peer-to-Peer Teaching Strategy',
+    title: 'Interactive Learning through Storytelling',
     author: dummyUsers[2],
     createdAt: '5 days ago',
     content: 'Implementing a peer-to-peer teaching model where students teach concepts to each other. This reinforces their own understanding and develops communication skills.',
@@ -52,8 +68,8 @@ export const dummyPosts: Post[] = [
     type: 'method',
     comments: [],
     likesCount: 210,
-    imageUrl: 'https://picsum.photos/seed/post3/600/400',
-    imageHint: 'students collaborating'
+    imageUrl: getIllustrativeImageUrl('post3'),
+    imageHint: 'students learning cute'
   },
   {
     id: 'post-4',
@@ -66,7 +82,7 @@ export const dummyPosts: Post[] = [
     type: 'knowledge',
     comments: [],
     likesCount: 150,
-    imageUrl: 'https://picsum.photos/seed/post4/600/400',
+    imageUrl: getIllustrativeImageUrl('post4'),
     imageHint: 'coding computer'
   },
    {
@@ -80,8 +96,8 @@ export const dummyPosts: Post[] = [
     type: 'method',
     comments: [],
     likesCount: 98,
-    imageUrl: 'https://picsum.photos/seed/post5/600/400',
-    imageHint: 'library books'
+    imageUrl: getIllustrativeImageUrl('post5'),
+    imageHint: 'library books history'
   },
   {
     id: 'post-6',
@@ -94,8 +110,8 @@ export const dummyPosts: Post[] = [
     type: 'knowledge',
     comments: [],
     likesCount: 180,
-    imageUrl: 'https://picsum.photos/seed/post6/600/400',
-    imageHint: 'plant leaf'
+    imageUrl: getIllustrativeImageUrl('post6'),
+    imageHint: 'plant leaf nature'
   },
 ];
 
