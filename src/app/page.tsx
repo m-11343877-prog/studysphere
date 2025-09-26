@@ -69,35 +69,29 @@ export default function Home() {
           
           <section className="mb-12">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="p-6 flex flex-col items-center justify-center text-center bg-blue-50 border-blue-200">
+              <Link href="/" className="block hover:scale-105 transition-transform duration-200">
+                <Card className="p-6 flex flex-col items-center justify-center text-center bg-blue-50 border-blue-200 h-full">
                     <CardTitle className="font-bold text-blue-900">{t('home.tabs.all')}</CardTitle>
                 </Card>
-                 <Card className="p-6 flex flex-col items-center justify-center text-center bg-yellow-50 border-yellow-200">
+              </Link>
+              <Link href="/" className="block hover:scale-105 transition-transform duration-200">
+                <Card className="p-6 flex flex-col items-center justify-center text-center bg-yellow-50 border-yellow-200 h-full">
                     <Lightbulb className="h-8 w-8 text-yellow-500 mb-2" />
                     <CardTitle className="font-bold text-yellow-900">{t('home.tabs.methods')}</CardTitle>
                     <CardDescription className="text-sm">Contoh: Cara-cara mengajar matematik menggunakan permainan</CardDescription>
                 </Card>
-                 <Card className="p-6 flex flex-col items-center justify-center text-center bg-green-50 border-green-200">
+              </Link>
+              <Link href="/" className="block hover:scale-105 transition-transform duration-200">
+                <Card className="p-6 flex flex-col items-center justify-center text-center bg-green-50 border-green-200 h-full">
                     <BookCopy className="h-8 w-8 text-green-500 mb-2" />
                     <CardTitle className="font-bold text-green-900">{t('home.tabs.knowledge')}</CardTitle>
                     <CardDescription className="text-sm">Contoh: Ringkasan tentang proses fotosintesis</CardDescription>
                 </Card>
+              </Link>
             </div>
           </section>
 
-          <section className="mb-12">
-            <div className="flex items-center gap-2 mb-4">
-               <Zap className="h-6 w-6 text-orange-500" />
-               <h2 className="text-xl font-bold text-foreground">{t('home.trending_title')}</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {dummyPosts.slice(0, 3).map((post) => (
-                <PostCard key={post.id} post={post} />
-              ))}
-            </div>
-          </section>
-
-           <section>
+          <section>
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                     <Star className="h-6 w-6 text-yellow-500" />
@@ -109,6 +103,18 @@ export default function Home() {
             </div>
              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {dummyPosts.slice(3, 6).map((post) => (
+                <PostCard key={post.id} post={post} />
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-12">
+            <div className="flex items-center gap-2 mb-4">
+               <Zap className="h-6 w-6 text-orange-500" />
+               <h2 className="text-xl font-bold text-foreground">{t('home.trending_title')}</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {dummyPosts.slice(0, 3).map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}
             </div>
