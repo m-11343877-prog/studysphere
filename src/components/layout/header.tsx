@@ -45,8 +45,9 @@ export default function Header() {
     router.push('/login');
   };
   
-  if (pathname === '/') {
-    return null; // Don't render header on the new homepage
+  const authPages = ['/login', '/signup'];
+  if (pathname === '/' || authPages.includes(pathname)) {
+    return null; // Don't render header on the new homepage or auth pages
   }
 
   return (
@@ -61,15 +62,18 @@ export default function Header() {
             <span className="sr-only">Toggle navigation menu</span>
           </Button>
         </SheetTrigger>
-        <SheetContent side="left">
-           <SheetHeader className="p-4">
-              <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+        <SheetContent side="left" className="p-0">
+           <SheetHeader className="p-4 border-b">
+              <Logo />
             </SheetHeader>
-          <nav className="grid gap-6 text-lg font-medium p-4">
-            <Logo />
+          <nav className="grid gap-2 p-4">
              <Link href="/dashboard" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <LayoutGrid className="h-5 w-5" />
               {t('header.dashboard')}
+            </Link>
+             <Link href="/discussions" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+              <MessageSquare className="h-5 w-5" />
+              {t('header.discussions')}
             </Link>
             <Link href="/about" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <Info className="h-5 w-5" />
@@ -90,6 +94,12 @@ export default function Header() {
             >
                 {t('header.dashboard')}
             </Link>
+             <Link
+                href="/discussions"
+                className="text-muted-foreground transition-colors hover:text-foreground font-semibold"
+            >
+                {t('header.discussions')}
+            </Link>
             <Link
                 href="/about"
                 className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground font-semibold"
@@ -105,7 +115,7 @@ export default function Header() {
         </nav>
         
         {isLoggedIn && user ? (
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 ml-auto">
             <Button variant="ghost" size="icon" className="rounded-full">
                 <Bell className="h-5 w-5" />
                 <span className="sr-only">Toggle notifications</span>
@@ -131,7 +141,10 @@ export default function Header() {
             </DropdownMenu>
           </div>
         ) : (
-          <div className={cn("flex items-center gap-2", pathname !== '/' && "ml-auto")}>
+          <div className={cn("flex items-center gap-2", "ml-auto")}>
+             <Button variant="ghost" asChild>
+                <Link href="/login">{t('header.login')}</Link>
+            </Button>
             <Button asChild className="signup-button rounded-full font-bold">
                 <Link href="/signup">{t('header.signup')}</Link>
             </Button>

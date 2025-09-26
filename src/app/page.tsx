@@ -24,8 +24,8 @@ export default function Home() {
   const featuredPost = dummyPosts[0];
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-8">
-      <div className="w-full max-w-5xl bg-white/90 backdrop-blur-sm rounded-3xl shadow-lg p-6 sm:p-8 md:p-12">
+    <div className="flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-8 bg-muted/50">
+      <div className="w-full max-w-6xl bg-card rounded-3xl shadow-lg p-6 sm:p-8 md:p-12">
         <header className="flex justify-between items-center mb-8">
             <div className="flex items-center gap-2">
                 <div className="bg-primary/10 p-2 rounded-full">
@@ -34,7 +34,7 @@ export default function Home() {
                         <path d="M12 6C9.24 6 7 8.24 7 11C7 12.75 7.97 14.25 9.5 15.18V18H14.5V15.18C16.03 14.25 17 12.75 17 11C17 8.24 14.76 6 12 6ZM12 14C10.34 14 9 12.66 9 11C9 9.34 10.34 8 12 8C13.66 8 15 9.34 15 11C15 12.66 13.66 14 12 14Z" fill="#4285F4"/>
                     </svg>
                 </div>
-                <span className="font-bold text-lg text-gray-800">EduNation Connect</span>
+                <span className="font-bold text-lg text-foreground">EduNation Connect</span>
             </div>
             <Button asChild className="rounded-full font-bold signup-button">
                 <Link href="/signup">{t('header.signup')}</Link>
@@ -43,10 +43,10 @@ export default function Home() {
 
         <main>
           <section className="text-center mb-10">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-3 font-headline">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3 font-headline">
               {t('home.title')}
             </h1>
-            <p className="max-w-2xl mx-auto text-gray-500 md:text-lg">
+            <p className="max-w-2xl mx-auto text-muted-foreground md:text-lg">
               {t('home.description')}
             </p>
           </section>
@@ -66,11 +66,29 @@ export default function Home() {
               </form>
             </div>
           </section>
+          
+          <section className="mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="p-6 flex flex-col items-center justify-center text-center bg-blue-50 border-blue-200">
+                    <CardTitle className="font-bold text-blue-900">{t('home.tabs.all')}</CardTitle>
+                </Card>
+                 <Card className="p-6 flex flex-col items-center justify-center text-center bg-yellow-50 border-yellow-200">
+                    <Lightbulb className="h-8 w-8 text-yellow-500 mb-2" />
+                    <CardTitle className="font-bold text-yellow-900">{t('home.tabs.methods')}</CardTitle>
+                    <CardDescription className="text-sm">Contoh: Cara-cara mengajar matematik menggunakan permainan</CardDescription>
+                </Card>
+                 <Card className="p-6 flex flex-col items-center justify-center text-center bg-green-50 border-green-200">
+                    <BookCopy className="h-8 w-8 text-green-500 mb-2" />
+                    <CardTitle className="font-bold text-green-900">{t('home.tabs.knowledge')}</CardTitle>
+                    <CardDescription className="text-sm">Contoh: Ringkasan tentang proses fotosintesis</CardDescription>
+                </Card>
+            </div>
+          </section>
 
           <section className="mb-12">
             <div className="flex items-center gap-2 mb-4">
                <Zap className="h-6 w-6 text-orange-500" />
-               <h2 className="text-xl font-bold text-gray-800">{t('home.trending_title')}</h2>
+               <h2 className="text-xl font-bold text-foreground">{t('home.trending_title')}</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {dummyPosts.slice(0, 3).map((post) => (
@@ -83,7 +101,7 @@ export default function Home() {
             <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                     <Star className="h-6 w-6 text-yellow-500" />
-                    <h2 className="text-xl font-bold text-gray-800">{t('home.weekly_highlight_title')}</h2>
+                    <h2 className="text-xl font-bold text-foreground">{t('home.weekly_highlight_title')}</h2>
                 </div>
                 <Button variant="link" asChild>
                     <Link href="#">{t('home.see_more_link')} <ArrowRight className="ml-1 h-4 w-4" /></Link>

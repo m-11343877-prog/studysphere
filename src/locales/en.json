@@ -19,8 +19,20 @@
     "home": {
         "title": "Explore Collective Wisdom",
         "description": "Discover innovative teaching methods and a wealth of knowledge shared by educators and students from across Malaysia.",
+        "search_placeholder": "Search posts, topics, or subjects...",
         "search_placeholder_new": "Search for keywords, subjects, or grade levels",
         "search_button": "Search",
+        "filters_button": "Filters",
+        "cta_button": "Join the Community",
+        "featured_contribution": {
+            "title": "Featured Contribution",
+            "read_more": "Read more"
+        },
+        "tabs": {
+            "all": "All",
+            "methods": "Teaching Methods",
+            "knowledge": "Knowledge Base"
+        },
         "trending_title": "Trending",
         "weekly_highlight_title": "Weekly Highlight",
         "see_more_link": "See more",
