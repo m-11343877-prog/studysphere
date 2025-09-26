@@ -18,10 +18,21 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useState, useEffect } from "react";
+import type { Post } from "@/lib/types";
 
 export default function Home() {
   const { t } = useTranslation();
-  const featuredPost = dummyPosts[0];
+  const [filter, setFilter] = useState<'all' | 'method' | 'knowledge'>('all');
+  const [filteredPosts, setFilteredPosts] = useState<Post[]>(dummyPosts);
+  
+  useEffect(() => {
+    if (filter === 'all') {
+      setFilteredPosts(dummyPosts);
+    } else {
+      setFilteredPosts(dummyPosts.filter(post => post.type === filter));
+    }
+  }, [filter]);
 
   return (
     <div className="flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-8 bg-muted/50">
@@ -69,54 +80,40 @@ export default function Home() {
           
           <section className="mb-12">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Link href="/" className="block hover:scale-105 transition-transform duration-200">
-                <Card className="p-6 flex flex-col items-center justify-center text-center bg-blue-50 border-blue-200 h-full">
-                    <CardTitle className="font-bold text-blue-900">{t('home.tabs.all')}</CardTitle>
-                </Card>
-              </Link>
-              <Link href="/" className="block hover:scale-105 transition-transform duration-200">
-                <Card className="p-6 flex flex-col items-center justify-center text-center bg-yellow-50 border-yellow-200 h-full">
-                    <Lightbulb className="h-8 w-8 text-yellow-500 mb-2" />
-                    <CardTitle className="font-bold text-yellow-900">{t('home.tabs.methods')}</CardTitle>
-                    <CardDescription className="text-sm">Contoh: Cara-cara mengajar matematik menggunakan permainan</CardDescription>
-                </Card>
-              </Link>
-              <Link href="/" className="block hover:scale-105 transition-transform duration-200">
-                <Card className="p-6 flex flex-col items-center justify-center text-center bg-green-50 border-green-200 h-full">
-                    <BookCopy className="h-8 w-8 text-green-500 mb-2" />
-                    <CardTitle className="font-bold text-green-900">{t('home.tabs.knowledge')}</CardTitle>
-                    <CardDescription className="text-sm">Contoh: Ringkasan tentang proses fotosintesis</CardDescription>
-                </Card>
-              </Link>
+              <Card 
+                onClick={() => setFilter('all')}
+                className={`p-6 flex flex-col items-center justify-center text-center bg-blue-50 border-2 h-full cursor-pointer transition-all duration-200 ${filter === 'all' ? 'border-primary shadow-lg' : 'border-blue-200 hover:border-primary/50'}`}>
+                  <CardTitle className="font-bold text-blue-900">{t('home.tabs.all')}</CardTitle>
+              </Card>
+              <Card 
+                onClick={() => setFilter('method')}
+                className={`p-6 flex flex-col items-center justify-center text-center bg-yellow-50 border-2 h-full cursor-pointer transition-all duration-200 ${filter === 'method' ? 'border-primary shadow-lg' : 'border-yellow-200 hover:border-primary/50'}`}>
+                  <Lightbulb className="h-8 w-8 text-yellow-500 mb-2" />
+                  <CardTitle className="font-bold text-yellow-900">{t('home.tabs.methods')}</CardTitle>
+                  <CardDescription className="text-sm">Contoh: Cara-cara mengajar matematik menggunakan permainan</CardDescription>
+              </Card>
+              <Card 
+                onClick={() => setFilter('knowledge')}
+                className={`p-6 flex flex-col items-center justify-center text-center bg-green-50 border-2 h-full cursor-pointer transition-all duration-200 ${filter === 'knowledge' ? 'border-primary shadow-lg' : 'border-green-200 hover:border-primary/50'}`}>
+                  <BookCopy className="h-8 w-8 text-green-500 mb-2" />
+                  <CardTitle className="font-bold text-green-900">{t('home.tabs.knowledge')}</CardTitle>
+                  <CardDescription className="text-sm">Contoh: Ringkasan tentang proses fotosintesis</CardDescription>
+              </Card>
             </div>
           </section>
 
           <section>
-            <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                    <Star className="h-6 w-6 text-yellow-500" />
-                    <h2 className="text-xl font-bold text-foreground">{t('home.weekly_highlight_title')}</h2>
-                </div>
-                <Button variant="link" asChild>
-                    <Link href="#">{t('home.see_more_link')} <ArrowRight className="ml-1 h-4 w-4" /></Link>
-                </Button>
-            </div>
              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {dummyPosts.slice(3, 6).map((post) => (
-                <PostCard key={post.id} post={post} />
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <div className="flex items-center gap-2 mb-4">
-               <Zap className="h-6 w-6 text-orange-500" />
-               <h2 className="text-xl font-bold text-foreground">{t('home.trending_title')}</h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {dummyPosts.slice(0, 3).map((post) => (
-                <PostCard key={post.id} post={post} />
-              ))}
+              {filteredPosts.length > 0 ? (
+                filteredPosts.map((post) => (
+                  <PostCard key={post.id} post={post} />
+                ))
+              ) : (
+                <div className="col-span-full text-center py-16 border-dashed border-2 rounded-lg">
+                  <h2 className="text-xl font-semibold">Tiada siaran ditemui</h2>
+                  <p className="text-muted-foreground mt-2">Tiada siaran yang sepadan dengan kategori ini pada masa ini.</p>
+                </div>
+              )}
             </div>
           </section>
 
