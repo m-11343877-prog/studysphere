@@ -6,6 +6,7 @@
         "share": "贡献",
         "dashboard": "仪表板",
         "about": "关于",
+        "leaderboard": "排行榜",
         "search_placeholder": "搜索...",
         "login": "登录",
         "signup": "注册",
@@ -273,6 +274,18 @@
                 "role": "社区经理",
                 "description": "培养一个充满活力和支持性的教育工作者和学习者社区。"
             }
+        }
+    },
+    "leaderboard": {
+        "title": "排行榜",
+        "description": "查看社区中的顶尖贡献者。通过分享和互动赚取积分！",
+        "table_title": "顶尖贡献者",
+        "table_description": "我们最活跃和最有帮助的成员。",
+        "columns": {
+            "rank": "排名",
+            "user": "用户",
+            "role": "角色",
+            "points": "积分"
         }
     }
 }

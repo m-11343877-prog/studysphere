@@ -15,6 +15,7 @@ import {
   LayoutGrid,
   Info,
   Lightbulb,
+  Trophy,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -75,6 +76,10 @@ export default function Header() {
               <MessageSquare className="h-5 w-5" />
               {t('header.discussions')}
             </Link>
+             <Link href="/leaderboard" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+              <Trophy className="h-5 w-5" />
+              {t('header.leaderboard')}
+            </Link>
             <Link href="/about" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <Info className="h-5 w-5" />
               {t('header.about')}
@@ -99,6 +104,12 @@ export default function Header() {
                 className="text-muted-foreground transition-colors hover:text-foreground font-semibold"
             >
                 {t('header.discussions')}
+            </Link>
+            <Link
+                href="/leaderboard"
+                className="text-muted-foreground transition-colors hover:text-foreground font-semibold"
+            >
+                {t('header.leaderboard')}
             </Link>
             <Link
                 href="/about"

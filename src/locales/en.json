@@ -6,6 +6,7 @@
         "share": "Contribute",
         "dashboard": "Dashboard",
         "about": "About",
+        "leaderboard": "Leaderboard",
         "search_placeholder": "Search...",
         "login": "Login",
         "signup": "Sign Up",
@@ -285,6 +286,18 @@
                 "role": "Community Manager",
                 "description": "Fostering a vibrant and supportive community of educators and learners."
             }
+        }
+    },
+    "leaderboard": {
+        "title": "Leaderboard",
+        "description": "See who the top contributors are in the community. Earn points by sharing and engaging!",
+        "table_title": "Top Contributors",
+        "table_description": "Our most active and helpful members.",
+        "columns": {
+            "rank": "Rank",
+            "user": "User",
+            "role": "Role",
+            "points": "Points"
         }
     }
 }

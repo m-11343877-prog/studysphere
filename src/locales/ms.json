@@ -6,6 +6,7 @@
         "share": "Sumbang",
         "dashboard": "Papan Pemuka",
         "about": "Tentang",
+        "leaderboard": "Papan Pendahulu",
         "search_placeholder": "Cari...",
         "login": "Log Masuk",
         "signup": "Daftar",
@@ -273,6 +274,18 @@
                 "role": "Pengurus Komuniti",
                 "description": "Memupuk komuniti pendidik dan pelajar yang bersemangat dan menyokong."
             }
+        }
+    },
+    "leaderboard": {
+        "title": "Papan Pendahulu",
+        "description": "Lihat siapa penyumbang terbaik dalam komuniti. Dapatkan mata dengan berkongsi dan melibatkan diri!",
+        "table_title": "Penyumbang Teratas",
+        "table_description": "Ahli kami yang paling aktif dan membantu.",
+        "columns": {
+            "rank": "Kedudukan",
+            "user": "Pengguna",
+            "role": "Peranan",
+            "points": "Mata"
         }
     }
 }
