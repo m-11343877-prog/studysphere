@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-1">
-        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-primary/10">
+        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 bg-background">
           <div className="container px-4 md:px-6">
             <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
               <div className="flex flex-col justify-center space-y-4">
@@ -45,7 +45,7 @@ export default function Home() {
                       placeholder={t('home.search_placeholder')}
                       className="max-w-lg flex-1"
                     />
-                    <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    <Button type="submit">
                       {t('home.filters_button')}
                     </Button>
                   </form>
@@ -68,7 +68,7 @@ export default function Home() {
           </div>
         </section>
         
-        <section id="posts" className="w-full py-12 md:py-24 lg:py-32 bg-muted">
+        <section id="posts" className="w-full py-12 md:py-24 lg:py-32 bg-muted/20">
           <div className="container px-4 md:px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
               <Card className="bg-blue-100/50 dark:bg-blue-900/20">
@@ -105,7 +105,7 @@ export default function Home() {
               </Card>
             </div>
             
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {dummyPosts.map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}
