@@ -12,6 +12,26 @@ import CommentSection from '@/components/comment-section';
 import { Separator } from '@/components/ui/separator';
 import { useTranslation } from '@/hooks/use-translation';
 
+// Helper function to render content with special formatting for headings
+const renderContent = (content: string) => {
+  const lines = content.split('\n');
+  return lines.map((line, index) => {
+    if (line.match(/^(🎯|🧑‍🤝‍🧑|💬|Kelebihan peer-to-peer:)/)) {
+      return (
+        <h3 key={index} className="font-serif text-2xl font-bold mt-6 mb-2 text-primary/90">
+          {line}
+        </h3>
+      );
+    }
+    return (
+      <p key={index} className="mb-4">
+        {line}
+      </p>
+    );
+  });
+};
+
+
 export default function PostDetailPage({ params: paramsProp }: { params: { id: string } }) {
   const params = React.use(paramsProp as any) as { id: string };
   const { t } = useTranslation();
@@ -55,7 +75,7 @@ export default function PostDetailPage({ params: paramsProp }: { params: { id: s
           </div>
         </header>
         
-        <div className="relative h-64 md:h-96 w-full rounded-lg overflow-hidden shadow-lg">
+        <div className="relative h-64 md:h-96 w-full rounded-2xl overflow-hidden shadow-lg">
           <Image
             src={post.imageUrl}
             alt={post.title}
@@ -65,8 +85,8 @@ export default function PostDetailPage({ params: paramsProp }: { params: { id: s
           />
         </div>
         
-        <article className="prose prose-lg max-w-none text-foreground leading-relaxed">
-          <p>{post.content}</p>
+        <article className="prose-lg max-w-none text-foreground/90 leading-relaxed">
+          {renderContent(post.content)}
         </article>
         
         <Separator />
