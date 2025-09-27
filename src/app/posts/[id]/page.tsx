@@ -16,16 +16,20 @@ import { useTranslation } from '@/hooks/use-translation';
 const renderContent = (content: string) => {
   const lines = content.split('\n');
   return lines.map((line, index) => {
-    if (line.match(/^(🎯|🧑‍🤝‍🧑|💬|Kelebihan peer-to-peer:)/)) {
+    // Regex to match lines starting with an emoji, ##, *, or specific keywords
+    if (line.match(/^(🎯|🧑‍🤝‍🧑|💬|Kelebihan peer-to-peer:|##|.*:$)/)) {
+      const cleanedLine = line.replace(/^(##\s*)/, ''); // Remove '## ' from the start
       return (
         <h3 key={index} className="font-serif text-2xl font-bold mt-6 mb-2 text-primary/90">
-          {line}
+          {cleanedLine}
         </h3>
       );
     }
+    // Remove markdown-style bolding (**) and render as plain text for now
+    const plainLine = line.replace(/\*\*(.*?)\*\*/g, '$1');
     return (
       <p key={index} className="mb-4">
-        {line}
+        {plainLine}
       </p>
     );
   });

@@ -90,7 +90,7 @@ export const dummyPosts: Post[] = [
     title: 'Flipped Classroom in History',
     author: dummyUsers[0],
     createdAt: '1 week ago',
-    content: 'My experience with flipping the classroom for Sejarah. Students watch lectures at home and we use class time for in-depth discussions, debates, and source analysis. Engagement has skyrocketed!',
+    content: 'Subjek Sejarah sering dilihat sebagai hafalan fakta dan tarikh semata-mata. Namun, dengan kaedah Flipped Classroom, pembelajaran Sejarah boleh menjadi lebih menarik, interaktif, dan membina kemahiran berfikir aras tinggi.\n## 📖 Apa Itu Flipped Classroom?\nFlipped Classroom ialah pendekatan pembelajaran di mana murid belajar isi kandungan utama di rumah (melalui video, artikel, nota digital), dan masa kelas digunakan untuk aktiviti interaktif seperti diskusi, kuiz, debat, atau projek kumpulan.\nDengan cara ini, murid datang ke kelas sudah mempunyai gambaran asas tentang topik. Masa di kelas tidak lagi dihabiskan untuk lecture, sebaliknya fokus pada pemahaman mendalam dan aplikasi.\n*Contoh pelaksanaan:*\n*Dalam kelas:*\nGuru membahagikan murid kepada kumpulan kecil.\nSetiap kumpulan berbincang tentang kesan positif/negatif perjanjian tersebut.\nMurid membentangkan hasil perbincangan dan ada yang buat peta minda',
     subject: 'History',
     gradeLevel: 'Form 2',
     type: 'method',
