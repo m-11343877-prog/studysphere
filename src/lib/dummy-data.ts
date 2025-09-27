@@ -34,7 +34,7 @@ export const dummyPosts: Post[] = [
     title: 'Gamified Quizzes for Active Learning',
     author: dummyUsers[0],
     createdAt: '2 days ago',
-    content: 'Detailed explanation of how to use gamified quizzes to increase student engagement and retention. This method involves using platforms like Kahoot! or Quizlet Live to create a competitive and fun learning environment.',
+    content: '### 📌 Apa itu Gamified Quizzes?\n“Gamified Quizzes” bermaksud **kuiz pembelajaran yang dijadikan seperti permainan**.\nContohnya, soalan dibentangkan dalam bentuk *game* di skrin (guna aplikasi seperti **Kahoot!**, **Quizizz**, atau **Quizlet Live**) di mana murid boleh jawab dengan cepat dan dapat markah serta kedudukan ranking secara *real-time*.\n\n### 🌟 KELEBIHAN GAMIFIED QUIZZES\n1. **Menarik minat pelajar** – sebab ada elemen pertandingan dan grafik berwarna-warni.\n2. **Meningkatkan penglibatan** – murid lebih aktif sebab nak bersaing dengan kawan-kawan.\n3. **Mudah ingat pelajaran** – soalan berbentuk permainan bantu mengulang kaji sambil seronok.\n4. **Maklum balas segera** – pelajar tahu terus jawapan betul/salah.\n5. **Menggalakkan kerjasama** – kalau main dalam kumpulan, pelajar belajar bekerjasama.\n\n### 🛠️ CARA NAK GUNA\n1. **Pilih platform** – contohnya **Kahoot!**, **Quizizz** atau **Quizlet Live**.\n2. **Bina kuiz** – masukkan soalan (MCQ, betul/salah, padanan).\n3. **Share kod game** – murid masuk pakai kod di handphone/laptop.\n4. **Main & jawab** – pelajar jawab soalan secara live.',
     subject: 'Science',
     gradeLevel: 'Form 4',
     type: 'method',

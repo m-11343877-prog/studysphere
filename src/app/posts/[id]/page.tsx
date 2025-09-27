@@ -16,12 +16,13 @@ import { useTranslation } from '@/hooks/use-translation';
 const renderContent = (content: string) => {
   const lines = content.split('\n');
   return lines.map((line, index) => {
-    // Regex to match lines starting with an emoji, ##, *, or specific keywords
-    if (line.match(/^(🎯|🧑‍🤝‍🧑|💬|Kelebihan peer-to-peer:|##|.*:$)/)) {
-      const cleanedLine = line.replace(/^(##\s*)/, ''); // Remove '## ' from the start
+    // Regex to match lines starting with an emoji, ##, or specific keywords
+    if (line.match(/^(🎯|🧑‍🤝‍🧑|💬|🌟|🛠️|###|Kelebihan peer-to-peer:|##|.*:$)/)) {
+      const cleanedLine = line.replace(/^(###\s*|##\s*)/, ''); // Remove '## ' or '### ' from the start
+      const plainLine = cleanedLine.replace(/\*\*(.*?)\*\*/g, '$1');
       return (
         <h3 key={index} className="font-serif text-2xl font-bold mt-6 mb-2 text-primary/90">
-          {cleanedLine}
+          {plainLine}
         </h3>
       );
     }
