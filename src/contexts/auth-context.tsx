@@ -10,7 +10,7 @@ import {
   type User as FirebaseUser
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { dummyUsers } from '@/lib/dummy-data';
+import { dummyUsers, dummyPosts } from '@/lib/dummy-data';
 import type { User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
@@ -28,6 +28,35 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Seed a default user to ensure data integrity for posts
+const seedInitialUser = () => {
+    const cikguAhmadExists = dummyUsers.some(u => u.email === 'ahmad@gmail.com');
+    if (!cikguAhmadExists) {
+        const cikguAhmad: User = { 
+            id: 'user-1', 
+            name: 'Ahmad Farid', 
+            displayName: 'Cikgu Ahmad', 
+            email: 'ahmad@gmail.com', 
+            avatarUrl: 'https://picsum.photos/seed/user1/200/200', 
+            role: 'teacher', 
+            points: 1250, 
+            school: 'SMK Taman Indah', 
+            aboutMe: 'Passionate Science teacher from SMK Taman Indah. Focused on making learning interactive and fun. Always looking for new ways to engage students.' 
+        };
+        dummyUsers.push(cikguAhmad);
+
+        // Re-assign author for relevant posts
+        dummyPosts.forEach(post => {
+            if (['post-1', 'post-5'].includes(post.id)) {
+                post.author = cikguAhmad;
+            }
+        });
+    }
+};
+
+seedInitialUser();
+
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
@@ -43,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Find user in our dummy data by email
         const appUser = dummyUsers.find(u => u.email === fbUser.email);
         setUser(appUser || null);
-        setIsLoggedIn(true);
+        setIsLoggedIn(!!appUser);
       } else {
         setUser(null);
         setIsLoggedIn(false);
@@ -66,7 +95,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(appUser);
         setIsLoggedIn(true);
       } else {
-         throw new Error("No matching user profile found.");
+         // This case should ideally not happen if signup is the only entry point
+         // But as a fallback, let's create a profile.
+         const newUser: User = {
+            id: fbUser.uid,
+            name: fbUser.displayName || 'New User',
+            displayName: fbUser.displayName || 'New User',
+            email: fbUser.email!,
+            avatarUrl: `https://picsum.photos/seed/${fbUser.uid}/200/200`,
+            role: fbUser.email!.endsWith('@moe-dl.edu.my') ? 'student' : 'teacher',
+            points: 0,
+            school: 'Unknown',
+            aboutMe: "",
+         };
+         dummyUsers.push(newUser);
+         setUser(newUser);
+         setIsLoggedIn(true);
       }
 
       setLoading(false);
@@ -115,6 +159,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = async () => {
     await signOut(auth);
     setUser(null);
+    setFirebaseUser(null);
     setIsLoggedIn(false);
     router.push('/login');
   };
