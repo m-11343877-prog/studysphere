@@ -48,14 +48,12 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
-        <div className="flex items-center gap-4">
-            <SidebarTrigger asChild>
-                <Button variant="ghost" className="p-2">
-                    <Logo />
-                </Button>
-            </SidebarTrigger>
-        </div>
+    <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 sm:py-4">
+        <SidebarTrigger asChild>
+          <Button variant="ghost" size="icon" className="sm:hidden">
+            <Logo />
+          </Button>
+        </SidebarTrigger>
 
       <Sheet>
         <SheetTrigger asChild>
@@ -92,7 +90,7 @@ export default function Header() {
           </nav>
         </SheetContent>
       </Sheet>
-      <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
+      <div className="ml-auto flex items-center gap-4">
         {isLoggedIn && user ? (
           <div className="flex items-center gap-4 ml-auto">
             <Button variant="ghost" size="icon" className="rounded-full">

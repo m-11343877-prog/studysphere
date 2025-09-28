@@ -13,6 +13,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarSeparator,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
 import Link from 'next/link';
@@ -20,6 +21,7 @@ import { useTranslation } from "@/hooks/use-translation";
 import { LayoutGrid, MessageSquare, Trophy, Info, PlusCircle, Settings, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "../ui/button";
+import Logo from "./logo";
 
 const AppSidebar = () => {
     const pathname = usePathname();
@@ -35,7 +37,14 @@ const AppSidebar = () => {
     ];
 
     return (
-        <Sidebar collapsible="icon">
+        <Sidebar collapsible="icon" variant="sidebar" side="left">
+          <SidebarHeader>
+            <SidebarTrigger asChild>
+                <Button variant="ghost" className="p-2 hidden sm:flex">
+                    <Logo />
+                </Button>
+            </SidebarTrigger>
+          </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             {menuItems.map(item => (
