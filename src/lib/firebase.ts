@@ -4,12 +4,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyD-REALKEY",
-  authDomain: "EduNation_Connect.firebaseapp.com",
-  projectId: "EduNation_Connect",
-  storageBucket: "EduNation_Connect.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef123456"
+  apiKey: "SECRET_API_KEY",
+  authDomain: "studysphere-3e357.firebaseapp.com",
+  projectId: "studysphere-3e357",
+  storageBucket: "studysphere-3e357.appspot.com",
+  messagingSenderId: "935816999336",
+  appId: "1:935816999336:web:130b35522709651586d795"
 };
 
 // Initialize Firebase
