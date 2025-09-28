@@ -40,7 +40,7 @@ const AppSidebar = () => {
           <SidebarMenu>
             {menuItems.map(item => (
                 <SidebarMenuItem key={item.href}>
-                    <Link href={item.href} legacyBehavior passHref>
+                    <Link href={item.href}>
                         <SidebarMenuButton
                             isActive={pathname.startsWith(item.href)}
                             tooltip={item.label}
@@ -56,7 +56,7 @@ const AppSidebar = () => {
         <SidebarFooter>
           <SidebarMenu>
              <SidebarMenuItem>
-                <Link href="/settings" legacyBehavior passHref>
+                <Link href="/settings">
                     <SidebarMenuButton tooltip={t('header.user_menu.settings')}>
                         <Settings />
                         <span>{t('header.user_menu.settings')}</span>
