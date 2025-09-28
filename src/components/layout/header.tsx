@@ -51,9 +51,15 @@ export default function Header() {
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:h-auto sm:border-0 sm:bg-transparent sm:px-6 sm:py-4">
         <SidebarTrigger asChild>
           <Button variant="ghost" size="icon" className="sm:hidden">
-            <Logo />
+            <Menu className="h-5 w-5" />
+            <span className="sr-only">Toggle Sidebar</span>
           </Button>
         </SidebarTrigger>
+      
+      <div className="hidden sm:block">
+        <Logo />
+      </div>
+
 
       <Sheet>
         <SheetTrigger asChild>
