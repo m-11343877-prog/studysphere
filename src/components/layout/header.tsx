@@ -58,11 +58,6 @@ export default function Header() {
             </SidebarTrigger>
         </div>
       
-      <div className="hidden sm:block">
-        {/* The logo is now in the sidebar header for desktop */}
-      </div>
-
-
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="outline" size="icon" className="shrink-0 md:hidden">
