@@ -31,7 +31,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useTranslation } from '@/hooks/use-translation';
 import { useAuth } from '@/contexts/auth-context';
 import { cn } from '@/lib/utils';
-import { SidebarTrigger } from '../ui/sidebar';
 
 export default function Header() {
   const { isLoggedIn, user, logout } = useAuth();
@@ -49,12 +48,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
-        <SidebarTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle Sidebar</span>
-            </Button>
-        </SidebarTrigger>
+        <Link href="/" className="flex items-center gap-2 md:hidden">
+            <Logo />
+        </Link>
       
       <Sheet>
         <SheetTrigger asChild>
@@ -65,7 +61,9 @@ export default function Header() {
         </SheetTrigger>
         <SheetContent side="left" className="p-0">
            <SheetHeader className="p-4 border-b">
-              <Logo />
+                <Link href="/" className="flex items-center gap-2">
+                    <Logo />
+                </Link>
             </SheetHeader>
           <nav className="grid gap-2 p-4">
              <Link href="/dashboard" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
@@ -91,7 +89,32 @@ export default function Header() {
           </nav>
         </SheetContent>
       </Sheet>
+
+      <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+          <Link href="/" className="flex items-center gap-2">
+            <Logo />
+          </Link>
+          <Link href="/dashboard" className="text-muted-foreground transition-colors hover:text-foreground">
+            {t('header.dashboard')}
+          </Link>
+          <Link href="/discussions" className="text-muted-foreground transition-colors hover:text-foreground">
+            {t('header.discussions')}
+          </Link>
+          <Link href="/leaderboard" className="text-muted-foreground transition-colors hover:text-foreground">
+            {t('header.leaderboard')}
+          </Link>
+          <Link href="/about" className="text-muted-foreground transition-colors hover:text-foreground">
+            {t('header.about')}
+          </Link>
+      </div>
+
       <div className="ml-auto flex items-center gap-4">
+        <Button variant="outline" size="sm" asChild>
+            <Link href="/share">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                {t('header.share')}
+            </Link>
+        </Button>
         {isLoggedIn && user ? (
           <div className="flex items-center gap-4 ml-auto">
             <Button variant="ghost" size="icon" className="rounded-full">
