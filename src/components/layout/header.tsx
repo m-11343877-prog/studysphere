@@ -2,19 +2,17 @@
 "use client";
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   Bell,
   Menu,
   MessageSquare,
   PlusCircle,
-  Search,
   Settings,
   User,
   LogOut,
   LayoutGrid,
   Info,
-  Lightbulb,
   Trophy,
 } from 'lucide-react';
 
@@ -27,8 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '@/components/ui/sheet';
 import Logo from './logo';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useTranslation } from '@/hooks/use-translation';
@@ -38,12 +35,10 @@ import { cn } from '@/lib/utils';
 export default function Header() {
   const { isLoggedIn, user, logout } = useAuth();
   const { t } = useTranslation();
-  const router = useRouter();
   const pathname = usePathname();
 
   const handleLogout = () => {
     logout();
-    router.push('/login');
   };
   
   const authPages = ['/login', '/signup'];

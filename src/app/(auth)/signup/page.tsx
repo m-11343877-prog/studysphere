@@ -2,8 +2,12 @@
 "use client";
 
 import Link from "next/link";
-import { FileUp } from "lucide-react";
+import { FileUp, Loader2 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/contexts/auth-context";
+import { useToast } from "@/hooks/use-toast";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +24,52 @@ import Logo from "@/components/layout/logo";
 
 export default function SignupPage() {
   const { t } = useTranslation();
+  const { signup } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+  
+  const [studentEmail, setStudentEmail] = useState('');
+  const [studentPassword, setStudentPassword] = useState('');
+  const [teacherEmail, setTeacherEmail] = useState('');
+  const [teacherPassword, setTeacherPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState("student");
+
+  const handleSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    const email = activeTab === 'student' ? studentEmail : teacherEmail;
+    const password = activeTab === 'student' ? studentPassword : teacherPassword;
+
+    // Validate MOE email for students
+    if (activeTab === 'student' && !email.endsWith('@moe-dl.edu.my')) {
+        toast({
+            title: "Invalid Email",
+            description: "Students must use an official MOE email (@moe-dl.edu.my).",
+            variant: "destructive",
+        });
+        setIsLoading(false);
+        return;
+    }
+
+    const { success, error } = await signup(email, password);
+    setIsLoading(false);
+
+    if (success) {
+      toast({
+        title: "Account Created",
+        description: "Your account has been successfully created. Please log in.",
+      });
+      router.push("/login");
+    } else {
+      toast({
+        title: "Signup Failed",
+        description: error || "Could not create an account. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background p-4">
@@ -32,75 +82,85 @@ export default function SignupPage() {
           <CardDescription>{t('signup.description')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="student" className="w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="student">{t('signup.student.tab')}</TabsTrigger>
               <TabsTrigger value="teacher">{t('signup.teacher.tab')}</TabsTrigger>
             </TabsList>
-            <TabsContent value="student" className="pt-4">
-              <div className="grid gap-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="student-name">{t('signup.full_name_label')}</Label>
-                  <Input id="student-name" placeholder="Ahmad Farid" required />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="student-email">{t('signup.student.email_label')}</Label>
-                  <Input
-                    id="student-email"
-                    type="email"
-                    placeholder="name@moe-dl.edu.my"
-                    required
-                  />
-                  <p className="text-xs text-muted-foreground">{t('signup.student.email_description')}</p>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="student-password">{t('signup.password_label')}</Label>
-                  <Input id="student-password" type="password" />
-                </div>
-                <Button type="submit" className="w-full">
-                  {t('signup.student.create_account_button')}
-                </Button>
-              </div>
-            </TabsContent>
-            <TabsContent value="teacher" className="pt-4">
-              <div className="grid gap-4">
-                <div className="grid gap-2">
-                  <Label htmlFor="teacher-name">{t('signup.full_name_label')}</Label>
-                  <Input id="teacher-name" placeholder="Cikgu Siti" required />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="teacher-email">{t('signup.teacher.email_label')}</Label>
-                  <Input
-                    id="teacher-email"
-                    type="email"
-                    placeholder="name@example.com"
-                    required
-                  />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="teacher-school">{t('signup.teacher.school_name_label')}</Label>
-                  <Input id="teacher-school" placeholder="SMK Taman Indah" required />
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="teacher-proof">{t('signup.teacher.proof_label')}</Label>
-                  <div className="relative">
-                    <Button variant="outline" className="w-full justify-start text-muted-foreground font-normal">
-                      <FileUp className="mr-2 h-4 w-4" />
-                      {t('signup.teacher.proof_placeholder')}
-                    </Button>
-                    <Input id="teacher-proof" type="file" className="absolute inset-0 opacity-0 w-full h-full cursor-pointer" />
+            <form onSubmit={handleSignup}>
+              <TabsContent value="student" className="pt-4">
+                <div className="grid gap-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="student-name">{t('signup.full_name_label')}</Label>
+                    <Input id="student-name" placeholder="Ahmad Farid" required disabled={isLoading} />
                   </div>
-                  <p className="text-xs text-muted-foreground">{t('signup.teacher.proof_description')}</p>
+                  <div className="grid gap-2">
+                    <Label htmlFor="student-email">{t('signup.student.email_label')}</Label>
+                    <Input
+                      id="student-email"
+                      type="email"
+                      placeholder="name@moe-dl.edu.my"
+                      required
+                      value={studentEmail}
+                      onChange={(e) => setStudentEmail(e.target.value)}
+                      disabled={isLoading}
+                    />
+                    <p className="text-xs text-muted-foreground">{t('signup.student.email_description')}</p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="student-password">{t('signup.password_label')}</Label>
+                    <Input id="student-password" type="password" required value={studentPassword} onChange={(e) => setStudentPassword(e.target.value)} disabled={isLoading} />
+                  </div>
+                  <Button type="submit" className="w-full" disabled={isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {t('signup.student.create_account_button')}
+                  </Button>
                 </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="teacher-password">{t('signup.password_label')}</Label>
-                  <Input id="teacher-password" type="password" />
+              </TabsContent>
+              <TabsContent value="teacher" className="pt-4">
+                <div className="grid gap-4">
+                  <div className="grid gap-2">
+                    <Label htmlFor="teacher-name">{t('signup.full_name_label')}</Label>
+                    <Input id="teacher-name" placeholder="Cikgu Siti" required disabled={isLoading} />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="teacher-email">{t('signup.teacher.email_label')}</Label>
+                    <Input
+                      id="teacher-email"
+                      type="email"
+                      placeholder="name@example.com"
+                      required
+                      value={teacherEmail}
+                      onChange={(e) => setTeacherEmail(e.target.value)}
+                      disabled={isLoading}
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="teacher-school">{t('signup.teacher.school_name_label')}</Label>
+                    <Input id="teacher-school" placeholder="SMK Taman Indah" required disabled={isLoading} />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="teacher-proof">{t('signup.teacher.proof_label')}</Label>
+                    <div className="relative">
+                      <Button variant="outline" className="w-full justify-start text-muted-foreground font-normal">
+                        <FileUp className="mr-2 h-4 w-4" />
+                        {t('signup.teacher.proof_placeholder')}
+                      </Button>
+                      <Input id="teacher-proof" type="file" className="absolute inset-0 opacity-0 w-full h-full cursor-pointer" disabled={isLoading} />
+                    </div>
+                    <p className="text-xs text-muted-foreground">{t('signup.teacher.proof_description')}</p>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label htmlFor="teacher-password">{t('signup.password_label')}</Label>
+                    <Input id="teacher-password" type="password" required value={teacherPassword} onChange={(e) => setTeacherPassword(e.target.value)} disabled={isLoading}/>
+                  </div>
+                  <Button type="submit" className="w-full" disabled={isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {t('signup.teacher.create_account_button')}
+                  </Button>
                 </div>
-                <Button type="submit" className="w-full">
-                  {t('signup.teacher.create_account_button')}
-                </Button>
-              </div>
-            </TabsContent>
+              </TabsContent>
+            </form>
           </Tabs>
 
           <div className="mt-4 text-center text-sm">

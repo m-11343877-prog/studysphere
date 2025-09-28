@@ -27,13 +27,13 @@ export default function RootLayout({
 
       </head>
       <body>
-        <AuthProvider>
-          <SettingsProvider>
+        <SettingsProvider>
+          <AuthProvider>
               <ClientLayout>
                   {children}
               </ClientLayout>
-          </SettingsProvider>
-        </AuthProvider>
+          </AuthProvider>
+        </SettingsProvider>
       </body>
     </html>
   );

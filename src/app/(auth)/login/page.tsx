@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Logo from "@/components/layout/logo";
 import { useToast } from "@/hooks/use-toast";
+import { Loader2 } from "lucide-react";
 
 export default function LoginPage() {
   const { t } = useTranslation();
@@ -27,18 +28,20 @@ export default function LoginPage() {
   const { toast } = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // This is a mock login, it will always succeed with any input
-    const success = login(email);
+    setIsLoading(true);
+    const { success, error } = await login(email, password);
+    setIsLoading(false);
+
     if (success) {
       router.push("/");
     } else {
-      // This part is currently unreachable with the mock login
       toast({
         title: "Login Failed",
-        description: "Invalid credentials. Please try again.",
+        description: error || "Invalid credentials. Please try again.",
         variant: "destructive",
       });
     }
@@ -61,10 +64,11 @@ export default function LoginPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="name@moe-dl.edu.my"
+                placeholder="name@example.com"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
               />
             </div>
             <div className="grid gap-2">
@@ -77,14 +81,14 @@ export default function LoginPage() {
               <Input 
                 id="password" 
                 type="password" 
+                required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
               />
-               <p className="text-xs text-muted-foreground pt-1">
-                For this demo, any email and password will work.
-              </p>
             </div>
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full" disabled={isLoading}>
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {t('login.login_button')}
             </Button>
           </form>
