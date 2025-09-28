@@ -49,12 +49,14 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
-        <SidebarTrigger asChild className="md:hidden">
-            <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle Sidebar</span>
-            </Button>
-        </SidebarTrigger>
+        <div className="md:hidden">
+            <SidebarTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <Menu className="h-5 w-5" />
+                    <span className="sr-only">Toggle Sidebar</span>
+                </Button>
+            </SidebarTrigger>
+        </div>
       
       <Sheet>
         <SheetTrigger asChild>
