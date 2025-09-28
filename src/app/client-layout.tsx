@@ -24,9 +24,9 @@ export default function ClientLayout({
         key={`${theme}-${language}`} // Force re-render on language change
       >
         <AppSidebar />
-        <Header />
-        <SidebarInset>
-            <main>{children}</main>
+        <SidebarInset className="flex flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
         </SidebarInset>
         <Toaster />
       </div>

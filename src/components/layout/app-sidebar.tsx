@@ -41,10 +41,10 @@ const AppSidebar = () => {
 
     return (
         <Sidebar collapsible="icon" variant="sidebar" side="left">
-          <SidebarHeader>
-             <Button variant="ghost" size="icon" className="p-2 hidden sm:flex" onClick={toggleSidebar}>
-                <PanelLeft />
-             </Button>
+          <SidebarHeader className="border-b">
+            <div className="h-16 flex items-center px-4">
+              <Logo />
+            </div>
           </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
@@ -63,7 +63,7 @@ const AppSidebar = () => {
             ))}
           </SidebarMenu>
         </SidebarContent>
-        <SidebarFooter>
+        <SidebarFooter className="border-t">
           <SidebarMenu>
              <SidebarMenuItem>
                 <Link href="/settings">
