@@ -4,7 +4,7 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "SECRET_API_KEY",
+  apiKey: "AIzaSyCHUCtO_J7v2rBCsJv_t35j4oWw-sCcaFk",
   authDomain: "studysphere-3e357.firebaseapp.com",
   projectId: "studysphere-3e357",
   storageBucket: "studysphere-3e357.appspot.com",
