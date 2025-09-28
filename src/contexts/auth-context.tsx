@@ -22,7 +22,7 @@ interface AuthContextType {
   firebaseUser: FirebaseUser | null;
   login: (email: string, password: string) => Promise<{success: boolean, error?: string}>;
   logout: () => void;
-  signup: (email: string, password: string, name: string) => Promise<{success: boolean, error?: string}>;
+  signup: (email: string, password: string, name: string, school: string) => Promise<{success: boolean, error?: string}>;
   updateUser: (newUserData: Partial<User>) => void;
 }
 
@@ -77,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
   
-  const signup = async (email: string, password: string, name: string) => {
+  const signup = async (email: string, password: string, name: string, school: string) => {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const fbUser = userCredential.user;
@@ -92,7 +92,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         email: email,
         avatarUrl: `https://picsum.photos/seed/${fbUser.uid}/200/200`,
         role: isStudent ? 'student' : 'teacher',
-        points: 0
+        points: 0,
+        school: school,
+        aboutMe: "",
       };
       
       // Add the new user to our "database"

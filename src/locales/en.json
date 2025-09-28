@@ -129,6 +129,7 @@
         "edit_profile_button": "Edit Profile",
         "about_me_title": "About Me",
         "about_me_content": "Passionate Science teacher from SMK Taman Indah. Focused on making learning interactive and fun. Always looking for new ways to engage students.",
+        "no_about_me": "You haven't written anything about yourself yet. Click 'Edit Profile' to add a description!",
         "interests_title": "Interests & Expertise",
         "interest_gamification": "Gamification",
         "interest_active_learning": "Active Learning",
@@ -144,6 +145,7 @@
             "real_name_label": "Government Name",
             "real_name_description": "Your real name cannot be changed.",
             "display_name_label": "Display Name",
+            "about_me_placeholder": "Tell us a little about yourself...",
             "avatar_label": "Profile Picture",
             "cancel_button": "Cancel",
             "save_button": "Save Changes"

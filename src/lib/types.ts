@@ -6,6 +6,8 @@ export type User = {
   avatarUrl: string;
   role: 'student' | 'teacher';
   points: number;
+  school?: string;
+  aboutMe?: string;
 };
 
 export type Comment = {

@@ -117,6 +117,7 @@
         "edit_profile_button": "Sunting Profil",
         "about_me_title": "Tentang Saya",
         "about_me_content": "Guru Sains yang bersemangat dari SMK Taman Indah. Berfokus untuk menjadikan pembelajaran interaktif dan menyeronokkan. Sentiasa mencari cara baharu untuk melibatkan pelajar.",
+        "no_about_me": "Anda belum menulis apa-apa tentang diri anda. Klik 'Sunting Profil' untuk menambah keterangan!",
         "interests_title": "Minat & Kepakaran",
         "interest_gamification": "Gamifikasi",
         "interest_active_learning": "Pembelajaran Aktif",
@@ -132,6 +133,7 @@
             "real_name_label": "Nama Kerajaan",
             "real_name_description": "Nama sebenar anda tidak boleh diubah.",
             "display_name_label": "Nama Paparan",
+            "about_me_placeholder": "Ceritakan sedikit tentang diri anda...",
             "avatar_label": "Gambar Profil",
             "cancel_button": "Batal",
             "save_button": "Simpan Perubahan"

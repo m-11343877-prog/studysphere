@@ -17,10 +17,10 @@ const getIllustrativeImageUrl = (seed: string, width: number = 600, height: numb
 
 
 export let dummyUsers: User[] = [
-  { id: 'user-1', name: 'Ahmad Farid', displayName: 'Cikgu Ahmad', email: 'ahmad@gmail.com', avatarUrl: 'https://picsum.photos/seed/user1/200/200', role: 'teacher', points: 1250 },
-  { id: 'user-2', name: 'Siti Nurhaliza', displayName: 'Siti', email: 'siti@moe-dl.edu.my', avatarUrl: 'https://picsum.photos/seed/user2/200/200', role: 'student', points: 800 },
-  { id: 'user-3', name: 'Lee Wei', displayName: 'Mr. Lee', email: 'lee@gmail.com', avatarUrl: 'https://picsum.photos/seed/user3/200/200', role: 'teacher', points: 950 },
-  { id: 'user-4', name: 'Priya Sharma', displayName: 'Priya', email: 'priya@moe-dl.edu.my', avatarUrl: 'https://picsum.photos/seed/user4/200/200', role: 'student', points: 600 },
+  { id: 'user-1', name: 'Ahmad Farid', displayName: 'Cikgu Ahmad', email: 'ahmad@gmail.com', avatarUrl: 'https://picsum.photos/seed/user1/200/200', role: 'teacher', points: 1250, school: 'SMK Taman Indah', aboutMe: 'Passionate Science teacher from SMK Taman Indah. Focused on making learning interactive and fun. Always looking for new ways to engage students.' },
+  { id: 'user-2', name: 'Siti Nurhaliza', displayName: 'Siti', email: 'siti@moe-dl.edu.my', avatarUrl: 'https://picsum.photos/seed/user2/200/200', role: 'student', points: 800, school: 'SMK Seri Bintang', aboutMe: 'Form 5 student who loves Biology. Trying my best for SPM!'},
+  { id: 'user-3', name: 'Lee Wei', displayName: 'Mr. Lee', email: 'lee@gmail.com', avatarUrl: 'https://picsum.photos/seed/user3/200/200', role: 'teacher', points: 950, school: 'SMJK Confucian', aboutMe: 'Mathematics teacher with 10 years of experience. Believes that every student can excel with the right guidance.'},
+  { id: 'user-4', name: 'Priya Sharma', displayName: 'Priya', email: 'priya@moe-dl.edu.my', avatarUrl: 'https://picsum.photos/seed/user4/200/200', role: 'student', points: 600, school: 'SMK Assunta', aboutMe: 'Loves coding and building fun projects. Active in the school\'s robotics club.'},
 ];
 
 export const dummyComments: Comment[] = [

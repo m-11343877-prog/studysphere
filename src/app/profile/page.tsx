@@ -1,7 +1,7 @@
 // src/app/profile/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Card,
@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { dummyPosts } from "@/lib/dummy-data";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { User, Edit, Award } from "lucide-react";
+import { User, Edit, Award, School } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -30,6 +30,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function ProfilePage() {
   const { t } = useTranslation();
@@ -37,14 +38,15 @@ export default function ProfilePage() {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [displayName, setDisplayName] = useState(user?.displayName || "");
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || "");
+  const [aboutMe, setAboutMe] = useState(user?.aboutMe || "");
   
-  // Effect to update local state when user object changes
-  useState(() => {
+  useEffect(() => {
     if (user) {
       setDisplayName(user.displayName);
       setAvatarUrl(user.avatarUrl);
+      setAboutMe(user.aboutMe || "");
     }
-  });
+  }, [user]);
 
 
   if (!isLoggedIn || !user) {
@@ -55,7 +57,7 @@ export default function ProfilePage() {
   const userPosts = dummyPosts.filter(post => post.author.id === user.id);
 
   const handleSave = () => {
-    updateUser({ displayName, avatarUrl });
+    updateUser({ displayName, avatarUrl, aboutMe });
     setIsEditDialogOpen(false);
   };
   
@@ -91,10 +93,18 @@ export default function ProfilePage() {
             <div className="flex-1 text-center sm:text-left">
               <h1 className="text-3xl font-bold font-headline">{user.displayName}</h1>
               <p className="text-muted-foreground">{user.name}</p>
-              <p className="text-muted-foreground capitalize flex items-center justify-center sm:justify-start gap-2">
-                <User className="h-4 w-4" />
-                {user.role}
-              </p>
+               <div className="flex items-center justify-center sm:justify-start gap-4 mt-1">
+                <p className="text-muted-foreground capitalize flex items-center gap-2">
+                    <User className="h-4 w-4" />
+                    {user.role}
+                </p>
+                {user.school && (
+                    <p className="text-muted-foreground flex items-center gap-2">
+                        <School className="h-4 w-4" />
+                        {user.school}
+                    </p>
+                )}
+              </div>
                <div className="flex items-center justify-center sm:justify-start gap-2 mt-1">
                 <Award className="h-5 w-5 text-yellow-500" />
                 <span className="font-bold text-lg">{user.points} {t('profile.points')}</span>
@@ -115,7 +125,7 @@ export default function ProfilePage() {
                     <CardTitle>{t('profile.about_me_title')}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground">{t('profile.about_me_content')}</p>
+                    <p className="text-muted-foreground">{user.aboutMe || t('profile.no_about_me')}</p>
                 </CardContent>
             </Card>
             <Card>
@@ -163,6 +173,15 @@ export default function ProfilePage() {
                 id="display-name"
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
+              />
+            </div>
+             <div className="grid gap-2">
+              <Label htmlFor="about-me">{t('profile.about_me_title')}</Label>
+              <Textarea
+                id="about-me"
+                value={aboutMe}
+                onChange={(e) => setAboutMe(e.target.value)}
+                placeholder={t('profile.edit_dialog.about_me_placeholder')}
               />
             </div>
             <div className="grid gap-2">
