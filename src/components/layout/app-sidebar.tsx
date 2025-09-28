@@ -42,12 +42,10 @@ const AppSidebar = () => {
     return (
         <Sidebar collapsible="icon" variant="sidebar" side="left">
           <SidebarHeader className="border-b">
-             <div className="h-16 flex items-center px-4">
-              <SidebarTrigger asChild>
-                  <Button variant="ghost" size="icon" className="h-10 w-10">
-                      <Logo />
-                  </Button>
-              </SidebarTrigger>
+             <div className="h-16 flex items-center justify-center px-2">
+                <Link href="/" className="flex items-center gap-2">
+                    <Logo />
+                </Link>
             </div>
           </SidebarHeader>
         <SidebarContent>
