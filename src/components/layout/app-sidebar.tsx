@@ -9,18 +9,12 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarSeparator,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { usePathname } from "next/navigation";
 import Link from 'next/link';
 import { useTranslation } from "@/hooks/use-translation";
-import { LayoutGrid, MessageSquare, Trophy, Info, PlusCircle, Settings, LogOut, PanelLeft } from "lucide-react";
+import { LayoutGrid, MessageSquare, Trophy, Info, PlusCircle, Settings, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
-import { Button } from "../ui/button";
 import Logo from "./logo";
 import { useSidebar } from "../ui/sidebar";
 
