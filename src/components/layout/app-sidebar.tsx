@@ -16,14 +16,11 @@ import { useTranslation } from "@/hooks/use-translation";
 import { LayoutGrid, MessageSquare, Trophy, Info, PlusCircle, Settings, LogOut } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
 import Logo from "./logo";
-import { useSidebar } from "../ui/sidebar";
-
 
 const AppSidebar = () => {
     const pathname = usePathname();
     const { t } = useTranslation();
     const { logout } = useAuth();
-    const { toggleSidebar } = useSidebar();
     
     const menuItems = [
         { href: "/dashboard", label: t('header.dashboard'), icon: LayoutGrid },
