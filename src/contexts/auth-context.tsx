@@ -28,35 +28,6 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Seed a default user to ensure data integrity for posts
-const seedInitialUser = () => {
-    const cikguAhmadExists = dummyUsers.some(u => u.email === 'ahmad@gmail.com');
-    if (!cikguAhmadExists) {
-        const cikguAhmad: User = { 
-            id: 'user-1', 
-            name: 'Ahmad Farid', 
-            displayName: 'Cikgu Ahmad', 
-            email: 'ahmad@gmail.com', 
-            avatarUrl: 'https://picsum.photos/seed/user1/200/200', 
-            role: 'teacher', 
-            points: 1250, 
-            school: 'SMK Taman Indah', 
-            aboutMe: 'Passionate Science teacher from SMK Taman Indah. Focused on making learning interactive and fun. Always looking for new ways to engage students.' 
-        };
-        dummyUsers.push(cikguAhmad);
-
-        // Re-assign author for relevant posts
-        dummyPosts.forEach(post => {
-            if (['post-1', 'post-5'].includes(post.id)) {
-                post.author = cikguAhmad;
-            }
-        });
-    }
-};
-
-seedInitialUser();
-
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);

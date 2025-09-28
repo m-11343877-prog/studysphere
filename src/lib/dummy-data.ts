@@ -16,22 +16,21 @@ const getIllustrativeImageUrl = (seed: string, width: number = 600, height: numb
 };
 
 
-export let dummyUsers: User[] = [
-  // Dummy users removed to only show real, registered users.
-  // The AuthProvider will seed a default user to ensure data integrity.
-];
+// The `dummyUsers` array will be populated by real registered users via the AuthProvider.
+// It starts empty to ensure only real accounts are shown.
+export let dummyUsers: User[] = [];
 
-// A generic author for posts when no specific user is available.
+// A generic author for all initial seed content.
 const systemUser: User = { 
   id: 'user-0', 
   name: 'StudySphere Admin', 
-  displayName: 'Admin', 
+  displayName: 'StudySphere Admin', 
   email: 'admin@studysphere.com', 
   avatarUrl: 'https://picsum.photos/seed/admin/200/200', 
   role: 'teacher', 
   points: 0, 
   school: 'StudySphere', 
-  aboutMe: 'The official system account.' 
+  aboutMe: 'The official system account for initial content.' 
 };
 
 export const dummyComments: Comment[] = [
@@ -164,27 +163,3 @@ export let dummyDiscussions: Discussion[] = [
         category: 'Activities & Events'
     },
 ];
-
-// Add Cikgu Ahmad to dummyPosts' authors
-const cikguAhmad: User = { 
-  id: 'user-1', 
-  name: 'Ahmad Farid', 
-  displayName: 'Cikgu Ahmad', 
-  email: 'ahmad@gmail.com', 
-  avatarUrl: 'https://picsum.photos/seed/user1/200/200', 
-  role: 'teacher', 
-  points: 1250, 
-  school: 'SMK Taman Indah', 
-  aboutMe: 'Passionate Science teacher from SMK Taman Indah. Focused on making learning interactive and fun. Always looking for new ways to engage students.' 
-};
-
-dummyPosts.forEach(post => {
-  if (['post-1', 'post-5'].includes(post.id)) {
-    post.author = cikguAhmad;
-  }
-});
-
-dummyDiscussions.forEach(discussion => {
-  discussion.author = cikguAhmad;
-  discussion.messages.forEach(message => message.author = cikguAhmad)
-});
