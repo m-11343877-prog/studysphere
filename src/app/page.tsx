@@ -34,25 +34,10 @@ export default function Home() {
   }, [filter]);
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center p-4 sm:p-6 md:p-8 bg-muted/50">
-      <div className="w-full max-w-6xl bg-card rounded-3xl shadow-lg p-6 sm:p-8 md:p-12">
-        <header className="flex justify-between items-center mb-8">
-            <div className="flex items-center gap-2">
-                <div className="bg-primary/10 p-2 rounded-full">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" fill="#4285F4"/>
-                        <path d="M12 6C9.24 6 7 8.24 7 11C7 12.75 7.97 14.25 9.5 15.18V18H14.5V15.18C16.03 14.25 17 12.75 17 11C17 8.24 14.76 6 12 6ZM12 14C10.34 14 9 12.66 9 11C9 9.34 10.34 8 12 8C13.66 8 15 9.34 15 11C15 12.66 13.66 14 12 14Z" fill="#4285F4"/>
-                    </svg>
-                </div>
-                <span className="font-bold text-lg text-foreground">StudySphere</span>
-            </div>
-            <Button asChild className="rounded-full font-bold signup-button">
-                <Link href="/signup">{t('header.signup')}</Link>
-            </Button>
-        </header>
-
+    <div className="flex flex-col items-center p-4 sm:p-6 md:p-8">
+      <div className="w-full max-w-6xl">
         <main>
-          <section className="text-center mb-10">
+          <section className="text-center mb-10 mt-8">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3 font-headline">
               {t('home.title')}
             </h1>
@@ -63,7 +48,7 @@ export default function Home() {
 
           <section className="mb-12">
             <div className="w-full max-w-xl mx-auto">
-              <form className="flex items-center gap-2 p-2 bg-muted rounded-full shadow-inner">
+              <form className="flex items-center gap-2 p-2 bg-card rounded-full shadow-md border">
                 <Search className="h-5 w-5 text-gray-400 ml-3" />
                 <Input
                   type="text"

@@ -42,19 +42,35 @@ export default function Header() {
   };
   
   const authPages = ['/login', '/signup'];
-  if (pathname === '/' || authPages.includes(pathname)) {
-    return null; // Don't render header on the new homepage or auth pages
+  if (authPages.includes(pathname)) {
+    return null; // Don't render header on auth pages
   }
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
-        <Link href="/" className="flex items-center gap-2 md:hidden">
-            <Logo />
-        </Link>
+        <div className="flex items-center gap-6 text-sm font-medium">
+            <Link href="/" className="flex items-center gap-2">
+                <Logo />
+            </Link>
+            <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+                <Link href="/dashboard" className="text-muted-foreground transition-colors hover:text-foreground">
+                    {t('header.dashboard')}
+                </Link>
+                <Link href="/discussions" className="text-muted-foreground transition-colors hover:text-foreground">
+                    {t('header.discussions')}
+                </Link>
+                <Link href="/leaderboard" className="text-muted-foreground transition-colors hover:text-foreground">
+                    {t('header.leaderboard')}
+                </Link>
+                <Link href="/about" className="text-muted-foreground transition-colors hover:text-foreground">
+                    {t('header.about')}
+                </Link>
+            </nav>
+        </div>
       
       <Sheet>
         <SheetTrigger asChild>
-          <Button variant="outline" size="icon" className="shrink-0 md:hidden">
+          <Button variant="outline" size="icon" className="shrink-0 md:hidden ml-auto">
             <Menu className="h-5 w-5" />
             <span className="sr-only">Toggle navigation menu</span>
           </Button>
@@ -90,26 +106,9 @@ export default function Header() {
         </SheetContent>
       </Sheet>
 
-      <div className="hidden md:flex items-center gap-6 text-sm font-medium">
-          <Link href="/" className="flex items-center gap-2">
-            <Logo />
-          </Link>
-          <Link href="/dashboard" className="text-muted-foreground transition-colors hover:text-foreground">
-            {t('header.dashboard')}
-          </Link>
-          <Link href="/discussions" className="text-muted-foreground transition-colors hover:text-foreground">
-            {t('header.discussions')}
-          </Link>
-          <Link href="/leaderboard" className="text-muted-foreground transition-colors hover:text-foreground">
-            {t('header.leaderboard')}
-          </Link>
-          <Link href="/about" className="text-muted-foreground transition-colors hover:text-foreground">
-            {t('header.about')}
-          </Link>
-      </div>
 
-      <div className="ml-auto flex items-center gap-4">
-        <Button variant="outline" size="sm" asChild>
+      <div className={cn("flex items-center gap-4", { 'ml-auto': !isLoggedIn })}>
+        <Button variant="outline" size="sm" asChild className="hidden md:flex">
             <Link href="/share">
                 <PlusCircle className="mr-2 h-4 w-4" />
                 {t('header.share')}
@@ -126,7 +125,7 @@ export default function Header() {
                 <Button variant="secondary" size="icon" className="rounded-full">
                     <Avatar className="h-8 w-8">
                     <AvatarImage src={user.avatarUrl} alt={user.displayName} />
-                    <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
+                    <AvatarFallback className="bg-primary/20">{user.displayName.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <span className="sr-only">Toggle user menu</span>
                 </Button>
@@ -142,7 +141,7 @@ export default function Header() {
             </DropdownMenu>
           </div>
         ) : (
-          <div className={cn("flex items-center gap-2", "ml-auto")}>
+          <div className={cn("hidden md:flex items-center gap-2")}>
              <Button variant="ghost" asChild>
                 <Link href="/login">{t('header.login')}</Link>
             </Button>

@@ -28,10 +28,11 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  // Simulate a logged-in user by default
+  const [user, setUser] = useState<User | null>(dummyUsers.find(u => u.id === 'user-1') || null);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(true); // Default to logged in
+  const [loading, setLoading] = useState(false); // Set to false to avoid loading screen
   const router = useRouter();
 
 
@@ -39,14 +40,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
       setFirebaseUser(fbUser);
       if (fbUser) {
-        // For this demo, we'll associate the first dummy user with any Firebase user.
         // In a real app, you'd fetch the user profile from your database using fbUser.uid
-        const appUser = dummyUsers.find(u => u.id === 'user-1');
+        const appUser = dummyUsers.find(u => u.id === 'user-1'); 
         setUser(appUser || null);
         setIsLoggedIn(true);
       } else {
-        setUser(null);
-        setIsLoggedIn(false);
+        // To maintain the simulated logged-in state for the demo, we don't clear the user here.
+        // In a real app, you would set user to null and isLoggedIn to false.
+        // setUser(null);
+        // setIsLoggedIn(false);
       }
       setLoading(false);
     });
@@ -55,10 +57,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
+    setLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const fbUser = userCredential.user;
+      setFirebaseUser(fbUser);
+      const appUser = dummyUsers.find(u => u.id === 'user-1');
+      setUser(appUser || null);
+      setIsLoggedIn(true);
+      setLoading(false);
       return { success: true };
     } catch (error: any) {
+      setLoading(false);
       return { success: false, error: error.message };
     }
   };
@@ -76,6 +86,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     await signOut(auth);
+    setUser(null);
+    setIsLoggedIn(false);
     router.push('/login');
   };
 
