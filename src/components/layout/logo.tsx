@@ -11,7 +11,7 @@ export default function Logo() {
         </svg>
       </div>
       <span className="text-xl font-bold font-headline text-primary">
-        EduNation Connect
+        StudySphere
       </span>
     </Link>
   );

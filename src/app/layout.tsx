@@ -9,8 +9,8 @@ import ClientLayout from './client-layout';
 import { AuthProvider } from '@/contexts/auth-context';
 
 export const metadata: Metadata = {
-  title: 'EduNation Connect',
-  description: 'Connecting teachers and students across Malaysia to share knowledge and teaching methods.',
+  title: 'StudySphere',
+  description: 'A platform for students and teachers to share knowledge and collaborate.',
 };
 
 export default function RootLayout({

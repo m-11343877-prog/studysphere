@@ -44,7 +44,7 @@ export default function Home() {
                         <path d="M12 6C9.24 6 7 8.24 7 11C7 12.75 7.97 14.25 9.5 15.18V18H14.5V15.18C16.03 14.25 17 12.75 17 11C17 8.24 14.76 6 12 6ZM12 14C10.34 14 9 12.66 9 11C9 9.34 10.34 8 12 8C13.66 8 15 9.34 15 11C15 12.66 13.66 14 12 14Z" fill="#4285F4"/>
                     </svg>
                 </div>
-                <span className="font-bold text-lg text-foreground">EduNation Connect</span>
+                <span className="font-bold text-lg text-foreground">StudySphere</span>
             </div>
             <Button asChild className="rounded-full font-bold signup-button">
                 <Link href="/signup">{t('header.signup')}</Link>
