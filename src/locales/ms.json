@@ -6,6 +6,7 @@
         "share": "Sumbang",
         "dashboard": "Papan Pemuka",
         "about": "Tentang",
+        "people": "Ahli",
         "leaderboard": "Papan Pendahulu",
         "search_placeholder": "Cari...",
         "login": "Log Masuk",
@@ -293,5 +294,15 @@
             "teachers": "Guru",
             "students": "Pelajar"
         }
+    },
+    "people": {
+        "title": "Ahli Komuniti",
+        "description": "Cari dan berhubung dengan pelajar dan guru lain di platform.",
+        "tabs": {
+            "teachers": "Guru",
+            "students": "Pelajar"
+        },
+        "view_profile": "Lihat Profil",
+        "no_users": "Tiada pengguna ditemui dalam kategori ini."
     }
 }

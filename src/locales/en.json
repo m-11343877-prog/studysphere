@@ -6,6 +6,7 @@
         "share": "Contribute",
         "dashboard": "Dashboard",
         "about": "About",
+        "people": "People",
         "leaderboard": "Leaderboard",
         "search_placeholder": "Search...",
         "login": "Login",
@@ -305,5 +306,15 @@
             "teachers": "Teachers",
             "students": "Students"
         }
+    },
+    "people": {
+        "title": "Community Members",
+        "description": "Find and connect with other students and teachers on the platform.",
+        "tabs": {
+            "teachers": "Teachers",
+            "students": "Students"
+        },
+        "view_profile": "View Profile",
+        "no_users": "No users found in this category."
     }
 }
