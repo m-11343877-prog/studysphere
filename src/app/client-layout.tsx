@@ -5,6 +5,8 @@ import { useSettings } from "@/contexts/settings-context";
 import { cn } from "@/lib/utils";
 import Header from "@/components/layout/header";
 import { Toaster } from "@/components/ui/toaster";
+import { Sidebar, SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import AppSidebar from "@/components/layout/app-sidebar";
 
 export default function ClientLayout({
   children,
@@ -13,6 +15,7 @@ export default function ClientLayout({
 }) {
   const { theme, language } = useSettings();
   return (
+    <SidebarProvider>
     <div
       className={cn(
         'min-h-screen bg-background font-body antialiased',
@@ -22,9 +25,13 @@ export default function ClientLayout({
     >
       <div className="relative flex min-h-screen flex-col">
         <Header />
-        <main className="flex-1">{children}</main>
+        <div className="flex flex-1">
+          <AppSidebar />
+          <main className="flex-1">{children}</main>
+        </div>
       </div>
       <Toaster />
     </div>
+    </SidebarProvider>
   );
 }

@@ -31,6 +31,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useTranslation } from '@/hooks/use-translation';
 import { useAuth } from '@/contexts/auth-context';
 import { cn } from '@/lib/utils';
+import { SidebarTrigger } from '../ui/sidebar';
 
 export default function Header() {
   const { isLoggedIn, user, logout } = useAuth();
@@ -48,9 +49,14 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6 z-50">
-      <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
-        <Logo />
-      </nav>
+        <div className="flex items-center gap-4">
+            <SidebarTrigger asChild>
+                <Button variant="ghost" className="p-2">
+                    <Logo />
+                </Button>
+            </SidebarTrigger>
+        </div>
+
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="outline" size="icon" className="shrink-0 md:hidden">
@@ -87,39 +93,6 @@ export default function Header() {
         </SheetContent>
       </Sheet>
       <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-        <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6 ml-auto">
-            <Link
-                href="/dashboard"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground font-semibold"
-            >
-                {t('header.dashboard')}
-            </Link>
-             <Link
-                href="/discussions"
-                className="text-muted-foreground transition-colors hover:text-foreground font-semibold"
-            >
-                {t('header.discussions')}
-            </Link>
-            <Link
-                href="/leaderboard"
-                className="text-muted-foreground transition-colors hover:text-foreground font-semibold"
-            >
-                {t('header.leaderboard')}
-            </Link>
-            <Link
-                href="/about"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground font-semibold"
-            >
-                {t('header.about')}
-            </Link>
-            <Link
-                href="/share"
-                className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground font-semibold"
-            >
-                {t('header.share')}
-            </Link>
-        </nav>
-        
         {isLoggedIn && user ? (
           <div className="flex items-center gap-4 ml-auto">
             <Button variant="ghost" size="icon" className="rounded-full">
