@@ -13,6 +13,7 @@ import { auth } from '@/lib/firebase';
 import { dummyUsers } from '@/lib/dummy-data';
 import type { User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
+import { Loader2 } from 'lucide-react';
 
 
 interface AuthContextType {
@@ -21,18 +22,17 @@ interface AuthContextType {
   firebaseUser: FirebaseUser | null;
   login: (email: string, password: string) => Promise<{success: boolean, error?: string}>;
   logout: () => void;
-  signup: (email: string, password: string) => Promise<{success: boolean, error?: string}>;
+  signup: (email: string, password: string, name: string) => Promise<{success: boolean, error?: string}>;
   updateUser: (newUserData: Partial<User>) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  // Simulate a logged-in user by default
-  const [user, setUser] = useState<User | null>(dummyUsers.find(u => u.id === 'user-1') || null);
+  const [user, setUser] = useState<User | null>(null);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(true); // Default to logged in
-  const [loading, setLoading] = useState(false); // Set to false to avoid loading screen
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [loading, setLoading] = useState(true);
   const router = useRouter();
 
 
@@ -40,15 +40,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
       setFirebaseUser(fbUser);
       if (fbUser) {
-        // In a real app, you'd fetch the user profile from your database using fbUser.uid
-        const appUser = dummyUsers.find(u => u.id === 'user-1'); 
+        // Find user in our dummy data by email
+        const appUser = dummyUsers.find(u => u.email === fbUser.email);
         setUser(appUser || null);
         setIsLoggedIn(true);
       } else {
-        // To maintain the simulated logged-in state for the demo, we don't clear the user here.
-        // In a real app, you would set user to null and isLoggedIn to false.
-        // setUser(null);
-        // setIsLoggedIn(false);
+        setUser(null);
+        setIsLoggedIn(false);
       }
       setLoading(false);
     });
@@ -61,10 +59,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const fbUser = userCredential.user;
-      setFirebaseUser(fbUser);
-      const appUser = dummyUsers.find(u => u.id === 'user-1');
-      setUser(appUser || null);
-      setIsLoggedIn(true);
+      
+      const appUser = dummyUsers.find(u => u.email === fbUser.email);
+      if (appUser) {
+        setFirebaseUser(fbUser);
+        setUser(appUser);
+        setIsLoggedIn(true);
+      } else {
+         throw new Error("No matching user profile found.");
+      }
+
       setLoading(false);
       return { success: true };
     } catch (error: any) {
@@ -73,10 +77,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
   
-  const signup = async (email: string, password: string) => {
+  const signup = async (email: string, password: string, name: string) => {
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      // In a real app, you'd create a user profile in your database here.
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const fbUser = userCredential.user;
+      
+      const isStudent = email.endsWith('@moe-dl.edu.my');
+      
+      // Create a new user profile
+      const newUser: User = {
+        id: fbUser.uid,
+        name: name,
+        displayName: name,
+        email: email,
+        avatarUrl: `https://picsum.photos/seed/${fbUser.uid}/200/200`,
+        role: isStudent ? 'student' : 'teacher',
+        points: 0
+      };
+      
+      // Add the new user to our "database"
+      dummyUsers.push(newUser);
+      
+      // Set the new user as the current user
+      setFirebaseUser(fbUser);
+      setUser(newUser);
+      setIsLoggedIn(true);
+      
       return { success: true };
     } catch (error: any) {
       return { success: false, error: error.message };
@@ -92,15 +118,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const updateUser = (newUserData: Partial<User>) => {
-    if (user) {
-      const updatedUser = { ...user, ...newUserData };
-      setUser(updatedUser);
-      // In a real app, you'd also update this on the server.
-    }
+    setUser(prevUser => {
+        if (!prevUser) return null;
+        const updatedUser = { ...prevUser, ...newUserData };
+        
+        // Update the user in the dummyUsers array
+        const userIndex = dummyUsers.findIndex(u => u.id === prevUser.id);
+        if (userIndex !== -1) {
+            dummyUsers[userIndex] = updatedUser;
+        }
+
+        return updatedUser;
+    });
   };
   
   if (loading) {
-    return <div className="flex justify-center items-center h-screen">Loading...</div>; // Or a proper splash screen
+    return (
+        <div className="flex justify-center items-center h-screen">
+            <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+    );
   }
 
 

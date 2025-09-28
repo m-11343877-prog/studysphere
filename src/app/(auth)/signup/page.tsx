@@ -28,10 +28,14 @@ export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
   
+  const [studentName, setStudentName] = useState('');
   const [studentEmail, setStudentEmail] = useState('');
   const [studentPassword, setStudentPassword] = useState('');
+  
+  const [teacherName, setTeacherName] = useState('');
   const [teacherEmail, setTeacherEmail] = useState('');
   const [teacherPassword, setTeacherPassword] = useState('');
+  
   const [isLoading, setIsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("student");
 
@@ -39,11 +43,24 @@ export default function SignupPage() {
     e.preventDefault();
     setIsLoading(true);
 
-    const email = activeTab === 'student' ? studentEmail : teacherEmail;
-    const password = activeTab === 'student' ? studentPassword : teacherPassword;
+    const isStudent = activeTab === 'student';
+    const email = isStudent ? studentEmail : teacherEmail;
+    const password = isStudent ? studentPassword : teacherPassword;
+    const name = isStudent ? studentName : teacherName;
 
+    // Validate email and name
+    if (!name) {
+        toast({
+            title: "Name is required",
+            description: "Please enter your full name.",
+            variant: "destructive",
+        });
+        setIsLoading(false);
+        return;
+    }
+    
     // Validate MOE email for students
-    if (activeTab === 'student' && !email.endsWith('@moe-dl.edu.my')) {
+    if (isStudent && !email.endsWith('@moe-dl.edu.my')) {
         toast({
             title: "Invalid Email",
             description: "Students must use an official MOE email (@moe-dl.edu.my).",
@@ -53,15 +70,15 @@ export default function SignupPage() {
         return;
     }
 
-    const { success, error } = await signup(email, password);
+    const { success, error } = await signup(email, password, name);
     setIsLoading(false);
 
     if (success) {
       toast({
         title: "Account Created",
-        description: "Your account has been successfully created. Please log in.",
+        description: "Your account has been successfully created. Welcome!",
       });
-      router.push("/login");
+      router.push("/");
     } else {
       toast({
         title: "Signup Failed",
@@ -92,7 +109,7 @@ export default function SignupPage() {
                 <div className="grid gap-4">
                   <div className="grid gap-2">
                     <Label htmlFor="student-name">{t('signup.full_name_label')}</Label>
-                    <Input id="student-name" placeholder="Ahmad Farid" required disabled={isLoading} />
+                    <Input id="student-name" placeholder="Ahmad Farid" required disabled={isLoading} value={studentName} onChange={(e) => setStudentName(e.target.value)}/>
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="student-email">{t('signup.student.email_label')}</Label>
@@ -121,7 +138,7 @@ export default function SignupPage() {
                 <div className="grid gap-4">
                   <div className="grid gap-2">
                     <Label htmlFor="teacher-name">{t('signup.full_name_label')}</Label>
-                    <Input id="teacher-name" placeholder="Cikgu Siti" required disabled={isLoading} />
+                    <Input id="teacher-name" placeholder="Cikgu Siti" required disabled={isLoading} value={teacherName} onChange={(e) => setTeacherName(e.target.value)} />
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="teacher-email">{t('signup.teacher.email_label')}</Label>

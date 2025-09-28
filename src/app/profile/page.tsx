@@ -38,6 +38,15 @@ export default function ProfilePage() {
   const [displayName, setDisplayName] = useState(user?.displayName || "");
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || "");
   
+  // Effect to update local state when user object changes
+  useState(() => {
+    if (user) {
+      setDisplayName(user.displayName);
+      setAvatarUrl(user.avatarUrl);
+    }
+  });
+
+
   if (!isLoggedIn || !user) {
     // Or a loading spinner, or redirect
     return <p className="text-center p-8">Please log in to view your profile.</p>;

@@ -16,11 +16,11 @@ const getIllustrativeImageUrl = (seed: string, width: number = 600, height: numb
 };
 
 
-export const dummyUsers: User[] = [
-  { id: 'user-1', name: 'Ahmad Farid', displayName: 'Cikgu Ahmad', avatarUrl: 'https://picsum.photos/seed/user1/200/200', role: 'teacher', points: 1250 },
-  { id: 'user-2', name: 'Siti Nurhaliza', displayName: 'Siti', avatarUrl: 'https://picsum.photos/seed/user2/200/200', role: 'student', points: 800 },
-  { id: 'user-3', name: 'Lee Wei', displayName: 'Mr. Lee', avatarUrl: 'https://picsum.photos/seed/user3/200/200', role: 'teacher', points: 950 },
-  { id: 'user-4', name: 'Priya Sharma', displayName: 'Priya', avatarUrl: 'https://picsum.photos/seed/user4/200/200', role: 'student', points: 600 },
+export let dummyUsers: User[] = [
+  { id: 'user-1', name: 'Ahmad Farid', displayName: 'Cikgu Ahmad', email: 'ahmad@gmail.com', avatarUrl: 'https://picsum.photos/seed/user1/200/200', role: 'teacher', points: 1250 },
+  { id: 'user-2', name: 'Siti Nurhaliza', displayName: 'Siti', email: 'siti@moe-dl.edu.my', avatarUrl: 'https://picsum.photos/seed/user2/200/200', role: 'student', points: 800 },
+  { id: 'user-3', name: 'Lee Wei', displayName: 'Mr. Lee', email: 'lee@gmail.com', avatarUrl: 'https://picsum.photos/seed/user3/200/200', role: 'teacher', points: 950 },
+  { id: 'user-4', name: 'Priya Sharma', displayName: 'Priya', email: 'priya@moe-dl.edu.my', avatarUrl: 'https://picsum.photos/seed/user4/200/200', role: 'student', points: 600 },
 ];
 
 export const dummyComments: Comment[] = [
