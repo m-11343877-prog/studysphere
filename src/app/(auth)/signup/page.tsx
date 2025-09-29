@@ -157,6 +157,10 @@ export default function SignupPage() {
                     <Input id="teacher-name" placeholder="Cikgu Siti" required disabled={isLoading} value={teacherName} onChange={(e) => setTeacherName(e.target.value)} />
                   </div>
                   <div className="grid gap-2">
+                    <Label htmlFor="teacher-school">{t('signup.teacher.school_name_label')}</Label>
+                    <Input id="teacher-school" placeholder="SMK Taman Indah" required disabled={isLoading} value={teacherSchool} onChange={(e) => setTeacherSchool(e.target.value)} />
+                  </div>
+                  <div className="grid gap-2">
                     <Label htmlFor="teacher-email">{t('signup.teacher.email_label')}</Label>
                     <Input
                       id="teacher-email"
@@ -167,10 +171,6 @@ export default function SignupPage() {
                       onChange={(e) => setTeacherEmail(e.target.value)}
                       disabled={isLoading}
                     />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="teacher-school">{t('signup.teacher.school_name_label')}</Label>
-                    <Input id="teacher-school" placeholder="SMK Taman Indah" required disabled={isLoading} value={teacherSchool} onChange={(e) => setTeacherSchool(e.target.value)} />
                   </div>
                   <div className="grid gap-2">
                     <Label htmlFor="teacher-proof">{t('signup.teacher.proof_label')}</Label>
