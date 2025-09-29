@@ -9,11 +9,12 @@ import { useTranslation } from "@/hooks/use-translation";
 import Link from "next/link";
 import {
   Card,
+  CardDescription,
   CardTitle,
 } from "@/components/ui/card";
 import { useState, useEffect } from "react";
+import { dummyPosts } from "@/lib/dummy-data";
 import type { Post } from "@/lib/types";
-import { getPosts } from "@/lib/firestore-service";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
@@ -24,14 +25,13 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
-    async function fetchPosts() {
-      setLoading(true);
-      const fetchedPosts = await getPosts();
-      setPosts(fetchedPosts);
-      setFilteredPosts(fetchedPosts);
+    setLoading(true);
+    // Simulate fetching posts
+    setTimeout(() => {
+      setPosts(dummyPosts);
+      setFilteredPosts(dummyPosts);
       setLoading(false);
-    }
-    fetchPosts();
+    }, 500); // Simulate network delay
   }, []);
 
   useEffect(() => {

@@ -29,34 +29,28 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
-import { getPostsByAuthor } from "@/lib/firestore-service";
+import { dummyPosts } from "@/lib/dummy-data";
 import type { Post } from "@/lib/types";
 
 export default function ProfilePage() {
   const { t } = useTranslation();
-  const { user, updateUser, isLoggedIn, loading: authLoading } = useAuth();
+  const { user, updateUser, isLoggedIn, loading } = useAuth();
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [displayName, setDisplayName] = useState(user?.displayName || "");
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || "");
   const [aboutMe, setAboutMe] = useState(user?.aboutMe || "");
-  const [userPosts, setUserPosts] = useState<Post[]>([]);
-  const [postsLoading, setPostsLoading] = useState(true);
+  
+  const userPosts = dummyPosts.filter(post => post.authorId === user?.id);
   
   useEffect(() => {
     if (user) {
       setDisplayName(user.displayName);
       setAvatarUrl(user.avatarUrl);
       setAboutMe(user.aboutMe || "");
-      
-      setPostsLoading(true);
-      getPostsByAuthor(user.id).then(posts => {
-        setUserPosts(posts);
-        setPostsLoading(false);
-      });
     }
   }, [user]);
 
-  if (authLoading) {
+  if (loading) {
     return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
 
@@ -154,17 +148,13 @@ export default function ProfilePage() {
         <div className="md:col-span-2">
             <h2 className="text-2xl font-bold font-headline mb-4">{t('profile.my_contributions_title')} ({userPosts.length})</h2>
             <Separator className="mb-6"/>
-            {postsLoading ? (
-                 <div className="text-muted-foreground text-center py-8"><Loader2 className="h-6 w-6 animate-spin mx-auto"/></div>
-            ) : (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {userPosts.length > 0 ? userPosts.map(post => (
-                        <PostCard key={post.id} post={post} />
-                    )) : (
-                        <p className="text-muted-foreground text-center py-8 col-span-full">{t('profile.no_contributions')}</p>
-                    )}
-                </div>
-            )}
+             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {userPosts.length > 0 ? userPosts.map(post => (
+                    <PostCard key={post.id} post={post} />
+                )) : (
+                    <p className="text-muted-foreground text-center py-8 col-span-full">{t('profile.no_contributions')}</p>
+                )}
+            </div>
         </div>
       </div>
       

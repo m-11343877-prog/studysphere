@@ -2,17 +2,15 @@
 "use client";
 
 import * as React from 'react';
+import { dummyPosts } from '@/lib/dummy-data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { BookOpen, BrainCircuit, Loader2 } from 'lucide-react';
+import { BookOpen, BrainCircuit } from 'lucide-react';
 import CommentSection from '@/components/comment-section';
 import { Separator } from '@/components/ui/separator';
 import { useTranslation } from '@/hooks/use-translation';
-import { getPostById } from '@/lib/firestore-service';
-import type { Post } from '@/lib/types';
-import { formatDistanceToNow } from 'date-fns';
 
 // Helper function to render content with special formatting for headings
 const renderContent = (content: string) => {
@@ -41,27 +39,7 @@ const renderContent = (content: string) => {
 
 export default function PostDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
-  const [post, setPost] = React.useState<Post | null>(null);
-  const [loading, setLoading] = React.useState(true);
-
-  React.useEffect(() => {
-    if (params.id) {
-      getPostById(params.id)
-        .then(fetchedPost => {
-          if (fetchedPost) {
-            setPost(fetchedPost);
-          }
-          setLoading(false);
-        })
-        .catch(() => {
-          setLoading(false);
-        });
-    }
-  }, [params.id]);
-
-  if (loading) {
-    return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
-  }
+  const post = dummyPosts.find((p) => p.id === params.id);
 
   if (!post) {
     notFound();
@@ -69,8 +47,6 @@ export default function PostDetailPage({ params }: { params: { id: string } }) {
 
   const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
   const postType = post.type === 'method' ? t('post.type_method') : t('post.type_knowledge');
-
-  const formattedDate = post.createdAt ? formatDistanceToNow(post.createdAt.toDate(), { addSuffix: true }) : 'some time ago';
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
@@ -93,7 +69,7 @@ export default function PostDetailPage({ params }: { params: { id: string } }) {
               </Avatar>
               <div>
                 <p className="font-semibold text-foreground">{post.author.name}</p>
-                <p className="text-sm">{formattedDate}</p>
+                <p className="text-sm">{post.createdAt}</p>
               </div>
             </div>
             <div className="flex gap-2">

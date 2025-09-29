@@ -2,6 +2,7 @@
 "use client";
 
 import { useTranslation } from "@/hooks/use-translation";
+import { dummyUsers } from "@/lib/dummy-data";
 import { User } from "@/lib/types";
 import {
   Card,
@@ -19,12 +20,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Trophy, Award, Loader2 } from "lucide-react";
+import { Trophy, Award } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useEffect, useState } from "react";
-import { getUsers } from "@/lib/firestore-service";
 
-const LeaderboardTable = ({ users, loading }: { users: User[], loading: boolean }) => {
+const LeaderboardTable = ({ users }: { users: User[] }) => {
   const getRankColor = (rank: number) => {
     if (rank === 1) return "text-yellow-500";
     if (rank === 2) return "text-gray-400";
@@ -32,10 +31,6 @@ const LeaderboardTable = ({ users, loading }: { users: User[], loading: boolean 
     return "text-muted-foreground";
   };
   const { t } = useTranslation();
-
-  if (loading) {
-    return <div className="text-center py-8"><Loader2 className="h-6 w-6 animate-spin mx-auto"/></div>
-  }
 
   return (
     <Table>
@@ -86,21 +81,11 @@ const LeaderboardTable = ({ users, loading }: { users: User[], loading: boolean 
 
 export default function LeaderboardPage() {
   const { t } = useTranslation();
-  const [teachers, setTeachers] = useState<User[]>([]);
-  const [students, setStudents] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchUsers() {
-        setLoading(true);
-        const allUsers = await getUsers();
-        const sortedUsers = [...allUsers].sort((a,b) => b.points - a.points);
-        setTeachers(sortedUsers.filter(u => u.role === 'teacher'));
-        setStudents(sortedUsers.filter(u => u.role === 'student'));
-        setLoading(false);
-    }
-    fetchUsers();
-  }, []);
+  const sortedUsers = [...dummyUsers].sort((a,b) => b.points - a.points);
+  const teachers = sortedUsers.filter(u => u.role === 'teacher');
+  const students = sortedUsers.filter(u => u.role === 'student');
+
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -125,10 +110,10 @@ export default function LeaderboardPage() {
               <TabsTrigger value="students">{t('leaderboard.tabs.students')}</TabsTrigger>
             </TabsList>
             <TabsContent value="teachers">
-              <LeaderboardTable users={teachers} loading={loading} />
+              <LeaderboardTable users={teachers} />
             </TabsContent>
             <TabsContent value="students">
-              <LeaderboardTable users={students} loading={loading} />
+              <LeaderboardTable users={students} />
             </TabsContent>
           </Tabs>
         </CardContent>

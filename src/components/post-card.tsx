@@ -15,7 +15,6 @@ import { Button } from '@/components/ui/button';
 import type { Post } from '@/lib/types';
 import { Heart, MessageCircle, ArrowRight } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
-import { formatDistanceToNow } from 'date-fns';
 
 type PostCardProps = {
   post: Post;
@@ -25,8 +24,6 @@ export default function PostCard({ post }: PostCardProps) {
   const { t } = useTranslation();
   
   const postType = post.type === 'method' ? t('post.type_method_short') : t('post.type_knowledge_short');
-
-  const formattedDate = post.createdAt ? formatDistanceToNow(post.createdAt.toDate(), { addSuffix: true }) : 'some time ago';
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-2xl bg-card border">
@@ -57,7 +54,7 @@ export default function PostCard({ post }: PostCardProps) {
           </Avatar>
           <div>
             <p className="text-sm font-semibold text-foreground">{post.author.name}</p>
-            <p className="text-xs text-muted-foreground">{formattedDate}</p>
+            <p className="text-xs text-muted-foreground">{post.createdAt}</p>
           </div>
         </div>
         

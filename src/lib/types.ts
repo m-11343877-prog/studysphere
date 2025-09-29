@@ -1,4 +1,3 @@
-import { Timestamp } from 'firebase/firestore';
 
 export type User = {
   id: string;
@@ -10,13 +9,12 @@ export type User = {
   points: number;
   school?: string;
   aboutMe?: string;
-  createdAt?: Timestamp;
 };
 
 export type Comment = {
   id: string;
   author: User; // This might be a reference string or a sub-collection in Firestore
-  createdAt: Timestamp;
+  createdAt: string;
   text: string;
 };
 
@@ -25,7 +23,7 @@ export type Post = {
   title: string;
   author: User; // Store author snapshot
   authorId: string; // Store author ID for querying
-  createdAt: Timestamp;
+  createdAt: string;
   content: string;
   subject: string;
   gradeLevel: string;
@@ -39,7 +37,7 @@ export type Post = {
 export type DiscussionMessage = {
   id: string;
   author: User;
-  createdAt: Timestamp;
+  createdAt: string;
   text: string;
 };
 
@@ -47,10 +45,9 @@ export type Discussion = {
   id: string;
   title: string;
   author: User;
-  authorId: string;
-  createdAt: Timestamp;
-  lastActivity: Timestamp;
+  createdAt: string;
+  lastActivity: string;
   messageCount: number;
-  // messages: DiscussionMessage[]; // This will be a subcollection
+  messages: DiscussionMessage[]; // This will be a subcollection
   category: string;
 };

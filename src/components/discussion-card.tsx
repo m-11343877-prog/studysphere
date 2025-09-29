@@ -7,27 +7,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { type Discussion } from "@/lib/types";
 import { MessageSquare } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
-import { formatDistanceToNow } from "date-fns";
-import { Timestamp } from "firebase/firestore";
 
-function safeFormatDistanceToNow(date: Date | Timestamp | undefined | null): string {
-    if (!date) return '';
-    const dateObj = date instanceof Timestamp ? date.toDate() : date;
-    try {
-        return formatDistanceToNow(dateObj, { addSuffix: true });
-    } catch (error) {
-        console.error("Error formatting date:", error);
-        return '';
-    }
+interface DiscussionCardProps {
+  discussion: Discussion;
 }
-
 
 export default function DiscussionCard({ discussion }: DiscussionCardProps) {
   const { t } = useTranslation();
-  
-  const createdAtFormatted = safeFormatDistanceToNow(discussion.createdAt);
-  const lastActivityFormatted = safeFormatDistanceTonow(discussion.lastActivity);
-
   return (
     <Card className="hover:border-primary/50 transition-colors">
       <CardContent className="p-4 grid grid-cols-12 gap-4 items-center">
@@ -46,7 +32,7 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
               <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <span className="font-medium text-foreground">{discussion.author.name}</span>
-            <span>{t('discussion_card.started')} {createdAtFormatted}</span>
+            <span>{t('discussion_card.started')} {discussion.createdAt}</span>
           </div>
         </div>
         <div className="col-span-6 md:col-span-1 text-center">
@@ -55,7 +41,7 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
         </div>
         <div className="col-span-6 md:col-span-2 text-sm text-muted-foreground text-right">
             <div>{t('discussion_card.last_activity')}</div>
-            <div>{lastActivityFormatted}</div>
+            <div>{discussion.lastActivity}</div>
         </div>
       </CardContent>
     </Card>

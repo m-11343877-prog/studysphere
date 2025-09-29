@@ -11,9 +11,9 @@ import {
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import type { User } from '@/lib/types';
+import { dummyUsers, addNewUser } from '@/lib/dummy-data';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
-import { createUserProfile, getUserProfile } from '@/lib/firestore-service';
 
 interface AuthContextType {
   isLoggedIn: boolean;
@@ -37,12 +37,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+    const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
       setFirebaseUser(fbUser);
       if (fbUser) {
-        // Fetch user profile from Firestore
-        const appUser = await getUserProfile(fbUser.uid);
-        setUser(appUser);
+        // In a real app, you'd fetch the user profile from a database.
+        // For this prototype, we'll find the user in our dummy data.
+        const appUser = dummyUsers.find((u) => u.id === fbUser.uid);
+        setUser(appUser || null);
         setIsLoggedIn(!!appUser);
       } else {
         setUser(null);
@@ -74,15 +75,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       
       const isStudent = email.endsWith('@moe-dl.edu.my');
       
-      const newUser = await createUserProfile(fbUser.uid, {
-        name,
+      const newUser: User = {
+        id: fbUser.uid,
+        name: name,
         displayName: name,
-        email,
+        email: fbUser.email!,
         role: isStudent ? 'student' : 'teacher',
-        school,
-      });
+        avatarUrl: `https://picsum.photos/seed/${fbUser.uid}/200/200`,
+        points: 0,
+        school: school,
+        aboutMe: "", // aboutMe is empty on creation
+      };
       
-      // Set the new user as the current user
+      addNewUser(newUser); // Add to our in-memory user list
       setUser(newUser);
       setIsLoggedIn(true);
       
@@ -101,10 +106,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const updateUser = (newUserData: Partial<User>) => {
-     // This needs to be updated to write to Firestore
     setUser(prevUser => {
         if (!prevUser) return null;
         const updatedUser = { ...prevUser, ...newUserData };
+        // Update in our dummy data as well
+        const userIndex = dummyUsers.findIndex(u => u.id === prevUser.id);
+        if (userIndex !== -1) {
+            dummyUsers[userIndex] = updatedUser;
+        }
         return updatedUser;
     });
   };

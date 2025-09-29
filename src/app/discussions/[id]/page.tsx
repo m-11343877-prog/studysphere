@@ -13,8 +13,7 @@ import { Separator } from '@/components/ui/separator';
 import { ChevronLeft } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 
-export default function DiscussionDetailPage({ params: paramsProp }: { params: { id: string } }) {
-  const params = React.use(paramsProp as any) as { id: string };
+export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
   const discussion = dummyDiscussions.find((d) => d.id === params.id);
 

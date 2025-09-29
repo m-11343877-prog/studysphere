@@ -2,6 +2,7 @@
 "use client";
 
 import { useTranslation } from "@/hooks/use-translation";
+import { dummyUsers } from "@/lib/dummy-data";
 import { User } from "@/lib/types";
 import {
   Card,
@@ -10,19 +11,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { School, Loader2 } from "lucide-react";
+import { School } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
-import { getUsers } from "@/lib/firestore-service";
 
-const UserList = ({ users, loading }: { users: User[], loading: boolean }) => {
+const UserList = ({ users }: { users: User[] }) => {
     const { t } = useTranslation();
-    
-    if (loading) {
-        return <div className="text-muted-foreground text-center py-8"><Loader2 className="h-6 w-6 animate-spin mx-auto"/></div>
-    }
 
     if (users.length === 0) {
         return <p className="text-muted-foreground text-center py-8">{t('people.no_users')}</p>
@@ -61,20 +56,9 @@ const UserList = ({ users, loading }: { users: User[], loading: boolean }) => {
 
 export default function PeoplePage() {
   const { t } = useTranslation();
-  const [teachers, setTeachers] = useState<User[]>([]);
-  const [students, setStudents] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchUsers() {
-      setLoading(true);
-      const allUsers = await getUsers();
-      setTeachers(allUsers.filter(u => u.role === 'teacher'));
-      setStudents(allUsers.filter(u => u.role === 'student'));
-      setLoading(false);
-    }
-    fetchUsers();
-  }, []);
+  const teachers = dummyUsers.filter(u => u.role === 'teacher');
+  const students = dummyUsers.filter(u => u.role === 'student');
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -93,10 +77,10 @@ export default function PeoplePage() {
           <TabsTrigger value="students">{t('people.tabs.students')}</TabsTrigger>
         </TabsList>
         <TabsContent value="teachers">
-            <UserList users={teachers} loading={loading} />
+            <UserList users={teachers} />
         </TabsContent>
         <TabsContent value="students">
-            <UserList users={students} loading={loading} />
+            <UserList users={students} />
         </TabsContent>
       </Tabs>
     </div>
