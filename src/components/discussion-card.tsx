@@ -8,17 +8,25 @@ import { type Discussion } from "@/lib/types";
 import { MessageSquare } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { formatDistanceToNow } from "date-fns";
+import { Timestamp } from "firebase/firestore";
 
-type DiscussionCardProps = {
-  discussion: Discussion;
-};
+function safeFormatDistanceToNow(date: Date | Timestamp | undefined | null): string {
+    if (!date) return '';
+    const dateObj = date instanceof Timestamp ? date.toDate() : date;
+    try {
+        return formatDistanceToNow(dateObj, { addSuffix: true });
+    } catch (error) {
+        console.error("Error formatting date:", error);
+        return '';
+    }
+}
+
 
 export default function DiscussionCard({ discussion }: DiscussionCardProps) {
   const { t } = useTranslation();
   
-  const createdAtFormatted = discussion.createdAt ? formatDistanceToNow(discussion.createdAt.toDate(), { addSuffix: true }) : '';
-  const lastActivityFormatted = discussion.lastActivity ? formatDistanceToNow(discussion.lastActivity.toDate(), { addSuffix: true }) : '';
-
+  const createdAtFormatted = safeFormatDistanceToNow(discussion.createdAt);
+  const lastActivityFormatted = safeFormatDistanceTonow(discussion.lastActivity);
 
   return (
     <Card className="hover:border-primary/50 transition-colors">

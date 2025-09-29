@@ -118,5 +118,15 @@ export async function getPostsByAuthor(authorId: string): Promise<Post[]> {
 export async function getDiscussions(): Promise<Discussion[]> {
     const q = query(collection(db, DISCUSSION_COLLECTION), orderBy('lastActivity', 'desc'));
     const querySnapshot = await getDocs(q);
-    return querySnapshot.docs.map(doc => ({id: doc.id, ...doc.data()} as Discussion));
+    return querySnapshot.docs.map(doc => {
+        const data = doc.data();
+        // The dates are Firestore Timestamps, which are objects.
+        // We can pass them directly to our component.
+        return {
+            id: doc.id,
+            ...data,
+            createdAt: data.createdAt, 
+            lastActivity: data.lastActivity,
+        } as Discussion;
+    });
 }
