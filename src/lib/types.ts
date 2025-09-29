@@ -1,3 +1,4 @@
+
 import { Timestamp } from 'firebase/firestore';
 
 export type User = {
@@ -10,6 +11,7 @@ export type User = {
   points: number;
   school?: string;
   aboutMe?: string;
+  interests?: string[];
 };
 
 export type Comment = {

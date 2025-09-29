@@ -1,3 +1,4 @@
+
 // src/app/profile/page.tsx
 "use client";
 
@@ -144,11 +145,11 @@ export default function ProfilePage() {
                     <CardTitle>{t('profile.interests_title')}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-2">
-                    <Badge>{t('profile.interest_gamification')}</Badge>
-                    <Badge>{t('profile.interest_active_learning')}</Badge>
-                    <Badge>{t('profile.interest_biology')}</Badge>
-                    <Badge>{t('profile.interest_chemistry')}</Badge>
-                    <Badge>{t('profile.interest_edtech')}</Badge>
+                    {user.interests && user.interests.length > 0 ? (
+                        user.interests.map(interest => <Badge key={interest}>{interest}</Badge>)
+                    ) : (
+                         <p className="text-muted-foreground text-sm">{t('profile.no_interests')}</p>
+                    )}
                 </CardContent>
             </Card>
         </div>

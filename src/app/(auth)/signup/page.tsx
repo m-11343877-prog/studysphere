@@ -1,3 +1,4 @@
+
 // src/app/(auth)/signup/page.tsx
 "use client";
 
@@ -50,6 +51,7 @@ export default function SignupPage() {
     const password = isStudent ? studentPassword : teacherPassword;
     const name = isStudent ? studentName : teacherName;
     const school = isStudent ? studentSchool : teacherSchool;
+    const role = isStudent ? 'student' : 'teacher';
 
     // Validate email and name
     if (!name) {
@@ -82,15 +84,15 @@ export default function SignupPage() {
         return;
     }
 
-    const { success, error } = await signup(email, password, name, school);
+    const { success, error } = await signup(email, password, { name, school, role });
     setIsLoading(false);
 
     if (success) {
       toast({
         title: "Account Created",
-        description: "Your account has been successfully created. Welcome!",
+        description: "Welcome! Let's set up your interests.",
       });
-      router.push("/");
+      router.push("/interests");
     } else {
       toast({
         title: "Signup Failed",

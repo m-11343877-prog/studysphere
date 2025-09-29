@@ -132,6 +132,7 @@
         "about_me_content": "Passionate Science teacher from SMK Taman Indah. Focused on making learning interactive and fun. Always looking for new ways to engage students.",
         "no_about_me": "You haven't written anything about yourself yet. Click 'Edit Profile' to add a description!",
         "interests_title": "Interests & Expertise",
+        "no_interests": "You haven't selected any interests yet.",
         "interest_gamification": "Gamification",
         "interest_active_learning": "Active Learning",
         "interest_biology": "Biology",

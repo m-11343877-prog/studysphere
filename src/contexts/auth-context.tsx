@@ -1,3 +1,4 @@
+
 // src/contexts/auth-context.tsx
 "use client";
 
@@ -15,6 +16,11 @@ import { getUser, createUser, updateUser as updateFirestoreUser } from '@/lib/fi
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 
+type UserSignupData = {
+    name: string;
+    school: string;
+    role: 'student' | 'teacher';
+}
 interface AuthContextType {
   isLoggedIn: boolean;
   user: User | null;
@@ -22,26 +28,25 @@ interface AuthContextType {
   loading: boolean;
   login: (email: string, password: string) => Promise<{success: boolean, error?: string}>;
   logout: () => void;
-  signup: (email: string, password: string, name: string, school: string) => Promise<{success: boolean, error?: string}>;
+  signup: (email: string, password: string, data: UserSignupData) => Promise<{success: boolean, error?: string}>;
   updateUser: (newUserData: Partial<User>) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// A placeholder for creating user data when it doesn't exist in firestore.
+// This should ideally not be called if signup flow is correct.
 const createNewUserFromFirebaseAuth = async (fbUser: FirebaseUser): Promise<User> => {
-    const isStudent = fbUser.email?.endsWith('@moe-dl.edu.my') ?? false;
-    const name = fbUser.displayName || fbUser.email?.split('@')[0] || 'New User';
-
     const newUser: User = {
         id: fbUser.uid,
-        name: name,
-        displayName: name,
+        name: fbUser.displayName || fbUser.email!, // Fallback to email if name isn't set
+        displayName: fbUser.displayName || fbUser.email!.split('@')[0],
         email: fbUser.email!,
-        role: isStudent ? 'student' : 'teacher',
+        role: fbUser.email!.endsWith('@moe-dl.edu.my') ? 'student' : 'teacher',
         avatarUrl: `https://picsum.photos/seed/${fbUser.uid}/200/200`,
         points: 0,
-        school: "School Name", // Default school name
-        aboutMe: "", // aboutMe is empty on creation
+        school: "Not Set",
+        aboutMe: "",
     };
     await createUser(newUser);
     return newUser;
@@ -81,8 +86,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      // onAuthStateChanged will handle setting the user state
-      // setLoading(false) is handled by the onAuthStateChanged effect
       return { success: true };
     } catch (error: any) {
       setLoading(false);
@@ -90,23 +93,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
   
-  const signup = async (email: string, password: string, name: string, school: string) => {
+  const signup = async (email: string, password: string, data: UserSignupData) => {
     setLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const fbUser = userCredential.user;
       
-      const isStudent = email.endsWith('@moe-dl.edu.my');
-      
       const newUser: User = {
         id: fbUser.uid,
-        name: name,
-        displayName: name,
+        name: data.name,
+        displayName: data.name,
         email: fbUser.email!,
-        role: isStudent ? 'student' : 'teacher',
+        role: data.role,
         avatarUrl: `https://picsum.photos/seed/${fbUser.uid}/200/200`,
         points: 0,
-        school: school,
+        school: data.school,
         aboutMe: "",
       };
       
