@@ -26,7 +26,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Sheet, SheetContent, SheetHeader, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import Logo from './logo';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { useTranslation } from '@/hooks/use-translation';
@@ -42,7 +42,7 @@ export default function Header() {
     logout();
   };
   
-  const authPages = ['/login', '/signup'];
+  const authPages = ['/login', '/signup', '/interests'];
   if (authPages.includes(pathname)) {
     return null; // Don't render header on auth pages
   }
@@ -82,6 +82,7 @@ export default function Header() {
                 <Link href="/" className="flex items-center gap-2">
                     <Logo />
                 </Link>
+                <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             </SheetHeader>
           <nav className="grid gap-2 p-4">
              {navLinks.map(link => (
