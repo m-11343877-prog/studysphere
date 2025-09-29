@@ -74,14 +74,12 @@ export default function Home() {
                 className={`p-6 flex flex-col items-center justify-center text-center bg-yellow-50 border-2 h-full cursor-pointer transition-all duration-200 ${filter === 'method' ? 'border-primary shadow-lg' : 'border-yellow-200 hover:border-primary/50'}`}>
                   <Lightbulb className="h-8 w-8 text-yellow-500 mb-2" />
                   <CardTitle className="font-bold text-yellow-900">{t('home.tabs.methods')}</CardTitle>
-                  <CardDescription className="text-sm">Contoh: Cara-cara mengajar matematik menggunakan permainan</CardDescription>
               </Card>
               <Card 
                 onClick={() => setFilter('knowledge')}
                 className={`p-6 flex flex-col items-center justify-center text-center bg-green-50 border-2 h-full cursor-pointer transition-all duration-200 ${filter === 'knowledge' ? 'border-primary shadow-lg' : 'border-green-200 hover:border-primary/50'}`}>
                   <BookCopy className="h-8 w-8 text-green-500 mb-2" />
                   <CardTitle className="font-bold text-green-900">{t('home.tabs.knowledge')}</CardTitle>
-                  <CardDescription className="text-sm">Contoh: Ringkasan tentang proses fotosintesis</CardDescription>
               </Card>
             </div>
           </section>
