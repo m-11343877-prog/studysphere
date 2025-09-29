@@ -34,6 +34,7 @@ import { Card, CardContent } from "./ui/card";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { submitPost } from "@/app/actions";
 import { useTranslation } from "@/hooks/use-translation";
+import { useAuth } from "@/contexts/auth-context";
 
 const formSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters."),
@@ -41,10 +42,12 @@ const formSchema = z.object({
   gradeLevel: z.string().min(1, "Please select a grade level."),
   type: z.enum(["method", "knowledge"]),
   content: z.string().min(50, "Content must be at least 50 characters."),
+  authorId: z.string(),
 });
 
 export default function ContentModerationForm() {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const [moderationResult, setModerationResult] =
     useState<ModerateContentOutput | null>(null);
   const [isChecking, setIsChecking] = useState(false);
@@ -59,6 +62,7 @@ export default function ContentModerationForm() {
       gradeLevel: "",
       type: "knowledge",
       content: "",
+      authorId: user?.id || "",
     },
   });
 
@@ -88,6 +92,10 @@ export default function ContentModerationForm() {
   };
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    if (!user) {
+        toast({ title: "You must be logged in to post.", variant: "destructive" });
+        return;
+    }
     if (!moderationResult) {
       toast({
         title: t('share_form.toast.not_checked.title'),
@@ -99,15 +107,14 @@ export default function ContentModerationForm() {
     
     setIsSubmitting(true);
     try {
-      await submitPost(values);
+      // The server action will now handle redirection
+      await submitPost({ ...values, authorId: user.id });
       toast({
         title: t('share_form.toast.success.title'),
         description: t('share_form.toast.success.description'),
       });
-      form.reset();
-      setModerationResult(null);
     } catch (error) {
-      toast({
+       toast({
         title: t('share_form.toast.submit_error.title'),
         description: t('share_form.toast.submit_error.description'),
         variant: "destructive",
@@ -116,6 +123,16 @@ export default function ContentModerationForm() {
       setIsSubmitting(false);
     }
   };
+
+  if (!user) {
+    return (
+        <Card>
+            <CardContent className="p-6 text-center">
+                <p>Please log in to share your contributions.</p>
+            </CardContent>
+        </Card>
+    )
+  }
 
   return (
     <Card>
