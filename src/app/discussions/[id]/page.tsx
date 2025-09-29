@@ -15,8 +15,7 @@ import { useTranslation } from '@/hooks/use-translation';
 
 export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
-  const { id } = params;
-  const discussion = dummyDiscussions.find((d) => d.id === id);
+  const discussion = dummyDiscussions.find((d) => d.id === params.id);
 
   if (!discussion) {
     notFound();
