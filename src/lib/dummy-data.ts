@@ -95,7 +95,7 @@ const discussionMessages: DiscussionMessage[] = [
     {id: 'm2', author: systemUser, createdAt: '2 days ago', text: 'I have one from last year, let me find it and I will upload it here.'},
     {id: 'm3', author: systemUser, createdAt: '1 day ago', text: 'That would be amazing, thank you!'},
     {id: 'm4', author: systemUser, createdAt: '3 days ago', text: 'Looking for a reliable online calculator for Add Maths. Any suggestions?'},
-    {id: m5, author: systemUser, createdAt: '3 days ago', text: 'I use Desmos, it\'s great for graphing functions.'},
+    {id: 'm5', author: systemUser, createdAt: '3 days ago', text: 'I use Desmos, it\'s great for graphing functions.'},
     {id: 'm6', author: systemUser, createdAt: '2 days ago', text: 'Symbolab is also great for step-by-step solutions.'},
     {id: 'm7', author: systemUser, createdAt: '1 day ago', text: 'Thanks! I will check both out.'},
 ];
