@@ -1,6 +1,8 @@
+import { Timestamp } from 'firebase/firestore';
+
 export type User = {
   id: string;
-  name: string;
+  name: string; // Government name
   displayName: string;
   email: string;
   avatarUrl: string;
@@ -8,25 +10,27 @@ export type User = {
   points: number;
   school?: string;
   aboutMe?: string;
+  createdAt?: Timestamp;
 };
 
 export type Comment = {
   id: string;
-  author: User;
-  createdAt: string;
+  author: User; // This might be a reference string or a sub-collection in Firestore
+  createdAt: Timestamp;
   text: string;
 };
 
 export type Post = {
   id: string;
   title: string;
-  author: User;
-  createdAt: string;
+  author: User; // Store author snapshot
+  authorId: string; // Store author ID for querying
+  createdAt: Timestamp;
   content: string;
   subject: string;
   gradeLevel: string;
   type: 'method' | 'knowledge';
-  comments: Comment[];
+  comments: Comment[]; // This would likely be a sub-collection
   likesCount: number;
   imageUrl: string;
   imageHint: string;
@@ -35,7 +39,7 @@ export type Post = {
 export type DiscussionMessage = {
   id: string;
   author: User;
-  createdAt: string;
+  createdAt: Timestamp;
   text: string;
 };
 
@@ -43,9 +47,10 @@ export type Discussion = {
   id: string;
   title: string;
   author: User;
-  createdAt: string;
-  lastActivity: string;
+  authorId: string;
+  createdAt: Timestamp;
+  lastActivity: Timestamp;
   messageCount: number;
-  messages: DiscussionMessage[];
+  // messages: DiscussionMessage[]; // This will be a subcollection
   category: string;
 };

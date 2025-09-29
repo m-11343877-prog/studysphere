@@ -4,8 +4,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { PlusCircle, Search } from "lucide-react";
-import { dummyDiscussions } from "@/lib/dummy-data";
+import { PlusCircle, Search, Loader2 } from "lucide-react";
 import DiscussionCard from "@/components/discussion-card";
 import {
   Select,
@@ -15,9 +14,24 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useTranslation } from "@/hooks/use-translation";
+import { useEffect, useState } from "react";
+import type { Discussion } from "@/lib/types";
+import { getDiscussions } from "@/lib/firestore-service";
 
 export default function DiscussionsPage() {
   const { t } = useTranslation();
+  const [discussions, setDiscussions] = useState<Discussion[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchDiscussions() {
+        setLoading(true);
+        const fetchedDiscussions = await getDiscussions();
+        setDiscussions(fetchedDiscussions);
+        setLoading(false);
+    }
+    fetchDiscussions();
+  }, []);
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -56,18 +70,24 @@ export default function DiscussionsPage() {
           </Button>
         </div>
       </div>
-
-      <div className="space-y-6">
-        {dummyDiscussions.map((discussion) => (
-          <DiscussionCard key={discussion.id} discussion={discussion} />
-        ))}
-      </div>
-       {dummyDiscussions.length === 0 && (
-          <div className="text-center py-16 border-dashed border-2 rounded-lg">
-            <h2 className="text-xl font-semibold">{t('discussions.no_discussions_title')}</h2>
-            <p className="text-muted-foreground mt-2">{t('discussions.no_discussions_description')}</p>
-          </div>
-        )}
+      
+      {loading ? (
+        <div className="text-center py-16">
+            <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary"/>
+        </div>
+      ) : (
+        <div className="space-y-6">
+            {discussions.map((discussion) => (
+            <DiscussionCard key={discussion.id} discussion={discussion} />
+            ))}
+            {discussions.length === 0 && (
+                <div className="text-center py-16 border-dashed border-2 rounded-lg">
+                    <h2 className="text-xl font-semibold">{t('discussions.no_discussions_title')}</h2>
+                    <p className="text-muted-foreground mt-2">{t('discussions.no_discussions_description')}</p>
+                </div>
+            )}
+        </div>
+      )}
     </div>
   );
 }

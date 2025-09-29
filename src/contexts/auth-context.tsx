@@ -10,16 +10,16 @@ import {
   type User as FirebaseUser
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { dummyUsers, dummyPosts } from '@/lib/dummy-data';
 import type { User } from '@/lib/types';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
-
+import { createUserProfile, getUserProfile } from '@/lib/firestore-service';
 
 interface AuthContextType {
   isLoggedIn: boolean;
   user: User | null;
   firebaseUser: FirebaseUser | null;
+  loading: boolean;
   login: (email: string, password: string) => Promise<{success: boolean, error?: string}>;
   logout: () => void;
   signup: (email: string, password: string, name: string, school: string) => Promise<{success: boolean, error?: string}>;
@@ -37,12 +37,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       setFirebaseUser(fbUser);
       if (fbUser) {
-        // Find user in our dummy data by email
-        const appUser = dummyUsers.find(u => u.email === fbUser.email);
-        setUser(appUser || null);
+        // Fetch user profile from Firestore
+        const appUser = await getUserProfile(fbUser.uid);
+        setUser(appUser);
         setIsLoggedIn(!!appUser);
       } else {
         setUser(null);
@@ -57,33 +57,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string) => {
     setLoading(true);
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const fbUser = userCredential.user;
-      
-      const appUser = dummyUsers.find(u => u.email === fbUser.email);
-      if (appUser) {
-        setFirebaseUser(fbUser);
-        setUser(appUser);
-        setIsLoggedIn(true);
-      } else {
-         // This case should ideally not happen if signup is the only entry point
-         // But as a fallback, let's create a profile.
-         const newUser: User = {
-            id: fbUser.uid,
-            name: fbUser.displayName || 'New User',
-            displayName: fbUser.displayName || 'New User',
-            email: fbUser.email!,
-            avatarUrl: `https://picsum.photos/seed/${fbUser.uid}/200/200`,
-            role: fbUser.email!.endsWith('@moe-dl.edu.my') ? 'student' : 'teacher',
-            points: 0,
-            school: 'Unknown',
-            aboutMe: "",
-         };
-         dummyUsers.push(newUser);
-         setUser(newUser);
-         setIsLoggedIn(true);
-      }
-
+      await signInWithEmailAndPassword(auth, email, password);
+      // onAuthStateChanged will handle setting the user state
       setLoading(false);
       return { success: true };
     } catch (error: any) {
@@ -99,24 +74,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       
       const isStudent = email.endsWith('@moe-dl.edu.my');
       
-      // Create a new user profile
-      const newUser: User = {
-        id: fbUser.uid,
-        name: name,
+      const newUser = await createUserProfile(fbUser.uid, {
+        name,
         displayName: name,
-        email: email,
-        avatarUrl: `https://picsum.photos/seed/${fbUser.uid}/200/200`,
+        email,
         role: isStudent ? 'student' : 'teacher',
-        points: 0,
-        school: school,
-        aboutMe: "",
-      };
-      
-      // Add the new user to our "database"
-      dummyUsers.push(newUser);
+        school,
+      });
       
       // Set the new user as the current user
-      setFirebaseUser(fbUser);
       setUser(newUser);
       setIsLoggedIn(true);
       
@@ -125,7 +91,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { success: false, error: error.message };
     }
   };
-
 
   const logout = async () => {
     await signOut(auth);
@@ -136,16 +101,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const updateUser = (newUserData: Partial<User>) => {
+     // This needs to be updated to write to Firestore
     setUser(prevUser => {
         if (!prevUser) return null;
         const updatedUser = { ...prevUser, ...newUserData };
-        
-        // Update the user in the dummyUsers array
-        const userIndex = dummyUsers.findIndex(u => u.id === prevUser.id);
-        if (userIndex !== -1) {
-            dummyUsers[userIndex] = updatedUser;
-        }
-
         return updatedUser;
     });
   };
@@ -158,9 +117,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
   }
 
-
   return (
-    <AuthContext.Provider value={{ isLoggedIn, user, firebaseUser, login, logout, signup, updateUser }}>
+    <AuthContext.Provider value={{ isLoggedIn, user, firebaseUser, loading, login, logout, signup, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

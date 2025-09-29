@@ -1,37 +1,46 @@
 // src/app/page.tsx
 "use client";
 
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Search, Lightbulb, BookCopy, Zap, Star } from "lucide-react";
+import { Search, Lightbulb, BookCopy } from "lucide-react";
 import PostCard from "@/components/post-card";
-import { dummyPosts } from "@/lib/dummy-data";
 import { useTranslation } from "@/hooks/use-translation";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
 import {
   Card,
-  CardContent,
-  CardHeader,
   CardTitle,
-  CardDescription,
 } from "@/components/ui/card";
 import { useState, useEffect } from "react";
 import type { Post } from "@/lib/types";
+import { getPosts } from "@/lib/firestore-service";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<'all' | 'method' | 'knowledge'>('all');
-  const [filteredPosts, setFilteredPosts] = useState<Post[]>(dummyPosts);
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [filteredPosts, setFilteredPosts] = useState<Post[]>([]);
+  const [loading, setLoading] = useState(true);
   
   useEffect(() => {
-    if (filter === 'all') {
-      setFilteredPosts(dummyPosts);
-    } else {
-      setFilteredPosts(dummyPosts.filter(post => post.type === filter));
+    async function fetchPosts() {
+      setLoading(true);
+      const fetchedPosts = await getPosts();
+      setPosts(fetchedPosts);
+      setFilteredPosts(fetchedPosts);
+      setLoading(false);
     }
-  }, [filter]);
+    fetchPosts();
+  }, []);
+
+  useEffect(() => {
+    if (filter === 'all') {
+      setFilteredPosts(posts);
+    } else {
+      setFilteredPosts(posts.filter(post => post.type === filter));
+    }
+  }, [filter, posts]);
 
   return (
     <div className="flex flex-col items-center p-4 sm:p-6 md:p-8">
@@ -86,7 +95,27 @@ export default function Home() {
 
           <section>
              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPosts.length > 0 ? (
+              {loading ? (
+                Array.from({ length: 6 }).map((_, i) => (
+                  <Card key={i} className="rounded-2xl">
+                    <Skeleton className="h-48 w-full" />
+                    <div className="p-4 space-y-3">
+                      <Skeleton className="h-8 w-3/4" />
+                      <div className="flex items-center gap-2">
+                        <Skeleton className="h-8 w-8 rounded-full" />
+                        <div className="space-y-1">
+                          <Skeleton className="h-4 w-24" />
+                          <Skeleton className="h-3 w-16" />
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center pt-2">
+                        <Skeleton className="h-6 w-16" />
+                        <Skeleton className="h-9 w-24 rounded-full" />
+                      </div>
+                    </div>
+                  </Card>
+                ))
+              ) : filteredPosts.length > 0 ? (
                 filteredPosts.map((post) => (
                   <PostCard key={post.id} post={post} />
                 ))
@@ -98,7 +127,6 @@ export default function Home() {
               )}
             </div>
           </section>
-
         </main>
       </div>
 
