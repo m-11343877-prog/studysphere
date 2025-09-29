@@ -39,7 +39,8 @@ const renderContent = (content: string) => {
 
 export default function PostDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
-  const post = dummyPosts.find((p) => p.id === params.id);
+  const { id } = params;
+  const post = dummyPosts.find((p) => p.id === id);
 
   if (!post) {
     notFound();
