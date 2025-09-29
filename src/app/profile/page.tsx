@@ -29,28 +29,36 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
-import { dummyPosts } from "@/lib/dummy-data";
+import { getPosts } from "@/lib/firestore-service";
 import type { Post } from "@/lib/types";
 
 export default function ProfilePage() {
   const { t } = useTranslation();
-  const { user, updateUser, isLoggedIn, loading } = useAuth();
+  const { user, updateUser, isLoggedIn, loading: authLoading } = useAuth();
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [displayName, setDisplayName] = useState(user?.displayName || "");
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || "");
   const [aboutMe, setAboutMe] = useState(user?.aboutMe || "");
-  
-  const userPosts = dummyPosts.filter(post => post.authorId === user?.id);
-  
+  const [userPosts, setUserPosts] = useState<Post[]>([]);
+  const [postsLoading, setPostsLoading] = useState(true);
+
   useEffect(() => {
     if (user) {
       setDisplayName(user.displayName);
       setAvatarUrl(user.avatarUrl);
       setAboutMe(user.aboutMe || "");
+      
+      const fetchUserPosts = async () => {
+        setPostsLoading(true);
+        const allPosts = await getPosts();
+        setUserPosts(allPosts.filter(p => p.authorId === user.id));
+        setPostsLoading(false);
+      }
+      fetchUserPosts();
     }
   }, [user]);
 
-  if (loading) {
+  if (authLoading) {
     return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
 
@@ -59,9 +67,8 @@ export default function ProfilePage() {
     return <p className="text-center p-8">Please log in to view your profile.</p>;
   }
 
-  const handleSave = () => {
-    // TODO: Update user profile in Firestore
-    updateUser({ displayName, avatarUrl, aboutMe });
+  const handleSave = async () => {
+    await updateUser({ displayName, avatarUrl, aboutMe });
     setIsEditDialogOpen(false);
   };
   
@@ -149,7 +156,9 @@ export default function ProfilePage() {
             <h2 className="text-2xl font-bold font-headline mb-4">{t('profile.my_contributions_title')} ({userPosts.length})</h2>
             <Separator className="mb-6"/>
              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {userPosts.length > 0 ? userPosts.map(post => (
+                {postsLoading ? (
+                    <div className="flex justify-center col-span-full"><Loader2 className="h-8 w-8 animate-spin" /></div>
+                ) : userPosts.length > 0 ? userPosts.map(post => (
                     <PostCard key={post.id} post={post} />
                 )) : (
                     <p className="text-muted-foreground text-center py-8 col-span-full">{t('profile.no_contributions')}</p>

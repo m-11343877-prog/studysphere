@@ -2,15 +2,17 @@
 "use client";
 
 import * as React from 'react';
-import { dummyPosts } from '@/lib/dummy-data';
+import { getPost } from '@/lib/firestore-service';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { BookOpen, BrainCircuit } from 'lucide-react';
+import { BookOpen, BrainCircuit, Loader2 } from 'lucide-react';
 import CommentSection from '@/components/comment-section';
 import { Separator } from '@/components/ui/separator';
 import { useTranslation } from '@/hooks/use-translation';
+import type { Post } from '@/lib/types';
+
 
 // Helper function to render content with special formatting for headings
 const renderContent = (content: string) => {
@@ -40,10 +42,26 @@ const renderContent = (content: string) => {
 export default function PostDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
   const { id } = React.use(params);
-  const post = dummyPosts.find((p) => p.id === id);
+  const [post, setPost] = React.useState<Post | null>(null);
+  const [loading, setLoading] = React.useState(true);
 
-  if (!post) {
-    notFound();
+  React.useEffect(() => {
+    if (!id) return;
+    const fetchPost = async () => {
+        setLoading(true);
+        const fetchedPost = await getPost(id);
+        if (fetchedPost) {
+            setPost(fetchedPost);
+        } else {
+            notFound();
+        }
+        setLoading(false);
+    };
+    fetchPost();
+  }, [id]);
+
+  if (loading || !post) {
+    return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
 
   const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
@@ -70,7 +88,7 @@ export default function PostDetailPage({ params }: { params: { id: string } }) {
               </Avatar>
               <div>
                 <p className="font-semibold text-foreground">{post.author.name}</p>
-                <p className="text-sm">{post.createdAt}</p>
+                <p className="text-sm">{post.createdAt as string}</p>
               </div>
             </div>
             <div className="flex gap-2">

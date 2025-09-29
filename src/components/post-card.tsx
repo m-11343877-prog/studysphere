@@ -24,6 +24,7 @@ export default function PostCard({ post }: PostCardProps) {
   const { t } = useTranslation();
   
   const postType = post.type === 'method' ? t('post.type_method_short') : t('post.type_knowledge_short');
+  const commentCount = Array.isArray(post.comments) ? post.comments.length : 0;
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-2xl bg-card border">
@@ -54,7 +55,7 @@ export default function PostCard({ post }: PostCardProps) {
           </Avatar>
           <div>
             <p className="text-sm font-semibold text-foreground">{post.author.name}</p>
-            <p className="text-xs text-muted-foreground">{post.createdAt}</p>
+            <p className="text-xs text-muted-foreground">{post.createdAt as string}</p>
           </div>
         </div>
         
@@ -73,7 +74,7 @@ export default function PostCard({ post }: PostCardProps) {
             </span>
             <span className="flex items-center gap-1.5 text-sm">
                 <MessageCircle className="h-4 w-4" />
-                {post.comments.length}
+                {commentCount}
             </span>
         </div>
         <Button size="sm" asChild>

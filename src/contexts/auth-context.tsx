@@ -11,7 +11,7 @@ import {
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import type { User } from '@/lib/types';
-import { dummyUsers, addNewUser } from '@/lib/dummy-data';
+import { getUser, createUser, updateUser as updateFirestoreUser } from '@/lib/firestore-service';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 
@@ -23,7 +23,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<{success: boolean, error?: string}>;
   logout: () => void;
   signup: (email: string, password: string, name: string, school: string) => Promise<{success: boolean, error?: string}>;
-  updateUser: (newUserData: Partial<User>) => void;
+  updateUser: (newUserData: Partial<User>) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -37,13 +37,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
       setFirebaseUser(fbUser);
       if (fbUser) {
-        // In a real app, you'd fetch the user profile from a database.
-        // For this prototype, we'll find the user in our dummy data.
-        const appUser = dummyUsers.find((u) => u.id === fbUser.uid);
-        setUser(appUser || null);
+        const appUser = await getUser(fbUser.uid);
+        setUser(appUser);
         setIsLoggedIn(!!appUser);
       } else {
         setUser(null);
@@ -87,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         aboutMe: "", // aboutMe is empty on creation
       };
       
-      addNewUser(newUser); // Add to our in-memory user list
+      await createUser(newUser);
       setUser(newUser);
       setIsLoggedIn(true);
       
@@ -105,17 +103,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     router.push('/login');
   };
 
-  const updateUser = (newUserData: Partial<User>) => {
-    setUser(prevUser => {
-        if (!prevUser) return null;
-        const updatedUser = { ...prevUser, ...newUserData };
-        // Update in our dummy data as well
-        const userIndex = dummyUsers.findIndex(u => u.id === prevUser.id);
-        if (userIndex !== -1) {
-            dummyUsers[userIndex] = updatedUser;
-        }
-        return updatedUser;
-    });
+  const updateUser = async (newUserData: Partial<User>) => {
+    if (!user) return;
+    const updatedUser = { ...user, ...newUserData };
+    setUser(updatedUser);
+    await updateFirestoreUser(user.id, newUserData);
   };
   
   if (loading) {

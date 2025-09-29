@@ -17,7 +17,6 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
-// This is reverted, so we don't initialize db
-// const db = getFirestore(app);
+const db = getFirestore(app);
 
-export { app, auth };
+export { app, auth, db };

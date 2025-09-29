@@ -1,8 +1,9 @@
 // src/app/people/page.tsx
 "use client";
 
+import { useState, useEffect } from "react";
 import { useTranslation } from "@/hooks/use-translation";
-import { dummyUsers } from "@/lib/dummy-data";
+import { getUsers } from "@/lib/firestore-service";
 import { User } from "@/lib/types";
 import {
   Card,
@@ -11,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { School } from "lucide-react";
+import { School, Loader2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -56,9 +57,26 @@ const UserList = ({ users }: { users: User[] }) => {
 
 export default function PeoplePage() {
   const { t } = useTranslation();
+  const [users, setUsers] = useState<User[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const teachers = dummyUsers.filter(u => u.role === 'teacher');
-  const students = dummyUsers.filter(u => u.role === 'student');
+  useEffect(() => {
+    const fetchUsers = async () => {
+        setLoading(true);
+        try {
+            const fetchedUsers = await getUsers();
+            setUsers(fetchedUsers);
+        } catch (error) {
+            console.error("Failed to fetch users", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+    fetchUsers();
+  }, []);
+
+  const teachers = users.filter(u => u.role === 'teacher');
+  const students = users.filter(u => u.role === 'student');
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -70,19 +88,25 @@ export default function PeoplePage() {
           {t('people.description')}
         </p>
       </header>
-
-      <Tabs defaultValue="teachers">
-        <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8">
-          <TabsTrigger value="teachers">{t('people.tabs.teachers')}</TabsTrigger>
-          <TabsTrigger value="students">{t('people.tabs.students')}</TabsTrigger>
-        </TabsList>
-        <TabsContent value="teachers">
-            <UserList users={teachers} />
-        </TabsContent>
-        <TabsContent value="students">
-            <UserList users={students} />
-        </TabsContent>
-      </Tabs>
+        
+      {loading ? (
+         <div className="flex justify-center items-center h-64">
+            <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+      ) : (
+        <Tabs defaultValue="teachers">
+            <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8">
+            <TabsTrigger value="teachers">{t('people.tabs.teachers')}</TabsTrigger>
+            <TabsTrigger value="students">{t('people.tabs.students')}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="teachers">
+                <UserList users={teachers} />
+            </TabsContent>
+            <TabsContent value="students">
+                <UserList users={students} />
+            </TabsContent>
+        </Tabs>
+      )}
     </div>
   );
 }

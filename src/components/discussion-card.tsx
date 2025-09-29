@@ -32,7 +32,7 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
               <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <span className="font-medium text-foreground">{discussion.author.name}</span>
-            <span>{t('discussion_card.started')} {discussion.createdAt}</span>
+            <span>{t('discussion_card.started')} {discussion.createdAt as string}</span>
           </div>
         </div>
         <div className="col-span-6 md:col-span-1 text-center">
@@ -41,7 +41,7 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
         </div>
         <div className="col-span-6 md:col-span-2 text-sm text-muted-foreground text-right">
             <div>{t('discussion_card.last_activity')}</div>
-            <div>{discussion.lastActivity}</div>
+            <div>{discussion.lastActivity as string}</div>
         </div>
       </CardContent>
     </Card>

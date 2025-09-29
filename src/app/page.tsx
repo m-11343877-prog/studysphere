@@ -13,7 +13,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useState, useEffect } from "react";
-import { dummyPosts } from "@/lib/dummy-data";
+import { getPosts } from "@/lib/firestore-service";
 import type { Post } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -25,13 +25,19 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
-    setLoading(true);
-    // Simulate fetching posts
-    setTimeout(() => {
-      setPosts(dummyPosts);
-      setFilteredPosts(dummyPosts);
-      setLoading(false);
-    }, 500); // Simulate network delay
+    async function fetchPosts() {
+        setLoading(true);
+        try {
+            const fetchedPosts = await getPosts();
+            setPosts(fetchedPosts);
+            setFilteredPosts(fetchedPosts);
+        } catch (error) {
+            console.error("Failed to fetch posts:", error);
+        } finally {
+            setLoading(false);
+        }
+    }
+    fetchPosts();
   }, []);
 
   useEffect(() => {

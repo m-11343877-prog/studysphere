@@ -1,8 +1,9 @@
 // src/app/leaderboard/page.tsx
 "use client";
 
+import { useState, useEffect } from "react";
 import { useTranslation } from "@/hooks/use-translation";
-import { dummyUsers } from "@/lib/dummy-data";
+import { getUsers } from "@/lib/firestore-service";
 import { User } from "@/lib/types";
 import {
   Card,
@@ -20,7 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Trophy, Award } from "lucide-react";
+import { Trophy, Award, Loader2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const LeaderboardTable = ({ users }: { users: User[] }) => {
@@ -81,10 +82,26 @@ const LeaderboardTable = ({ users }: { users: User[] }) => {
 
 export default function LeaderboardPage() {
   const { t } = useTranslation();
+  const [users, setUsers] = useState<User[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const sortedUsers = [...dummyUsers].sort((a,b) => b.points - a.points);
-  const teachers = sortedUsers.filter(u => u.role === 'teacher');
-  const students = sortedUsers.filter(u => u.role === 'student');
+  useEffect(() => {
+    const fetchUsers = async () => {
+        setLoading(true);
+        try {
+            const fetchedUsers = await getUsers();
+            setUsers(fetchedUsers);
+        } catch (error) {
+            console.error("Failed to fetch users", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+    fetchUsers();
+  }, []);
+
+  const teachers = users.filter(u => u.role === 'teacher');
+  const students = users.filter(u => u.role === 'student');
 
 
   return (
@@ -104,18 +121,24 @@ export default function LeaderboardPage() {
           <CardDescription>{t('leaderboard.table_description')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="teachers">
-            <TabsList className="grid w-full grid-cols-2 mb-4">
-              <TabsTrigger value="teachers">{t('leaderboard.tabs.teachers')}</TabsTrigger>
-              <TabsTrigger value="students">{t('leaderboard.tabs.students')}</TabsTrigger>
-            </TabsList>
-            <TabsContent value="teachers">
-              <LeaderboardTable users={teachers} />
-            </TabsContent>
-            <TabsContent value="students">
-              <LeaderboardTable users={students} />
-            </TabsContent>
-          </Tabs>
+          {loading ? (
+             <div className="flex justify-center items-center h-64">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+          ) : (
+            <Tabs defaultValue="teachers">
+                <TabsList className="grid w-full grid-cols-2 mb-4">
+                <TabsTrigger value="teachers">{t('leaderboard.tabs.teachers')}</TabsTrigger>
+                <TabsTrigger value="students">{t('leaderboard.tabs.students')}</TabsTrigger>
+                </TabsList>
+                <TabsContent value="teachers">
+                <LeaderboardTable users={teachers} />
+                </TabsContent>
+                <TabsContent value="students">
+                <LeaderboardTable users={students} />
+                </TabsContent>
+            </Tabs>
+          )}
         </CardContent>
       </Card>
     </div>

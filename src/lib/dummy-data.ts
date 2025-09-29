@@ -24,7 +24,7 @@ export const systemUser: User = {
   aboutMe: 'The official system account for initial content and announcements.'
 };
 
-export let dummyUsers: User[] = [];
+export let dummyUsers: User[] = [systemUser];
 
 export const dummyComments: Comment[] = [
   {
@@ -122,16 +122,3 @@ export const dummyDiscussions: Discussion[] = [
         category: 'Resource Sharing'
     },
 ];
-
-// Function to add a new user to the in-memory array
-export const addNewUser = (user: User) => {
-    // Prevent adding duplicates
-    if (!dummyUsers.find(u => u.id === user.id)) {
-        dummyUsers.push(user);
-    }
-};
-
-// Function to add a new post
-export const addNewPost = (post: Post) => {
-    dummyPosts.unshift(post); // Add to the beginning of the array
-};

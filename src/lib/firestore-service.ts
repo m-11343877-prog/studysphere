@@ -1,0 +1,127 @@
+// src/lib/firestore-service.ts
+'use server';
+
+import { db } from './firebase';
+import {
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  addDoc,
+  setDoc,
+  updateDoc,
+  query,
+  orderBy,
+  limit,
+  serverTimestamp,
+  Timestamp,
+} from 'firebase/firestore';
+import type { Post, User, Discussion, DiscussionMessage, Comment } from './types';
+import { notFound } from 'next/navigation';
+import { formatDistanceToNow } from 'date-fns';
+
+// Helper to convert Firestore Timestamps to strings
+const formatTimestamps = (obj: any) => {
+    for (const key in obj) {
+        if (obj[key] instanceof Timestamp) {
+            obj[key] = formatDistanceToNow(obj[key].toDate(), { addSuffix: true });
+        } else if (typeof obj[key] === 'object' && obj[key] !== null) {
+            formatTimestamps(obj[key]);
+        } else if (Array.isArray(obj[key])) {
+            obj[key].forEach(formatTimestamps);
+        }
+    }
+    return obj;
+}
+
+// User Functions
+export async function createUser(user: User): Promise<void> {
+  await setDoc(doc(db, 'users', user.id), user);
+}
+
+export async function getUser(uid: string): Promise<User | null> {
+  const docRef = doc(db, 'users', uid);
+  const docSnap = await getDoc(docRef);
+  if (docSnap.exists()) {
+    return docSnap.data() as User;
+  }
+  return null;
+}
+
+export async function getUsers(): Promise<User[]> {
+    const usersCol = collection(db, 'users');
+    const q = query(usersCol, orderBy('points', 'desc'));
+    const snapshot = await getDocs(q);
+    return snapshot.docs.map(doc => doc.data() as User);
+}
+
+export async function updateUser(uid: string, data: Partial<User>): Promise<void> {
+  const userRef = doc(db, 'users', uid);
+  await updateDoc(userRef, data);
+}
+
+// Post Functions
+export async function getPosts(count?: number): Promise<Post[]> {
+  const postsCol = collection(db, 'posts');
+  const q = count 
+    ? query(postsCol, orderBy('createdAt', 'desc'), limit(count))
+    : query(postsCol, orderBy('createdAt', 'desc'));
+  
+  const snapshot = await getDocs(q);
+  const posts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Post));
+  return posts.map(formatTimestamps);
+}
+
+export async function getPost(id: string): Promise<Post | null> {
+  const docRef = doc(db, 'posts', id);
+  const docSnap = await getDoc(docRef);
+  if (!docSnap.exists()) {
+    notFound();
+  }
+  const post = { id: docSnap.id, ...docSnap.data() } as Post;
+  
+  // Also fetch comments (if they are a subcollection)
+  const commentsCol = collection(db, 'posts', id, 'comments');
+  const commentsSnapshot = await getDocs(query(commentsCol, orderBy('createdAt', 'desc')));
+  post.comments = commentsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Comment)).map(formatTimestamps);
+
+  return formatTimestamps(post);
+}
+
+export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments' | 'likesCount'>): Promise<string> {
+  const postsCol = collection(db, 'posts');
+  const newPostData = {
+    ...post,
+    createdAt: serverTimestamp(),
+    likesCount: 0,
+  };
+  const docRef = await addDoc(postsCol, newPostData);
+  return docRef.id;
+}
+
+
+// Discussion Functions
+export async function getDiscussions(): Promise<Discussion[]> {
+    const discussionsCol = collection(db, 'discussions');
+    const q = query(discussionsCol, orderBy('lastActivity', 'desc'));
+    const snapshot = await getDocs(q);
+    const discussions = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Discussion));
+    return discussions.map(formatTimestamps);
+}
+
+export async function getDiscussion(id: string): Promise<Discussion | null> {
+    const docRef = doc(db, 'discussions', id);
+    const docSnap = await getDoc(docRef);
+
+    if (!docSnap.exists()) {
+        notFound();
+    }
+    const discussion = { id: docSnap.id, ...docSnap.data() } as Discussion;
+
+    const messagesCol = collection(db, 'discussions', id, 'messages');
+    const messagesSnapshot = await getDocs(query(messagesCol, orderBy('createdAt', 'asc')));
+    discussion.messages = messagesSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as DiscussionMessage)).map(formatTimestamps);
+
+    return formatTimestamps(discussion);
+}
+

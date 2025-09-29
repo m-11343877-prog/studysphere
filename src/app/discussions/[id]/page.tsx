@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from 'react';
-import { dummyDiscussions } from '@/lib/dummy-data';
+import { getDiscussion } from '@/lib/firestore-service';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -10,16 +10,34 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, Loader2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import type { Discussion } from '@/lib/types';
 
 export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
   const { id } = React.use(params);
-  const discussion = dummyDiscussions.find((d) => d.id === id);
+  const [discussion, setDiscussion] = React.useState<Discussion | null>(null);
+  const [loading, setLoading] = React.useState(true);
 
-  if (!discussion) {
-    notFound();
+  React.useEffect(() => {
+    if (!id) return;
+    const fetchDiscussion = async () => {
+        setLoading(true);
+        const fetchedDiscussion = await getDiscussion(id);
+        if (fetchedDiscussion) {
+            setDiscussion(fetchedDiscussion);
+        } else {
+            notFound();
+        }
+        setLoading(false);
+    };
+    fetchDiscussion();
+  }, [id]);
+
+
+  if (loading || !discussion) {
+    return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
 
   return (
@@ -46,7 +64,7 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
               <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <span className="font-medium text-foreground">{discussion.author.name}</span>
-            <span>{t('discussion_detail.on')} {discussion.createdAt}</span>
+            <span>{t('discussion_detail.on')} {discussion.createdAt as string}</span>
           </div>
         </header>
         
@@ -62,7 +80,7 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
               <div className="flex-1">
                 <div className="flex items-baseline gap-2">
                   <p className="font-semibold">{message.author.name}</p>
-                  <p className="text-xs text-muted-foreground">{message.createdAt}</p>
+                  <p className="text-xs text-muted-foreground">{message.createdAt as string}</p>
                 </div>
                 <div className="prose prose-sm max-w-none text-foreground/90 mt-1">
                     <p>{message.text}</p>
