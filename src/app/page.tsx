@@ -56,11 +56,11 @@ export default function Home() {
           <section className="relative w-full h-[50vh] min-h-[400px] flex items-center justify-center text-center text-white overflow-hidden">
             <div className="absolute inset-0 z-0">
               <Image
-                src="https://picsum.photos/seed/banner/1200/400"
+                src="https://picsum.photos/seed/education/1200/400"
                 alt="Banner"
                 fill
                 className="object-cover"
-                data-ai-hint="banner"
+                data-ai-hint="education classroom"
               />
               <div className="absolute inset-0 bg-black/50"></div>
             </div>
