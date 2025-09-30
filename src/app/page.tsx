@@ -1,3 +1,4 @@
+
 // src/app/page.tsx
 "use client";
 
@@ -18,12 +19,20 @@ import type { Post } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import Image from "next/image";
 
+const heroImages = [
+  { src: "https://picsum.photos/seed/education/1200/400", hint: "education classroom" },
+  { src: "https://picsum.photos/seed/students-collaborating/1200/400", hint: "students collaborating" },
+  { src: "https://picsum.photos/seed/library-books/1200/400", hint: "library books" },
+  { src: "https://picsum.photos/seed/science-lecture/1200/400", hint: "science lecture" },
+];
+
 export default function Home() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<'all' | 'method' | 'knowledge'>('all');
   const [posts, setPosts] = useState<Post[]>([]);
   const [filteredPosts, setFilteredPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   
   useEffect(() => {
     async function fetchPosts() {
@@ -48,6 +57,15 @@ export default function Home() {
       setFilteredPosts(posts.filter(post => post.type === filter));
     }
   }, [filter, posts]);
+  
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
+    }, 30000); // Change image every 30 seconds
+
+    return () => clearInterval(timer); // Cleanup interval on component unmount
+  }, []);
+
 
   return (
     <div className="flex flex-col items-center">
@@ -55,13 +73,17 @@ export default function Home() {
         <main>
           <section className="relative w-full h-[50vh] min-h-[400px] flex items-center justify-center text-center text-white overflow-hidden">
             <div className="absolute inset-0 z-0">
-              <Image
-                src="https://picsum.photos/seed/education/1200/400"
-                alt="Banner"
-                fill
-                className="object-cover"
-                data-ai-hint="education classroom"
-              />
+               {heroImages.map((image, index) => (
+                <Image
+                  key={index}
+                  src={image.src}
+                  alt="Banner"
+                  fill
+                  className={`object-cover transition-opacity duration-1000 ease-in-out ${index === currentImageIndex ? 'opacity-100' : 'opacity-0'}`}
+                  data-ai-hint={image.hint}
+                  priority={index === 0} // Prioritize loading the first image
+                />
+              ))}
               <div className="absolute inset-0 bg-black/50"></div>
             </div>
             <div className="relative z-10 p-4 w-full max-w-3xl mx-auto flex flex-col items-center">
@@ -156,3 +178,4 @@ export default function Home() {
     </div>
   );
 }
+
