@@ -96,8 +96,15 @@ export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments
     ...post,
     createdAt: serverTimestamp(),
     likesCount: 0,
+    comments: [],
   };
   const docRef = await addDoc(postsCol, newPostData);
+  
+  const userRef = doc(db, 'users', post.authorId);
+  await updateDoc(userRef, {
+    points: increment(10) // Award 10 points for a new post
+  });
+
   return docRef.id;
 }
 
@@ -148,6 +155,13 @@ export async function createDiscussion(data: { title: string; category: string; 
         text: data.message,
         createdAt: serverTimestamp(),
     });
+    
+    // 3. Award points to the user
+    const userRef = doc(db, 'users', data.author.id);
+    batch.update(userRef, {
+        points: increment(5) // Award 5 points for starting a discussion
+    });
+
 
     await batch.commit();
     return discussionRef.id;
@@ -171,5 +185,11 @@ export async function addReplyToDiscussion(data: { discussionId: string; text: s
         lastActivity: serverTimestamp(),
     });
     
+    // 3. Award points to the user
+    const userRef = doc(db, 'users', data.author.id);
+    batch.update(userRef, {
+        points: increment(2) // Award 2 points for a reply
+    });
+
     await batch.commit();
 }

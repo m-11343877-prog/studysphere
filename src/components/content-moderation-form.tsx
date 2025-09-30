@@ -42,7 +42,6 @@ const formSchema = z.object({
   gradeLevel: z.string().min(1, "Please select a grade level."),
   type: z.enum(["method", "knowledge"]),
   content: z.string().min(50, "Content must be at least 50 characters."),
-  authorId: z.string(),
 });
 
 export default function ContentModerationForm() {
@@ -62,7 +61,6 @@ export default function ContentModerationForm() {
       gradeLevel: "",
       type: "knowledge",
       content: "",
-      authorId: user?.id || "",
     },
   });
 

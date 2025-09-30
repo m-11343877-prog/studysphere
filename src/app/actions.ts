@@ -20,7 +20,12 @@ export async function submitPost(values: z.infer<typeof postSchema>) {
   const author = await getUser(values.authorId);
 
   if (!author) {
-    return { success: false, message: 'User not found.' };
+    throw new Error('User not found.');
+  }
+  
+  const validation = postSchema.safeParse(values);
+  if (!validation.success) {
+    throw new Error('Invalid input.');
   }
 
   const newPostData = {
