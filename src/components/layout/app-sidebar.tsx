@@ -13,7 +13,7 @@ import {
 import { usePathname } from "next/navigation";
 import Link from 'next/link';
 import { useTranslation } from "@/hooks/use-translation";
-import { LayoutGrid, MessageSquare, Trophy, Info, PlusCircle, Settings, LogOut } from "lucide-react";
+import { LayoutGrid, MessageSquare, Trophy, Info, PlusCircle, Settings, LogOut, Users } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
 import Logo from "./logo";
 
@@ -26,6 +26,7 @@ const AppSidebar = () => {
         { href: "/dashboard", label: t('header.dashboard'), icon: LayoutGrid },
         { href: "/discussions", label: t('header.discussions'), icon: MessageSquare },
         { href: "/leaderboard", label: t('header.leaderboard'), icon: Trophy },
+        { href: "/people", label: t('header.people'), icon: Users },
         { href: "/about", label: t('header.about'), icon: Info },
         { href: "/share", label: t('header.share'), icon: PlusCircle },
     ];
