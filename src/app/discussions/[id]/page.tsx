@@ -12,10 +12,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { ChevronLeft, Loader2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
-import type { Discussion } from '@/lib/types';
+import type { Discussion, DiscussionMessage } from '@/lib/types';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
 import { createReplyAction } from '@/app/actions';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
@@ -77,6 +78,10 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
   if (loading || !discussion) {
     return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
+  
+  const originalPost: DiscussionMessage | undefined = discussion.messages[0];
+  const replies: DiscussionMessage[] = discussion.messages.slice(1);
+
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
@@ -106,10 +111,35 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
           </div>
         </header>
         
+        {originalPost && (
+            <Card className="bg-muted/30 border-primary/20">
+                <CardContent className="p-6">
+                    <div className="flex gap-4">
+                        <Avatar className="h-10 w-10">
+                            <AvatarImage src={originalPost.author.avatarUrl} alt={originalPost.author.name} />
+                            <AvatarFallback>{originalPost.author.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                            <div className="flex items-baseline gap-2">
+                            <p className="font-semibold">{originalPost.author.name}</p>
+                            <p className="text-xs text-muted-foreground">{originalPost.createdAt as string}</p>
+                            </div>
+                            <div className="prose prose-sm max-w-none text-foreground/90 mt-2">
+                                <p>{originalPost.text}</p>
+                            </div>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        )}
+        
         <Separator />
         
         <div className="space-y-8">
-          {discussion.messages.map((message) => (
+           {replies.length > 0 && (
+                <h3 className="text-xl font-semibold -mb-4">Replies ({replies.length})</h3>
+            )}
+          {replies.map((message) => (
             <div key={message.id} className="flex gap-4">
               <Avatar className="h-10 w-10">
                 <AvatarImage src={message.author.avatarUrl} alt={message.author.name} />
