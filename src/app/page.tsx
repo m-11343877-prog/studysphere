@@ -74,10 +74,10 @@ export default function Home() {
                   {t('home.search_button')}
                 </Button>
               </form>
-               <Button asChild className="rounded-full h-12 px-6 signup-button w-full sm:w-auto">
+               <Button asChild className="rounded-full h-12 px-6 font-bold text-base w-full sm:w-auto">
                  <Link href="/share">
                   <PlusCircle className="mr-2 h-5 w-5" />
-                  <span className="font-bold text-base">{t('home.share_idea_button')}</span>
+                  <span>{t('home.share_idea_button')}</span>
                  </Link>
                </Button>
             </div>
