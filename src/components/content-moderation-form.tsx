@@ -120,12 +120,12 @@ export default function ContentModerationForm() {
 
   if (!user) {
     return (
-        <Card>
-            <CardContent className="p-6 text-center">
-                <p>Please log in to share your contributions.</p>
-            </CardContent>
-        </Card>
-    )
+      <Card>
+        <CardContent className="p-6 text-center">
+          <p>Please log in to share your contributions.</p>
+        </CardContent>
+      </Card>
+    );
   }
 
   return (
