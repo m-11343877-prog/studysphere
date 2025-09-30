@@ -118,164 +118,160 @@ export default function ContentModerationForm() {
     }
   };
 
-  if (!user) {
-    return (
-      <Card>
-        <CardContent className="p-6 text-center">
-          <p>Please log in to share your contributions.</p>
-        </CardContent>
-      </Card>
-    );
-  }
-
   return (
     <Card>
       <CardContent className="p-6">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            <FormField
-              control={form.control}
-              name="title"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('share_form.title_label')}</FormLabel>
-                  <FormControl>
-                    <Input placeholder={t('share_form.title_placeholder')} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {!user ? (
+          <div className="text-center">
+            <p>Please log in to share your contributions.</p>
+          </div>
+        ) : (
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <FormField
                 control={form.control}
-                name="subject"
+                name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('share_form.subject_label')}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t('share_form.subject_placeholder')} />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="mathematics">{t('share_form.subjects.mathematics')}</SelectItem>
-                        <SelectItem value="science">{t('share_form.subjects.science')}</SelectItem>
-                        <SelectItem value="history">{t('share_form.subjects.history')}</SelectItem>
-                        <SelectItem value="language">{t('share_form.subjects.language')}</SelectItem>
-                        <SelectItem value="other">{t('share_form.subjects.other')}</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <FormLabel>{t('share_form.title_label')}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t('share_form.title_placeholder')} {...field} />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-               <FormField
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <FormField
+                  control={form.control}
+                  name="subject"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('share_form.subject_label')}</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('share_form.subject_placeholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="mathematics">{t('share_form.subjects.mathematics')}</SelectItem>
+                          <SelectItem value="science">{t('share_form.subjects.science')}</SelectItem>
+                          <SelectItem value="history">{t('share_form.subjects.history')}</SelectItem>
+                          <SelectItem value="language">{t('share_form.subjects.language')}</SelectItem>
+                          <SelectItem value="other">{t('share_form.subjects.other')}</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="gradeLevel"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('share_form.grade_label')}</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('share_form.grade_placeholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="form1">{t('share_form.grades.form1')}</SelectItem>
+                          <SelectItem value="form2">{t('share_form.grades.form2')}</SelectItem>
+                          <SelectItem value="form3">{t('share_form.grades.form3')}</SelectItem>
+                          <SelectItem value="form4">{t('share_form.grades.form4')}</SelectItem>
+                          <SelectItem value="form5">{t('share_form.grades.form5')}</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="type"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('share_form.type_label')}</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('share_form.type_placeholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="knowledge">{t('share_form.types.knowledge')}</SelectItem>
+                          <SelectItem value="method">{t('share_form.types.method')}</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <FormField
                 control={form.control}
-                name="gradeLevel"
+                name="content"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('share_form.grade_label')}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t('share_form.grade_placeholder')} />
-                        </Trigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="form1">{t('share_form.grades.form1')}</SelectItem>
-                        <SelectItem value="form2">{t('share_form.grades.form2')}</SelectItem>
-                        <SelectItem value="form3">{t('share_form.grades.form3')}</SelectItem>
-                        <SelectItem value="form4">{t('share_form.grades.form4')}</SelectItem>
-                        <SelectItem value="form5">{t('share_form.grades.form5')}</SelectItem>
-                      </SelectContent>
-                    </Select>
+                    <FormLabel>{t('share_form.content_label')}</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder={t('share_form.content_placeholder')}
+                        className="min-h-[200px]"
+                        {...field}
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-               <FormField
-                control={form.control}
-                name="type"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('share_form.type_label')}</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t('share_form.type_placeholder')} />
-                        </Trigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="knowledge">{t('share_form.types.knowledge')}</SelectItem>
-                        <SelectItem value="method">{t('share_form.types.method')}</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            <FormField
-              control={form.control}
-              name="content"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('share_form.content_label')}</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder={t('share_form.content_placeholder')}
-                      className="min-h-[200px]"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+
+              {moderationResult && (
+                <Alert variant={moderationResult.isSensitive || moderationResult.isIncorrect ? "destructive" : "default"}>
+                  <AlertTriangle className="h-4 w-4" />
+                  <AlertTitle>
+                    {moderationResult.isSensitive || moderationResult.isIncorrect ? t('share_form.moderation.issues_title') : t('share_form.moderation.looks_good_title')}
+                  </AlertTitle>
+                  <AlertDescription>
+                    {moderationResult.isSensitive && <p><strong>{t('share_form.moderation.sensitive_label')}:</strong> {moderationResult.sensitiveReason}</p>}
+                    {moderationResult.isIncorrect && <p><strong>{t('share_form.moderation.inaccuracy_label')}:</strong> {moderationResult.incorrectReason}</p>}
+                    {!moderationResult.isSensitive && !moderationResult.isIncorrect && <p>{t('share_form.moderation.looks_good_description')}</p>}
+                    {(moderationResult.isSensitive || moderationResult.isIncorrect) && <p className="mt-2 text-xs">{t('share_form.moderation.review_feedback')}</p>}
+                  </AlertDescription>
+                </Alert>
               )}
-            />
 
-            {moderationResult && (
-              <Alert variant={moderationResult.isSensitive || moderationResult.isIncorrect ? "destructive" : "default"}>
-                <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>
-                  {moderationResult.isSensitive || moderationResult.isIncorrect ? t('share_form.moderation.issues_title') : t('share_form.moderation.looks_good_title')}
-                </AlertTitle>
-                <AlertDescription>
-                  {moderationResult.isSensitive && <p><strong>{t('share_form.moderation.sensitive_label')}:</strong> {moderationResult.sensitiveReason}</p>}
-                  {moderationResult.isIncorrect && <p><strong>{t('share_form.moderation.inaccuracy_label')}:</strong> {moderationResult.incorrectReason}</p>}
-                  {!moderationResult.isSensitive && !moderationResult.isIncorrect && <p>{t('share_form.moderation.looks_good_description')}</p>}
-                   {(moderationResult.isSensitive || moderationResult.isIncorrect) && <p className="mt-2 text-xs">{t('share_form.moderation.review_feedback')}</p>}
-                </AlertDescription>
-              </Alert>
-            )}
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button
-                type="button"
-                onClick={handleCheckContent}
-                disabled={isChecking}
-                variant="outline"
-                className="w-full sm:w-auto"
-              >
-                {isChecking ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : (
-                  <Sparkles className="mr-2 h-4 w-4" />
-                )}
-                {t('share_form.check_content_button')}
-              </Button>
-              <Button
-                type="submit"
-                disabled={isSubmitting || !moderationResult}
-                className="w-full sm:w-auto"
-              >
-                 {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {t('share_form.submit_post_button')}
-              </Button>
-            </div>
-          </form>
-        </Form>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button
+                  type="button"
+                  onClick={handleCheckContent}
+                  disabled={isChecking}
+                  variant="outline"
+                  className="w-full sm:w-auto"
+                >
+                  {isChecking ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="mr-2 h-4 w-4" />
+                  )}
+                  {t('share_form.check_content_button')}
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting || !moderationResult}
+                  className="w-full sm:w-auto"
+                >
+                  {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {t('share_form.submit_post_button')}
+                </Button>
+              </div>
+            </form>
+          </Form>
+        )}
       </CardContent>
     </Card>
   );
