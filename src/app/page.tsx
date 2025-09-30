@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Lightbulb, BookCopy } from "lucide-react";
+import { Search, Lightbulb, BookCopy, PlusCircle } from "lucide-react";
 import PostCard from "@/components/post-card";
 import { useTranslation } from "@/hooks/use-translation";
 import Link from "next/link";
@@ -62,8 +62,8 @@ export default function Home() {
           </section>
 
           <section className="mb-12">
-            <div className="w-full max-w-xl mx-auto">
-              <form className="flex items-center gap-2 p-2 bg-card rounded-full shadow-md border">
+            <div className="w-full max-w-2xl mx-auto flex flex-col sm:flex-row items-center gap-4">
+              <form className="flex-grow flex items-center gap-2 p-2 bg-card rounded-full shadow-md border w-full">
                 <Search className="h-5 w-5 text-gray-400 ml-3" />
                 <Input
                   type="text"
@@ -74,6 +74,12 @@ export default function Home() {
                   {t('home.search_button')}
                 </Button>
               </form>
+               <Button asChild className="rounded-full h-12 px-6 signup-button w-full sm:w-auto">
+                 <Link href="/share">
+                  <PlusCircle className="mr-2 h-5 w-5" />
+                  <span className="font-bold text-base">{t('home.share_idea_button')}</span>
+                 </Link>
+               </Button>
             </div>
           </section>
           
@@ -135,13 +141,6 @@ export default function Home() {
           </section>
         </main>
       </div>
-
-       <Button asChild className="fixed bottom-8 right-8 rounded-full h-16 w-auto p-4 shadow-lg flex items-center gap-3 signup-button">
-         <Link href="/share">
-          <Lightbulb className="h-6 w-6" />
-          <span className="font-bold text-base">{t('home.share_idea_button')}</span>
-         </Link>
-       </Button>
     </div>
   );
 }
