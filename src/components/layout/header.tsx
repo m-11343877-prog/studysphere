@@ -79,10 +79,10 @@ export default function Header() {
         </SheetTrigger>
         <SheetContent side="left" className="p-0">
            <SheetHeader className="p-4 border-b">
+                <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                 <Link href="/" className="flex items-center gap-2">
                     <Logo />
                 </Link>
-                <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             </SheetHeader>
           <nav className="grid gap-2 p-4">
              {navLinks.map(link => (
@@ -100,7 +100,7 @@ export default function Header() {
       </Sheet>
 
 
-      <div className={cn("flex items-center gap-4", { 'ml-auto': !isLoggedIn })}>
+      <div className={cn("flex items-center gap-4 ml-auto")}>
         <Button variant="outline" size="sm" asChild className="hidden md:flex">
             <Link href="/share">
                 <PlusCircle className="mr-2 h-4 w-4" />
@@ -108,7 +108,7 @@ export default function Header() {
             </Link>
         </Button>
         {isLoggedIn && user ? (
-          <div className="flex items-center gap-4 ml-auto">
+          <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" className="rounded-full">
                 <Bell className="h-5 w-5" />
                 <span className="sr-only">Toggle notifications</span>
