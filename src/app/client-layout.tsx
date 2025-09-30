@@ -1,7 +1,6 @@
 // src/app/client-layout.tsx
 "use client";
 
-import { useEffect } from "react";
 import { useSettings } from "@/contexts/settings-context";
 import { cn } from "@/lib/utils";
 import Header from "@/components/layout/header";
@@ -18,29 +17,10 @@ export default function ClientLayout({
   const authPages = ['/login', '/signup', '/interests'];
   const showHeader = !authPages.includes(pathname);
 
-  useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.remove("light", "dark");
-
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-        .matches
-        ? "dark"
-        : "light";
-
-      root.classList.add(systemTheme);
-      return;
-    }
-
-    root.classList.add(theme);
-  }, [theme]);
-
-
   return (
       <div
         className={cn(
-          'min-h-screen bg-background font-body antialiased',
-           theme
+          'min-h-screen bg-background font-body antialiased'
         )}
         key={`${theme}-${language}`} // Force re-render on language change
       >

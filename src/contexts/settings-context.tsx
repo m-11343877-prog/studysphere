@@ -18,8 +18,10 @@ const SettingsContext = createContext<SettingsContextType | undefined>(undefined
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('system');
   const [language, setLanguageState] = useState<Language>('en');
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const storedTheme = localStorage.getItem('theme') as Theme | null;
     const storedLanguage = localStorage.getItem('language') as Language | null;
 
@@ -34,14 +36,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
     localStorage.setItem('theme', newTheme);
-    document.documentElement.classList.remove('light', 'dark');
-    
-    if (newTheme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.classList.add(systemTheme);
-    } else {
-      document.documentElement.classList.add(newTheme);
-    }
   };
   
   const setLanguage = (newLanguage: Language) => {
@@ -50,21 +44,23 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    const handleSystemThemeChange = (e: MediaQueryListEvent) => {
-      if (theme === 'system') {
-        setTheme('system');
-      }
-    };
-    
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', handleSystemThemeChange);
+    if (isMounted) {
+        const root = window.document.documentElement;
+        root.classList.remove('light', 'dark');
 
-    // Initial theme set
-    setTheme(theme);
+        if (theme === 'system') {
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            root.classList.add(systemTheme);
+        } else {
+            root.classList.add(theme);
+        }
+    }
+  }, [theme, isMounted]);
 
-    return () => {
-      window.matchMedia('(prefers-color-scheme: dark)').removeEventListener('change', handleSystemThemeChange);
-    };
-  }, [theme]);
+
+  if (!isMounted) {
+    return null; // or a loading spinner
+  }
 
 
   return (
