@@ -20,7 +20,7 @@ import { createReplyAction } from '@/app/actions';
 export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { id } = params;
+  const { id } = React.use(params);
   const { user, isLoggedIn } = useAuth();
   const { toast } = useToast();
   
