@@ -17,8 +17,8 @@ h6 {
 
 @layer base {
   :root {
-    --background: 0 0% 100%; /* #FFFFFF */
-    --foreground: 0 0% 0%; /* #000000 */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
 
     --card: 0 0% 100%;
     --card-foreground: 0 0% 0%;
@@ -26,14 +26,14 @@ h6 {
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 0%;
 
-    --primary: 122 21% 38%; /* #4D774E */
+    --primary: 217 89% 58%; /* #4285F4 */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 38 88% 61%; /* #F1B24A */
-    --secondary-foreground: 162 55% 18%; /* Dark Green for contrast */
+    --secondary-foreground: 217 89% 10%; /* Dark Blue for contrast */
 
-    --muted: 122 21% 90%; /* Lighter shade of the medium green */
-    --muted-foreground: 122 21% 40%; 
+    --muted: 217 89% 90%; /* Lighter shade of blue */
+    --muted-foreground: 217 89% 40%; 
 
     --accent: 38 88% 95%; /* Lighter version of yellow for accents */
     --accent-foreground: 0 0% 0%;
@@ -41,40 +41,40 @@ h6 {
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 122 21% 85%;
-    --input: 122 21% 85%;
-    --ring: 122 21% 38%;
+    --border: 217 89% 85%;
+    --input: 217 89% 85%;
+    --ring: 217 89% 58%;
     --radius: 1.5rem; /* Bubbly corners */
   }
 
   .dark {
-    --background: 162 55% 10%; /* Darker green */
+    --background: 217 89% 5%; /* Darker blue */
     --foreground: 0 0% 98%;
 
-    --card: 162 55% 10%;
+    --card: 217 89% 7%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 162 55% 10%;
+    --popover: 217 89% 7%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 122 21% 45%; /* Slightly lighter green for dark mode */
+    --primary: 217 89% 65%; /* Slightly lighter blue for dark mode */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 38 88% 61%; /* #F1B24A */
-    --secondary-foreground: 162 55% 10%;
+    --secondary-foreground: 217 89% 5%;
 
-    --muted: 122 21% 20%;
+    --muted: 217 89% 15%;
     --muted-foreground: 0 0% 60%;
 
-    --accent: 122 21% 25%;
+    --accent: 217 89% 20%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 122 21% 20%;
-    --input: 122 21% 20%;
-    --ring: 122 21% 45%;
+    --border: 217 89% 15%;
+    --input: 217 89% 15%;
+    --ring: 217 89% 65%;
     --radius: 1.5rem;
   }
 }
