@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { createPost, getUser } from '@/lib/firestore-service';
+import { createPost, getUser, createDiscussion } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
 import { redirect } from 'next/navigation';
 
@@ -37,4 +37,34 @@ export async function submitPost(values: z.infer<typeof postSchema>) {
   const newPostId = await createPost(newPostData);
   
   redirect(`/posts/${newPostId}`);
+}
+
+
+const discussionSchema = z.object({
+    title: z.string().min(5, "Title must be at least 5 characters."),
+    category: z.string().min(1, "Please select a category."),
+    message: z.string().min(10, "Message must be at least 10 characters."),
+    authorId: z.string(),
+});
+
+export async function createDiscussionAction(values: z.infer<typeof discussionSchema>) {
+  const author = await getUser(values.authorId);
+
+  if (!author) {
+    throw new Error('User not found.');
+  }
+  
+  const validation = discussionSchema.safeParse(values);
+  if (!validation.success) {
+    throw new Error('Invalid input.');
+  }
+
+  const newDiscussionId = await createDiscussion({
+    title: values.title,
+    category: values.category,
+    message: values.message,
+    author: author,
+  });
+
+  return newDiscussionId;
 }
