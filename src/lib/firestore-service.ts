@@ -16,6 +16,7 @@ import {
   serverTimestamp,
   Timestamp,
   writeBatch,
+  increment,
 } from 'firebase/firestore';
 import type { Post, User, Discussion, DiscussionMessage, Comment } from './types';
 import { notFound } from 'next/navigation';
@@ -150,4 +151,25 @@ export async function createDiscussion(data: { title: string; category: string; 
 
     await batch.commit();
     return discussionRef.id;
+}
+
+export async function addReplyToDiscussion(data: { discussionId: string; text: string; author: User; }): Promise<void> {
+    const batch = writeBatch(db);
+    const discussionRef = doc(db, 'discussions', data.discussionId);
+
+    // 1. Add new message to the messages subcollection
+    const messageRef = doc(collection(discussionRef, 'messages'));
+    batch.set(messageRef, {
+        author: data.author,
+        text: data.text,
+        createdAt: serverTimestamp(),
+    });
+
+    // 2. Update the parent discussion document
+    batch.update(discussionRef, {
+        messageCount: increment(1),
+        lastActivity: serverTimestamp(),
+    });
+    
+    await batch.commit();
 }

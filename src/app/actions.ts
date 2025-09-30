@@ -2,9 +2,10 @@
 'use server';
 
 import { z } from 'zod';
-import { createPost, getUser, createDiscussion } from '@/lib/firestore-service';
+import { createPost, getUser, createDiscussion, addReplyToDiscussion } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 
 const postSchema = z.object({
   title: z.string(),
@@ -67,4 +68,31 @@ export async function createDiscussionAction(values: z.infer<typeof discussionSc
   });
 
   return newDiscussionId;
+}
+
+const replySchema = z.object({
+    discussionId: z.string(),
+    text: z.string().min(1, "Reply cannot be empty."),
+    authorId: z.string(),
+});
+
+export async function createReplyAction(values: z.infer<typeof replySchema>) {
+    const author = await getUser(values.authorId);
+    if (!author) {
+        throw new Error('User not found.');
+    }
+
+    const validation = replySchema.safeParse(values);
+    if (!validation.success) {
+        throw new Error('Invalid input.');
+    }
+
+    await addReplyToDiscussion({
+        discussionId: values.discussionId,
+        text: values.text,
+        author: author,
+    });
+    
+    // Revalidate the discussion page to show the new reply
+    revalidatePath(`/discussions/${values.discussionId}`);
 }

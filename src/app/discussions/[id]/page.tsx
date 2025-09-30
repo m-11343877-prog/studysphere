@@ -3,7 +3,7 @@
 
 import * as React from 'react';
 import { getDiscussion } from '@/lib/firestore-service';
-import { notFound } from 'next/navigation';
+import { notFound, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -13,28 +13,66 @@ import { Separator } from '@/components/ui/separator';
 import { ChevronLeft, Loader2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import type { Discussion } from '@/lib/types';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
+import { createReplyAction } from '@/app/actions';
 
 export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
-  const { id } = React.use(params);
+  const router = useRouter();
+  const { id } = params;
+  const { user, isLoggedIn } = useAuth();
+  const { toast } = useToast();
+  
   const [discussion, setDiscussion] = React.useState<Discussion | null>(null);
   const [loading, setLoading] = React.useState(true);
+  const [reply, setReply] = React.useState('');
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+
+  const fetchDiscussion = React.useCallback(async () => {
+    setLoading(true);
+    const fetchedDiscussion = await getDiscussion(id);
+    if (fetchedDiscussion) {
+        setDiscussion(fetchedDiscussion);
+    } else {
+        notFound();
+    }
+    setLoading(false);
+  }, [id]);
 
   React.useEffect(() => {
     if (!id) return;
-    const fetchDiscussion = async () => {
-        setLoading(true);
-        const fetchedDiscussion = await getDiscussion(id);
-        if (fetchedDiscussion) {
-            setDiscussion(fetchedDiscussion);
-        } else {
-            notFound();
-        }
-        setLoading(false);
-    };
     fetchDiscussion();
-  }, [id]);
+  }, [id, fetchDiscussion]);
 
+  const handleReplySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isLoggedIn || !user) {
+      toast({ title: "Please log in to reply.", variant: "destructive" });
+      return;
+    }
+    if (!reply.trim()) {
+      toast({ title: "Reply cannot be empty.", variant: "destructive" });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await createReplyAction({
+        discussionId: id,
+        text: reply,
+        authorId: user.id,
+      });
+      setReply('');
+      toast({ title: "Reply posted successfully!" });
+      // Re-fetch discussion to show the new reply
+      await fetchDiscussion();
+    } catch (error) {
+      toast({ title: "Failed to post reply.", description: "Please try again.", variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   if (loading || !discussion) {
     return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
@@ -92,21 +130,32 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
 
         <Separator />
 
-        <div className="pt-6">
-            <h3 className="text-xl font-semibold mb-4">{t('discussion_detail.post_reply_title')}</h3>
-            <div className="flex gap-4">
-            <Avatar>
-                <AvatarImage src="https://picsum.photos/seed/currentUser/200/200" alt="Current User" />
-                <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <div className="flex-1 space-y-2">
-                <Textarea placeholder={t('discussion_detail.reply_placeholder')} className="min-h-[120px]" />
-                <div className="flex justify-end">
-                <Button>{t('discussion_detail.post_reply_button')}</Button>
-                </div>
+        {isLoggedIn && user && (
+            <div className="pt-6">
+                <h3 className="text-xl font-semibold mb-4">{t('discussion_detail.post_reply_title')}</h3>
+                <form onSubmit={handleReplySubmit} className="flex gap-4">
+                    <Avatar>
+                        <AvatarImage src={user.avatarUrl} alt={user.displayName} />
+                        <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1 space-y-2">
+                        <Textarea 
+                          placeholder={t('discussion_detail.reply_placeholder')} 
+                          className="min-h-[120px]"
+                          value={reply}
+                          onChange={(e) => setReply(e.target.value)}
+                          disabled={isSubmitting}
+                        />
+                        <div className="flex justify-end">
+                            <Button type="submit" disabled={isSubmitting}>
+                                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                {t('discussion_detail.post_reply_button')}
+                            </Button>
+                        </div>
+                    </div>
+                </form>
             </div>
-            </div>
-        </div>
+        )}
       </div>
     </div>
   );
