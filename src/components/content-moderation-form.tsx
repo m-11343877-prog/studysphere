@@ -94,10 +94,6 @@ export default function ContentModerationForm() {
         toast({ title: "You must be logged in to post.", variant: "destructive" });
         return;
     }
-     if (user.role !== 'teacher') {
-      toast({ title: "Permission Denied", description: "Only teachers can post contributions.", variant: "destructive" });
-      return;
-    }
     if (!moderationResult) {
       toast({
         title: t('share_form.toast.not_checked.title'),
@@ -109,12 +105,8 @@ export default function ContentModerationForm() {
     
     setIsSubmitting(true);
     try {
-      // The server action will now handle redirection
       await submitPost({ ...values, authorId: user.id });
-      toast({
-        title: t('share_form.toast.success.title'),
-        description: t('share_form.toast.success.description'),
-      });
+      // The redirect is handled inside the server action
     } catch (error) {
        toast({
         title: t('share_form.toast.submit_error.title'),
@@ -131,17 +123,6 @@ export default function ContentModerationForm() {
         <Card>
             <CardContent className="p-6 text-center">
                 <p>Please log in to share your contributions.</p>
-            </CardContent>
-        </Card>
-    )
-  }
-  
-  if (user.role === 'student') {
-    return (
-        <Card>
-            <CardContent className="p-6 text-center">
-                <h3 className="font-semibold text-lg">Feature Not Available</h3>
-                <p className="text-muted-foreground mt-2">We're sorry, but only teachers are able to post new contributions at this time.</p>
             </CardContent>
         </Card>
     )
@@ -200,7 +181,7 @@ export default function ContentModerationForm() {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder={t('share_form.grade_placeholder')} />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="form1">{t('share_form.grades.form1')}</SelectItem>
@@ -224,7 +205,7 @@ export default function ContentModerationForm() {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder={t('share_form.type_placeholder')} />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="knowledge">{t('share_form.types.knowledge')}</SelectItem>
