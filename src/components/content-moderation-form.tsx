@@ -25,7 +25,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   moderateContent,
   type ModerateContentOutput,
@@ -35,6 +34,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { submitPost } from "@/app/actions";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
+import { Card, CardContent } from "@/components/ui/card";
 
 const formSchema = z.object({
   title: z.string().min(5, "Title must be at least 5 characters."),
