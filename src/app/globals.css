@@ -26,16 +26,16 @@ h6 {
     --popover: 0 0% 100%;
     --popover-foreground: 162 55% 18%;
 
-    --primary: 38 88% 61%; /* #F1B24A */
-    --primary-foreground: 162 55% 18%; /* Dark Green for contrast */
+    --primary: 122 21% 38%; /* #4D774E */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 122 21% 38%; /* #4D774E - as secondary */
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 38 88% 61%; /* #F1B24A */
+    --secondary-foreground: 162 55% 18%; /* Dark Green for contrast */
 
     --muted: 122 21% 90%; /* Lighter shade of the medium green */
     --muted-foreground: 122 21% 40%; 
 
-    --accent: 38 88% 95%; /* Lighter version of primary for accents */
+    --accent: 38 88% 95%; /* Lighter version of yellow for accents */
     --accent-foreground: 162 55% 18%;
 
     --destructive: 0 84.2% 60.2%;
@@ -43,7 +43,7 @@ h6 {
 
     --border: 122 21% 85%;
     --input: 122 21% 85%;
-    --ring: 38 88% 61%;
+    --ring: 122 21% 38%;
     --radius: 1.5rem; /* Bubbly corners */
   }
 
@@ -57,16 +57,16 @@ h6 {
     --popover: 162 55% 10%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 38 88% 61%; /* #F1B24A */
-    --primary-foreground: 162 55% 10%;
+    --primary: 122 21% 45%; /* Slightly lighter green for dark mode */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 122 21% 25%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 38 88% 61%; /* #F1B24A */
+    --secondary-foreground: 162 55% 10%;
 
     --muted: 122 21% 20%;
     --muted-foreground: 0 0% 60%;
 
-    --accent: 38 88% 20%;
+    --accent: 122 21% 25%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
@@ -74,7 +74,7 @@ h6 {
 
     --border: 122 21% 20%;
     --input: 122 21% 20%;
-    --ring: 38 88% 61%;
+    --ring: 122 21% 45%;
     --radius: 1.5rem;
   }
 }
@@ -91,9 +91,9 @@ h6 {
 }
 
 .signup-button {
-    background-color: hsl(38 88% 61%);
-    color: hsl(162 55% 18%);
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
 }
 .signup-button:hover {
-    background-color: hsl(38 88% 55%);
+    background-color: hsl(var(--secondary) / 0.9);
 }
