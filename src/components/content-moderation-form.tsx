@@ -30,8 +30,8 @@ import {
   type ModerateContentOutput,
 } from "@/ai/flows/content-moderation-flow";
 import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent } from "./ui/card";
-import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
+import { Card, CardContent } from "@/components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { submitPost } from "@/app/actions";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
