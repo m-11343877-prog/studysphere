@@ -139,11 +139,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
   
   if (loading) {
-    return (
-        <div className="flex justify-center items-center h-screen bg-background">
-            <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        </div>
-    );
+    return null;
   }
 
   return (
