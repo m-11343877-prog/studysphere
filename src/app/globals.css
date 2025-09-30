@@ -41,8 +41,8 @@ h6 {
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 217 89% 85%;
-    --input: 217 89% 85%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
     --ring: 217 89% 58%;
     --radius: 1.5rem; /* Bubbly corners */
   }
@@ -72,8 +72,8 @@ h6 {
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 217 89% 15%;
-    --input: 217 89% 15%;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
     --ring: 217 89% 65%;
     --radius: 1.5rem;
   }
