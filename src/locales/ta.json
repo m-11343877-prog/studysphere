@@ -26,7 +26,9 @@
         "trending_title": "பிரபலம்",
         "weekly_highlight_title": "வாராந்திர சிறப்பு",
         "see_more_link": "மேலும் காண்க",
-        "share_idea_button": "உங்கள் யோசனையைப் பகிரவும்"
+        "share_idea_button": "உங்கள் யோசனையைப் பகிரவும்",
+        "no_posts_found_title": "பதிவுகள் எதுவும் இல்லை",
+        "no_posts_found_description": "தற்போது இந்தப் வகையுடன் பொருந்தும் பதிவுகள் எதுவும் இல்லை."
     },
     "post": {
         "type_method": "கற்பித்தல் முறை",

@@ -144,8 +144,8 @@ export default function Home() {
                   ))
                 ) : (
                   <div className="col-span-full text-center py-16 border-dashed border-2 rounded-lg">
-                    <h2 className="text-xl font-semibold">Tiada siaran ditemui</h2>
-                    <p className="text-muted-foreground mt-2">Tiada siaran yang sepadan dengan kategori ini pada masa ini.</p>
+                    <h2 className="text-xl font-semibold">{t('home.no_posts_found_title')}</h2>
+                    <p className="text-muted-foreground mt-2">{t('home.no_posts_found_description')}</p>
                   </div>
                 )}
               </div>

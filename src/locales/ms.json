@@ -26,7 +26,9 @@
         "trending_title": "Sohor Kini",
         "weekly_highlight_title": "Sorotan Mingguan",
         "see_more_link": "Lihat lagi",
-        "share_idea_button": "Kongsi idea anda"
+        "share_idea_button": "Kongsi idea anda",
+        "no_posts_found_title": "Tiada Siaran Ditemui",
+        "no_posts_found_description": "Tiada siaran yang sepadan dengan kategori ini pada masa ini."
     },
     "post": {
         "type_method": "Kaedah Pengajaran",

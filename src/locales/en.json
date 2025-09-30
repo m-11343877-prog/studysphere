@@ -38,7 +38,9 @@
         "trending_title": "Trending",
         "weekly_highlight_title": "Weekly Highlight",
         "see_more_link": "See more",
-        "share_idea_button": "Share your idea"
+        "share_idea_button": "Share your idea",
+        "no_posts_found_title": "No Posts Found",
+        "no_posts_found_description": "There are currently no posts matching this category."
     },
     "post": {
         "type_method": "Teaching Method",

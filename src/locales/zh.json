@@ -26,7 +26,9 @@
         "trending_title": "热门",
         "weekly_highlight_title": "每周亮点",
         "see_more_link": "查看更多",
-        "share_idea_button": "分享您的想法"
+        "share_idea_button": "分享您的想法",
+        "no_posts_found_title": "未找到帖子",
+        "no_posts_found_description": "当前没有符合此分类的帖子。"
     },
     "post": {
         "type_method": "教学方法",
