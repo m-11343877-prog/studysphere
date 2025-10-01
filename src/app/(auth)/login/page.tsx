@@ -1,3 +1,4 @@
+
 // src/app/(auth)/login/page.tsx
 "use client";
 
@@ -7,7 +8,7 @@ import { useState } from "react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Book, GraduationCap, LaptopCode, CheckCircle, User, Envelope, Lock, UserPlus } from "lucide-react";
+import { Loader2, Book, GraduationCap, Laptop, CheckCircle, User, Mail, Lock, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -91,7 +92,7 @@ export default function UnifiedAuthPage() {
             <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary to-secondary opacity-90"></div>
             <div className="absolute text-primary/10 -top-10 -left-10 text-[10rem]"><Book /></div>
             <div className="absolute text-primary/10 -bottom-10 -right-10 text-[8rem]"><GraduationCap /></div>
-            <div className="absolute text-primary/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[12rem]"><LaptopCode /></div>
+            <div className="absolute text-primary/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[12rem]"><Laptop /></div>
             
             <div className="relative z-10">
                 <div className="flex items-center gap-4 mb-8">
@@ -148,7 +149,7 @@ export default function UnifiedAuthPage() {
                 <form onSubmit={handleLogin} className={activeTab === 'login' ? 'block' : 'hidden'}>
                     <div className="space-y-5">
                       <div className="relative">
-                          <Envelope className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                           <Input
                               id="login-email"
                               type="email"
@@ -205,7 +206,7 @@ export default function UnifiedAuthPage() {
                           />
                       </div>
                       <div className="relative">
-                          <Envelope className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                           <Input
                               id="signup-email"
                               type="email"
@@ -243,3 +244,6 @@ export default function UnifiedAuthPage() {
     </div>
   );
 }
+
+
+    
