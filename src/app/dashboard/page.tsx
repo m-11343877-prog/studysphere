@@ -2,8 +2,7 @@
 "use client"
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Users, UserPlus, Activity, BookOpenCheck } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { Users, UserPlus, Activity, TrendingUp, BarChart } from "lucide-react";
 import { ChartContainer, ChartTooltipContent, ChartTooltip, type ChartConfig } from "@/components/ui/chart"
 import { useTranslation } from "@/hooks/use-translation";
 import { dummyPosts } from "@/lib/dummy-data";
@@ -18,64 +17,31 @@ const newUsersData = [
   { month: "July", newUsers: 40 },
 ];
 
-const chartConfig = {
-  newUsers: {
-    label: "New Users",
-    color: "hsl(var(--primary))",
-  },
-} satisfies ChartConfig
+const StatCard = ({ title, value, description, icon: Icon }: { title: string, value: string, description: string, icon: React.ElementType }) => {
+    return (
+        <div className="stat-card relative overflow-hidden rounded-xl p-5 text-white bg-gradient-to-br from-secondary to-accent shadow-lg transition-transform hover:-translate-y-1 hover:shadow-xl">
+             <div className="relative z-10">
+                <div className="flex justify-between items-center mb-2">
+                    <p className="text-sm font-medium uppercase tracking-wider">{title}</p>
+                    <Icon className="h-6 w-6 text-white/70" />
+                </div>
+                <p className="text-4xl font-bold">{value}</p>
+                <p className="text-xs text-white/80 mt-1">{description}</p>
+            </div>
+        </div>
+    )
+}
 
 export default function DashboardPage() {
     const { t } = useTranslation();
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold font-headline">{t('dashboard.title')}</h1>
-        <p className="text-muted-foreground">{t('dashboard.description')}</p>
-      </header>
-      
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t('dashboard.cards.total_users.title')}</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">1,254</div>
-            <p className="text-xs text-muted-foreground">{t('dashboard.cards.total_users.description')}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t('dashboard.cards.new_users_month.title')}</CardTitle>
-            <UserPlus className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+184</div>
-            <p className="text-xs text-muted-foreground">{t('dashboard.cards.new_users_month.description')}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t('dashboard.cards.total_contributions.title')}</CardTitle>
-            <BookOpenCheck className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{dummyPosts.length}</div>
-            <p className="text-xs text-muted-foreground">{t('dashboard.cards.total_contributions.description')}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t('dashboard.cards.active_now.title')}</CardTitle>
-            <Activity className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+57</div>
-            <p className="text-xs text-muted-foreground">{t('dashboard.cards.active_now.description')}</p>
-          </CardContent>
-        </Card>
+    <div className="space-y-8">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <StatCard title={t('dashboard.cards.total_users.title')} value="1,254" description={t('dashboard.cards.total_users.description')} icon={Users} />
+        <StatCard title={t('dashboard.cards.new_users_month.title')} value="+184" description={t('dashboard.cards.new_users_month.description')} icon={UserPlus} />
+        <StatCard title={t('dashboard.cards.total_contributions.title')} value={`${dummyPosts.length}`} description={t('dashboard.cards.total_contributions.description')} icon={TrendingUp} />
+        <StatCard title={t('dashboard.cards.active_now.title')} value="+57" description={t('dashboard.cards.active_now.description')} icon={Activity} />
       </div>
 
       <Card>
@@ -83,24 +49,40 @@ export default function DashboardPage() {
           <CardTitle>{t('dashboard.chart.title')}</CardTitle>
           <CardDescription>{t('dashboard.chart.description')}</CardDescription>
         </CardHeader>
-        <CardContent>
-          <ChartContainer config={chartConfig} className="h-[300px] w-full">
-            <BarChart data={newUsersData} accessibilityLayer>
-                <CartesianGrid vertical={false} />
-                <XAxis
+        <CardContent className="h-[300px]">
+             <ResponsiveBarChart data={newUsersData} />
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+const chartConfig = {
+  newUsers: {
+    label: "New Users",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig
+
+const ResponsiveBarChart = ({data}: {data: any[]}) => {
+    return (
+        <ChartContainer config={chartConfig} className="h-full w-full">
+            <RechartsPrimitive.BarChart data={data} accessibilityLayer>
+                <RechartsPrimitive.CartesianGrid vertical={false} />
+                <RechartsPrimitive.XAxis
                     dataKey="month"
                     tickLine={false}
                     tickMargin={10}
                     axisLine={false}
                     tickFormatter={(value) => value.slice(0, 3)}
                 />
-                <YAxis />
-                <Tooltip cursor={false} content={<ChartTooltipContent />} />
-                <Bar dataKey="newUsers" fill="var(--color-newUsers)" radius={8} />
-            </BarChart>
-          </ChartContainer>
-        </CardContent>
-      </Card>
-    </div>
-  );
+                <RechartsPrimitive.YAxis />
+                <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+                <RechartsPrimitive.Bar dataKey="newUsers" fill="hsl(var(--accent))" radius={8} />
+            </RechartsPrimitive.BarChart>
+        </ChartContainer>
+    )
 }
+
+// Need to import this for the chart
+import * as RechartsPrimitive from "recharts"

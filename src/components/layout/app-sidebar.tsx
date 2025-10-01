@@ -2,20 +2,18 @@
 "use client";
 
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-} from "@/components/ui/sidebar";
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+
 import { usePathname } from "next/navigation";
 import Link from 'next/link';
 import { useTranslation } from "@/hooks/use-translation";
-import { LayoutGrid, MessageSquare, Trophy, Info, PlusCircle, Settings, LogOut, Users } from "lucide-react";
+import { LayoutGrid, MessageSquare, Trophy, Info, PlusCircle, Settings, LogOut, Users, BookHeart } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
-import Logo from "./logo";
+import { cn } from "@/lib/utils";
 
 const AppSidebar = () => {
     const pathname = usePathname();
@@ -30,52 +28,64 @@ const AppSidebar = () => {
         { href: "/about", label: t('header.about'), icon: Info },
         { href: "/share", label: t('header.share'), icon: PlusCircle },
     ];
+    
+    const bottomMenuItems = [
+        { href: "/settings", label: t('header.user_menu.settings'), icon: Settings },
+        { onClick: logout, label: t('header.user_menu.logout'), icon: LogOut },
+    ]
 
     return (
-        <Sidebar collapsible="icon" variant="sidebar" side="left">
-          <SidebarHeader className="border-b">
-             <div className="h-16 flex items-center justify-center px-2">
-                <Link href="/" className="flex items-center gap-2">
-                    <Logo />
-                </Link>
-            </div>
-          </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
+        <aside className="w-64 flex-col h-screen sticky top-0 bg-gradient-to-b from-primary to-secondary text-primary-foreground p-4 hidden md:flex">
+          <div className="p-4 mb-4 border-b border-primary-foreground/20">
+             <Link href="/" className="flex items-center gap-3">
+                <div className="bg-primary-foreground/90 p-2 rounded-lg">
+                    <BookHeart className="text-primary" />
+                </div>
+                <span className="text-xl font-bold font-headline text-primary-foreground">
+                    StudySphere
+                </span>
+            </Link>
+          </div>
+        <nav className="flex flex-col flex-1">
+          <ul className="flex-1 space-y-2">
             {menuItems.map(item => (
-                <SidebarMenuItem key={item.href}>
+                <li key={item.href}>
                     <Link href={item.href}>
-                        <SidebarMenuButton
-                            isActive={pathname.startsWith(item.href)}
-                            tooltip={item.label}
-                        >
-                            <item.icon />
+                        <span className={cn(
+                            "flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all hover:bg-primary-foreground/10",
+                            pathname.startsWith(item.href) && "bg-primary-foreground/10 border-l-4 border-accent"
+                        )}>
+                            <item.icon className="h-5 w-5" />
                             <span>{item.label}</span>
-                        </SidebarMenuButton>
+                        </span>
                     </Link>
-                </SidebarMenuItem>
+                </li>
             ))}
-          </SidebarMenu>
-        </SidebarContent>
-        <SidebarFooter className="border-t">
-          <SidebarMenu>
-             <SidebarMenuItem>
-                <Link href="/settings">
-                    <SidebarMenuButton tooltip={t('header.user_menu.settings')}>
-                        <Settings />
-                        <span>{t('header.user_menu.settings')}</span>
-                    </SidebarMenuButton>
-                </Link>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-                <SidebarMenuButton onClick={() => logout()} tooltip={t('header.user_menu.logout')}>
-                    <LogOut />
-                    <span>{t('header.user_menu.logout')}</span>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
-      </Sidebar>
+          </ul>
+           <ul>
+            {bottomMenuItems.map(item => (
+                <li key={item.label}>
+                    {item.href ? (
+                        <Link href={item.href}>
+                             <span className={cn(
+                                "flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all hover:bg-primary-foreground/10",
+                                pathname.startsWith(item.href) && "bg-primary-foreground/10"
+                            )}>
+                                <item.icon className="h-5 w-5" />
+                                <span>{item.label}</span>
+                            </span>
+                        </Link>
+                    ) : (
+                         <button onClick={item.onClick} className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all hover:bg-primary-foreground/10">
+                            <item.icon className="h-5 w-5" />
+                            <span>{item.label}</span>
+                        </button>
+                    )}
+                </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
     );
 }
 
