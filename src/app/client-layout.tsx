@@ -22,6 +22,21 @@ export default function ClientLayout({
   const isAuthPage = authPages.includes(pathname);
   const showAppLayout = isLoggedIn && !isAuthPage;
 
+  if (showAppLayout) {
+    return (
+       <div
+        className={cn('min-h-screen bg-background font-body antialiased')}
+        key={`${theme}-${language}`}
+      >
+        <Header />
+        <div className="p-4 sm:p-6 md:p-8">
+            {children}
+        </div>
+        <Toaster />
+      </div>
+    )
+  }
+
   return (
       <div
         className={cn(
@@ -30,22 +45,8 @@ export default function ClientLayout({
         )}
         key={`${theme}-${language}`} // Force re-render on language change
       >
-        {showAppLayout ? (
-          <div className="flex">
-            <AppSidebar />
-            <main className="flex-1 overflow-y-auto">
-              <Header />
-              <div className="p-4 sm:p-6 md:p-8">
-                {children}
-              </div>
-            </main>
-          </div>
-        ) : (
-          <div className="w-full">
-            {!isAuthPage && <Header />}
-            <main className="flex-1">{children}</main>
-          </div>
-        )}
+        <Header />
+        <main className="flex-1">{children}</main>
         <Toaster />
       </div>
   );

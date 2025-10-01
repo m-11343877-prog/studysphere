@@ -45,9 +45,8 @@ export default function Header() {
   };
   
   const authPages = ['/login', '/signup', '/interests'];
-  if (authPages.includes(pathname)) {
-    return null; // Don't render header on auth pages
-  }
+  const isAuthPage = authPages.includes(pathname);
+  const showAppLayout = isLoggedIn && !isAuthPage;
 
   const navLinks = [
     { href: "/dashboard", label: t('header.dashboard'), icon: LayoutGrid },
@@ -57,7 +56,7 @@ export default function Header() {
     { href: "/about", label: t('header.about'), icon: Info },
   ];
 
-  if (!isLoggedIn) {
+  if (!showAppLayout) {
      return (
         <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
             <div className="flex items-center gap-6 text-sm font-medium">
@@ -79,11 +78,58 @@ export default function Header() {
   
   // Logged-in header
   return (
-    <header className="flex h-16 items-center justify-between gap-4 bg-transparent px-4 sm:px-6 md:px-8">
-        <h1 className="text-2xl font-bold font-headline capitalize">
-          {pathname.split('/').pop() || 'Home'}
-        </h1>
-       <div className={cn("flex items-center gap-4")}>
+    <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
+      {isMobile ? (
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline" size="icon" className="shrink-0">
+              <Menu className="h-5 w-5" />
+              <span className="sr-only">Toggle navigation menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="p-0">
+            <SheetHeader className="p-4 border-b">
+              <Link href="/" className="flex items-center gap-2">
+                <Logo />
+              </Link>
+            </SheetHeader>
+            <nav className="grid gap-2 p-4">
+              {navLinks.map(link => (
+                <Link key={link.href} href={link.href} className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                  <link.icon className="h-5 w-5" />
+                  {link.label}
+                </Link>
+              ))}
+              <Link href="/share" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                <PlusCircle className="h-5 w-5" />
+                {t('header.share')}
+              </Link>
+            </nav>
+          </SheetContent>
+        </Sheet>
+      ) : (
+        <div className="flex items-center gap-6 text-sm font-medium">
+            <Link href="/" className="flex items-center gap-2">
+                <Logo />
+            </Link>
+            {navLinks.map(link => (
+                 <Link key={link.href} href={link.href} className={cn(
+                    "transition-colors hover:text-foreground",
+                    pathname.startsWith(link.href) ? "text-foreground" : "text-muted-foreground"
+                 )}>
+                    {link.label}
+                </Link>
+            ))}
+        </div>
+      )}
+
+       <div className={cn("flex items-center gap-4 ml-auto")}>
+         <Button variant="outline" size="sm" asChild>
+            <Link href="/share">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                {t('header.share')}
+            </Link>
+        </Button>
         {user ? (
           <div className="flex items-center gap-4">
              <Button variant="ghost" size="icon" className="rounded-full">
@@ -92,17 +138,12 @@ export default function Header() {
             </Button>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="flex items-center gap-3 p-0 h-auto">
-                    <Avatar className="h-10 w-10 border-2 border-primary/50">
+                <Button variant="secondary" size="icon" className="rounded-full">
+                    <Avatar className="h-8 w-8">
                         <AvatarImage src={user.avatarUrl} alt={user.displayName} />
                         <AvatarFallback className="bg-primary/20">{user.displayName.charAt(0)}</AvatarFallback>
                     </Avatar>
-                    {!isMobile && (
-                        <div className="text-left">
-                            <div className="font-semibold">{user.displayName}</div>
-                            <div className="text-xs text-muted-foreground capitalize">{user.role}</div>
-                        </div>
-                    )}
+                     <span className="sr-only">Toggle user menu</span>
                 </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">

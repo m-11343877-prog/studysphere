@@ -14,6 +14,7 @@ import {
   LayoutGrid,
   Info,
   Trophy,
+  Users,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -41,17 +42,41 @@ export default function Header() {
     logout();
   };
   
-  const authPages = ['/login', '/signup'];
-  if (pathname === '/' || authPages.includes(pathname)) {
-    return null; // Don't render header on the new homepage or auth pages
+  const authPages = ['/login', '/signup', '/interests'];
+  const isAuthPage = authPages.includes(pathname);
+  const showAppLayout = isLoggedIn && !isAuthPage;
+  
+  const navLinks = [
+    { href: "/dashboard", label: t('header.dashboard'), icon: LayoutGrid },
+    { href: "/discussions", label: t('header.discussions'), icon: MessageSquare },
+    { href: "/leaderboard", label: t('header.leaderboard'), icon: Trophy },
+    { href: "/people", label: t('header.people'), icon: Users },
+    { href: "/about", label: t('header.about'), icon: Info },
+  ];
+
+  if (!showAppLayout) {
+     return (
+        <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
+            <div className="flex items-center gap-6 text-sm font-medium">
+                <Link href="/" className="flex items-center gap-2">
+                    <Logo />
+                </Link>
+            </div>
+             <div className="flex items-center gap-4 ml-auto">
+                <Button variant="ghost" asChild>
+                    <Link href="/login">{t('header.login')}</Link>
+                </Button>
+                <Button asChild className="signup-button rounded-full font-bold">
+                    <Link href="/signup">{t('header.signup')}</Link>
+                </Button>
+            </div>
+        </header>
+    );
   }
+
 
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
-        <Link href="/" className="flex items-center gap-2 md:hidden">
-            <Logo />
-        </Link>
-      
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="outline" size="icon" className="shrink-0 md:hidden">
@@ -66,22 +91,12 @@ export default function Header() {
                 </Link>
             </SheetHeader>
           <nav className="grid gap-2 p-4">
-             <Link href="/dashboard" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
-              <LayoutGrid className="h-5 w-5" />
-              {t('header.dashboard')}
-            </Link>
-             <Link href="/discussions" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
-              <MessageSquare className="h-5 w-5" />
-              {t('header.discussions')}
-            </Link>
-             <Link href="/leaderboard" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
-              <Trophy className="h-5 w-5" />
-              {t('header.leaderboard')}
-            </Link>
-            <Link href="/about" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
-              <Info className="h-5 w-5" />
-              {t('header.about')}
-            </Link>
+            {navLinks.map(link => (
+                <Link key={link.href} href={link.href} className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+                    <link.icon className="h-5 w-5" />
+                    {link.label}
+                </Link>
+            ))}
             <Link href="/share" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <PlusCircle className="h-5 w-5" />
               {t('header.share')}
@@ -94,18 +109,14 @@ export default function Header() {
           <Link href="/" className="flex items-center gap-2">
             <Logo />
           </Link>
-          <Link href="/dashboard" className="text-muted-foreground transition-colors hover:text-foreground">
-            {t('header.dashboard')}
-          </Link>
-          <Link href="/discussions" className="text-muted-foreground transition-colors hover:text-foreground">
-            {t('header.discussions')}
-          </Link>
-          <Link href="/leaderboard" className="text-muted-foreground transition-colors hover:text-foreground">
-            {t('header.leaderboard')}
-          </Link>
-          <Link href="/about" className="text-muted-foreground transition-colors hover:text-foreground">
-            {t('header.about')}
-          </Link>
+          {navLinks.map(link => (
+                 <Link key={link.href} href={link.href} className={cn(
+                    "transition-colors hover:text-foreground",
+                    pathname.startsWith(link.href) ? "text-foreground" : "text-muted-foreground"
+                 )}>
+                    {link.label}
+                </Link>
+            ))}
       </div>
 
       <div className="ml-auto flex items-center gap-4">
