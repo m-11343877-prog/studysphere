@@ -1,3 +1,4 @@
+
 // src/app/about/page.tsx
 "use client";
 
@@ -13,7 +14,7 @@ const creators = [
   {
     name: "ADAM SALIHIN",
     roleKey: "creator_one.role",
-    avatarUrl: "https://picsum.photos/seed/modern-creator1/200/200",
+    avatarUrl: "https://picsum.photos/seed/creator-adam/200/200",
     descriptionKey: "creator_one.description",
     github: "#",
     instagram: "#",
@@ -21,7 +22,7 @@ const creators = [
   {
     name: "IDLAN HARIEZ",
     roleKey: "creator_two.role",
-    avatarUrl: "https://picsum.photos/seed/modern-creator2/200/200",
+    avatarUrl: "https://picsum.photos/seed/creator-idlan/200/200",
     descriptionKey: "creator_two.description",
     github: "#",
     instagram: "#",
@@ -29,7 +30,7 @@ const creators = [
   {
     name: "AQILAH AYUNI",
     roleKey: "creator_three.role",
-    avatarUrl: "https://picsum.photos/seed/modern-creator3/200/200",
+    avatarUrl: "https://picsum.photos/seed/creator-aqilah/200/200",
     descriptionKey: "creator_three.description",
     github: "#",
     instagram: "#",
@@ -37,7 +38,7 @@ const creators = [
   {
     name: "SYAZWINA BALQIS",
     roleKey: "creator_four.role",
-    avatarUrl: "https://picsum.photos/seed/modern-creator4/200/200",
+    avatarUrl: "https://picsum.photos/seed/creator-syazwina/200/200",
     descriptionKey: "creator_four.description",
     github: "#",
     instagram: "#",
