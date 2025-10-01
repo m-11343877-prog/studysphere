@@ -87,6 +87,10 @@ h6 {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  .bg-auth-gradient {
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary-foreground)));
+  }
 }
 
 .signup-button {
