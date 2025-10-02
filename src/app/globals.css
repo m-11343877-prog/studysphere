@@ -17,64 +17,64 @@ h6 {
 
 @layer base {
   :root {
-    --background: 228 100% 99%; /* --bg-primary: #f8faff; */
-    --foreground: 228 20% 13%; /* --text-primary: #1a1d29; */
+    --background: 0 0% 100%; /* --light: #ffffff; */
+    --foreground: 240 10% 4%; /* --dark: #2a2c1e; --color-text: #111111 */
 
-    --card: 0 0% 100%; /* --bg-card: #ffffff; */
-    --card-foreground: 228 20% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 228 20% 13%;
+    --popover-foreground: 240 10% 4%;
 
-    --primary: 229 84% 60%; /* --accent: #4361ee; */
-    --primary-foreground: 0 0% 100%;
+    --primary: 76 25% 20%; /* --deep-green: #3d4127; */
+    --primary-foreground: 75 33% 95%; /* --light-sage: #d4de95; */
+    
+    --secondary: 76 39% 29%; /* --olive: #636b2f; */
+    --secondary-foreground: 75 33% 95%;
 
-    --secondary: 228 33% 16%; 
-    --secondary-foreground: 210 40% 96%;
+    --muted: 75 33% 95%; /* Light sage for muted backgrounds */
+    --muted-foreground: 76 25% 30%;
 
-    --muted: 228 100% 99%; /* --bg-primary */
-    --muted-foreground: 226 13% 41%; /* --text-secondary: #5a6175; */
-
-    --accent: 231 92% 65%; /* #4361ee, but brighter for accents */
-    --accent-foreground: 0 0% 100%;
+    --accent: 80 22% 67%; /* --sage: #bac095; */
+    --accent-foreground: 76 25% 20%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 215 28% 90%; /* --border: #e2e8f0; */
+    --border: 215 28% 90%;
     --input: 215 28% 90%;
-    --ring: 229 84% 60%;
+    --ring: 76 39% 29%;
     --radius: 0.75rem; 
   }
 
   .dark {
-    --background: 225 43% 10%; /* --bg-primary: #0f1424; */
-    --foreground: 210 40% 96%; /* --text-primary: #f1f5f9; */
+    --background: 76 25% 15%; /* Dark olive green background */
+    --foreground: 75 33% 95%; /* Light sage text */
 
-    --card: 227 31% 17%; /* --bg-card: #1e233b; */
-    --card-foreground: 210 40% 96%;
+    --card: 76 25% 20%;
+    --card-foreground: 75 33% 95%;
 
-    --popover: 227 31% 17%;
-    --popover-foreground: 210 40% 96%;
+    --popover: 76 25% 20%;
+    --popover-foreground: 75 33% 95%;
 
-    --primary: 230 100% 68%; /* --accent: #5a78ff; */
-    --primary-foreground: 225 43% 10%;
+    --primary: 80 22% 67%; /* --sage */
+    --primary-foreground: 76 25% 15%;
 
-    --secondary: 228 33% 16%;
-    --secondary-foreground: 210 40% 96%;
+    --secondary: 75 33% 95%; /* --light-sage */
+    --secondary-foreground: 76 25% 15%;
 
-    --muted: 228 33% 16%; /* --bg-secondary: #1a1f36; */
-    --muted-foreground: 215 25% 65%; /* --text-secondary: #94a3b8; */
+    --muted: 76 39% 29%;
+    --muted-foreground: 80 22% 77%;
 
-    --accent: 230 100% 68%;
-    --accent-foreground: 225 43% 10%;
+    --accent: 75 33% 95%; /* --light-sage */
+    --accent-foreground: 76 25% 15%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 14% 21%; /* --border: #2d3748; */
-    --input: 220 14% 21%;
-    --ring: 230 100% 68%;
+    --border: 76 39% 34%;
+    --input: 76 39% 34%;
+    --ring: 80 22% 67%;
   }
 }
 
@@ -88,6 +88,10 @@ h6 {
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .bg-auth-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.1));
+  }
+  
   .bg-auth-gradient-alt {
     background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.1));
   }
@@ -98,7 +102,7 @@ h6 {
 
   .tab.active {
       @apply text-white;
-      background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+      background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
       box-shadow: 0 4px 8px hsl(var(--primary) / 0.3);
   }
 
