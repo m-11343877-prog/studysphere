@@ -6,7 +6,7 @@ import { AuthProvider } from '@/contexts/auth-context';
 import { SettingsProvider } from '@/contexts/settings-context';
 
 export const metadata: Metadata = {
-  title: 'EduNation Connect',
+  title: 'StudySphere',
   description: 'A platform for students and teachers to share knowledge and collaborate.',
 };
 

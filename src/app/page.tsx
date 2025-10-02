@@ -89,7 +89,7 @@ export default function Home() {
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <Card className="col-span-1 md:col-span-2 lg:col-span-3">
                 <CardHeader>
-                    <CardTitle>Welcome to EduNation Connect!</CardTitle>
+                    <CardTitle>Welcome to StudySphere!</CardTitle>
                     <CardDescription>A collaborative platform for Malaysian students and educators.</CardDescription>
                 </CardHeader>
             </Card>
@@ -119,7 +119,7 @@ export default function Home() {
 
         <footer className="mt-16 py-8 border-t">
           <div className="container mx-auto text-center text-muted-foreground">
-            &copy; {new Date().getFullYear()} EduNation Connect. All rights reserved.
+            &copy; {new Date().getFullYear()} StudySphere. All rights reserved.
           </div>
         </footer>
       </main>
