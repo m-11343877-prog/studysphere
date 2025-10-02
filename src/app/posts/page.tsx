@@ -7,7 +7,7 @@ import PostCard from '@/components/post-card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslation } from '@/hooks/use-translation';
 import { Input } from '@/components/ui/input';
-import { Search, Lightbulb, Share2, PaperPlane, BookOpen, User, Users, LineChart } from 'lucide-react';
+import { Search, Lightbulb, Share2, Send, BookOpen, User, Users, LineChart } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -68,7 +68,7 @@ export default function PostsPage() {
              <div className="stats grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
                 <StatCard title="Active Members" value="5,280+" icon={Users} />
                 <StatCard title="Resources Shared" value="1,240+" icon={BookOpen} />
-                <StatCard title="Discussions" value="890+" icon={PaperPlane}/>
+                <StatCard title="Discussions" value="890+" icon={Users}/>
                 <StatCard title="Expert Contributors" value="320+" icon={User}/>
              </div>
 
@@ -113,7 +113,7 @@ export default function PostsPage() {
                             <p className="text-muted-foreground mb-4">Help others learn from your experiences and insights. Your contribution matters!</p>
                             <Button asChild className="rounded-full py-6 px-8">
                                 <Link href="/share">
-                                    <PaperPlane className="mr-2 h-4 w-4" />
+                                    <Send className="mr-2 h-4 w-4" />
                                     Share Your Idea
                                 </Link>
                             </Button>
