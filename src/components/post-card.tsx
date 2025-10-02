@@ -27,8 +27,8 @@ export default function PostCard({ post }: PostCardProps) {
   const commentCount = Array.isArray(post.comments) ? post.comments.length : 0;
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-2xl bg-card border">
-      <CardHeader className="p-0">
+    <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-2xl bg-card border group">
+      <CardHeader className="p-0 relative">
         <div className="relative h-48 w-full">
             <Image
                 src={post.imageUrl}
@@ -39,16 +39,14 @@ export default function PostCard({ post }: PostCardProps) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
             <Badge className="absolute top-3 right-3">{postType}</Badge>
-            <div className="absolute bottom-4 left-4">
-                 <h3 className="font-bold text-lg text-white leading-tight line-clamp-2">
-                    {post.title}
-                 </h3>
-            </div>
         </div>
       </CardHeader>
       
-      <CardContent className="p-4 flex flex-col flex-grow">
-        <div className="flex items-center gap-2 mb-3">
+      <CardContent className="p-6 flex flex-col flex-grow">
+        <h3 className="font-bold text-lg leading-tight line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+            {post.title}
+        </h3>
+        <div className="flex items-center gap-2 mb-4">
           <Avatar className="h-8 w-8">
             <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
             <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
@@ -66,7 +64,7 @@ export default function PostCard({ post }: PostCardProps) {
 
         <div className="flex-grow"></div>
       </CardContent>
-      <CardFooter className="p-4 pt-0 flex justify-between items-center">
+      <CardFooter className="p-6 pt-0 flex justify-between items-center">
          <div className="flex items-center gap-4 text-muted-foreground">
             <span className="flex items-center gap-1.5 text-sm">
                 <Heart className="h-4 w-4" />
@@ -77,7 +75,7 @@ export default function PostCard({ post }: PostCardProps) {
                 {commentCount}
             </span>
         </div>
-        <Button size="sm" asChild>
+        <Button size="sm" asChild variant="secondary">
           <Link href={`/posts/${post.id}`}>
             {t('post.view_button')} <ArrowRight className="ml-2 h-4 w-4" />
           </Link>

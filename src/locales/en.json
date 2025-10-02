@@ -33,7 +33,10 @@
         "tabs": {
             "all": "All",
             "methods": "Teaching Methods",
-            "knowledge": "Knowledge Base"
+            "knowledge": "Knowledge Base",
+            "community": "Community Members",
+            "discussions": "Discussions",
+            "wisdom": "Collective Wisdom"
         },
         "trending_title": "Trending",
         "weekly_highlight_title": "Weekly Highlight",

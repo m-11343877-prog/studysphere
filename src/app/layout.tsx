@@ -1,15 +1,12 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next';
 import './globals.css';
-import { Toaster } from '@/components/ui/toaster';
-import Header from '@/components/layout/header';
-import { cn } from '@/lib/utils';
-import { SettingsProvider } from '@/contexts/settings-context';
 import ClientLayout from './client-layout';
 import { AuthProvider } from '@/contexts/auth-context';
+import { SettingsProvider } from '@/contexts/settings-context';
 
 export const metadata: Metadata = {
-  title: 'StudySphere',
+  title: 'EduNation Connect',
   description: 'A platform for students and teachers to share knowledge and collaborate.',
 };
 
