@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Users, MessageSquare, BrainCircuit, Lightbulb, PlusCircle } from "lucide-react";
+import { Search, Users, MessageSquare, BrainCircuit, Lightbulb, PlusCircle, Facebook, Twitter, Instagram, Linkedin, ChevronRight } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import Link from "next/link";
 import {
@@ -44,7 +44,7 @@ export default function Home() {
             setDiscussions(fetchedDiscussions.slice(0, 2));
 
         } catch (error) {
-            console.error("Failed to fetch page data:", error);
+             console.error("Failed to fetch page data:", error);
         } finally {
             setLoading(false);
         }
@@ -60,14 +60,14 @@ export default function Home() {
       <div className="bg-blob blob-3"></div>
 
       <main>
-        <section className="hero">
-            <h1 className="text-5xl md:text-6xl font-bold mb-4 font-headline gradient-text !leading-tight">
+        <section className="hero text-center py-20 px-4">
+            <h1 className="text-5xl md:text-6xl font-extrabold mb-5 font-headline gradient-text !leading-tight tracking-tighter" style={{textShadow: "0 0 40px hsla(var(--primary), 0.4)"}}>
                 Connect, Learn & Grow Together
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-3xl mx-auto">
                 Join Malaysia's largest educational community of students and teachers sharing knowledge and experiences.
             </p>
-            <div className="search-bar">
+            <div className="max-w-2xl mx-auto relative">
                 <Search className="absolute left-6 top-1/2 -translate-y-1/2 h-6 w-6 text-muted-foreground" />
                 <Input
                     type="text"
@@ -100,7 +100,7 @@ export default function Home() {
             </div>
         </section>
 
-        <section className="content-grid">
+        <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Community Members Card */}
             <Card className="col-span-1">
               <CardHeader>
@@ -110,7 +110,7 @@ export default function Home() {
               <CardContent className="space-y-2">
                 {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-16 w-full"/>) :
                   users.map(user => (
-                    <div key={user.id} className="user-item flex items-center gap-4 p-2 rounded-lg transition-colors hover:bg-muted">
+                    <div key={user.id} className="user-item flex items-center gap-4 p-3 rounded-lg transition-colors hover:bg-muted">
                         <Avatar className="user-avatar h-12 w-12 border-2 border-primary/50">
                             <AvatarImage src={user.avatarUrl} alt={user.displayName} />
                             <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
@@ -173,7 +173,7 @@ export default function Home() {
                     <Badge variant="outline" className="category">Digital Tools</Badge>
                     <Badge variant="outline" className="category">Assessment</Badge>
                 </div>
-                <div className="share-box p-4 rounded-lg bg-muted border border-primary/20 text-center">
+                <div className="share-box p-4 rounded-lg bg-muted/50 border border-primary/20 text-center">
                     <Lightbulb className="mx-auto h-8 w-8 text-primary mb-2"/>
                     <h4 className="font-semibold mb-1">Share Your Idea</h4>
                     <p className="text-sm text-muted-foreground mb-4">Contribute to the community.</p>
@@ -184,43 +184,48 @@ export default function Home() {
               </CardContent>
             </Card>
         </section>
-
-        <footer className="footer mt-16 py-8 border-t bg-card">
-          <div className="footer-content container mx-auto">
-             <div className="footer-section grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div className="col-span-1">
+        
+      </main>
+      <footer className="bg-card border-t mt-20">
+        <div className="container mx-auto py-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+                <div className="footer-section col-span-1 md:col-span-2 lg:col-span-1">
                     <Logo />
-                    <p className="text-muted-foreground mt-2 text-sm">Connecting students and educators across Malaysia.</p>
-                </div>
-                <div className="footer-section col-span-1">
-                  <h3 className="font-semibold mb-2">Quick Links</h3>
-                  <ul className="footer-links space-y-1 text-sm text-muted-foreground">
-                    <li><Link href="/discussions" className="hover:text-primary">Discussions</Link></li>
-                    <li><Link href="/leaderboard" className="hover:text-primary">Leaderboard</Link></li>
-                    <li><Link href="/people" className="hover:text-primary">People</Link></li>
-                  </ul>
-                </div>
-                <div className="footer-section col-span-1">
-                   <h3 className="font-semibold mb-2">Support</h3>
-                  <ul className="footer-links space-y-1 text-sm text-muted-foreground">
-                    <li><Link href="#" className="hover:text-primary">Help Center</Link></li>
-                    <li><Link href="#" className="hover:text-primary">Privacy Policy</Link></li>
-                    <li><Link href="#" className="hover:text-primary">Terms of Service</Link></li>
-                  </ul>
-                </div>
-                 <div className="footer-section col-span-1">
-                    <h3 className="font-semibold mb-2">Connect</h3>
-                     <div className="social-links flex gap-4">
-                        {/* Social Icons */}
+                    <p className="text-muted-foreground mt-4 text-sm">Connecting students and educators across Malaysia to foster collaboration and knowledge sharing.</p>
+                    <div className="social-links flex gap-3 mt-6">
+                        <Link href="#" className="social-link"><Facebook className="h-5 w-5"/></Link>
+                        <Link href="#" className="social-link"><Twitter className="h-5 w-5"/></Link>
+                        <Link href="#" className="social-link"><Instagram className="h-5 w-5"/></Link>
+                        <Link href="#" className="social-link"><Linkedin className="h-5 w-5"/></Link>
                     </div>
                 </div>
+                <div className="footer-section">
+                    <h3 className="font-semibold mb-4 text-lg">Quick Links</h3>
+                    <ul className="footer-links space-y-3 text-sm text-muted-foreground">
+                        <li><Link href="/discussions" className="hover:text-primary flex items-center gap-2"><ChevronRight className="h-4 w-4"/>Discussions</Link></li>
+                        <li><Link href="/leaderboard" className="hover:text-primary flex items-center gap-2"><ChevronRight className="h-4 w-4"/>Leaderboard</Link></li>
+                        <li><Link href="/people" className="hover:text-primary flex items-center gap-2"><ChevronRight className="h-4 w-4"/>Community</Link></li>
+                        <li><Link href="/posts" className="hover:text-primary flex items-center gap-2"><ChevronRight className="h-4 w-4"/>Resources</Link></li>
+                    </ul>
+                </div>
+                <div className="footer-section">
+                   <h3 className="font-semibold mb-4 text-lg">Support</h3>
+                  <ul className="footer-links space-y-3 text-sm text-muted-foreground">
+                    <li><Link href="#" className="hover:text-primary flex items-center gap-2"><ChevronRight className="h-4 w-4"/>Help Center</Link></li>
+                    <li><Link href="#" className="hover:text-primary flex items-center gap-2"><ChevronRight className="h-4 w-4"/>Privacy Policy</Link></li>
+                    <li><Link href="#" className="hover:text-primary flex items-center gap-2"><ChevronRight className="h-4 w-4"/>Terms of Service</Link></li>
+                  </ul>
+                </div>
+                 <div className="footer-section">
+                    <h3 className="font-semibold mb-4 text-lg">Connect</h3>
+                     <p className="text-sm text-muted-foreground">Stay up to date with the latest news and updates.</p>
+                </div>
              </div>
-             <div className="copyright mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
+             <div className="copyright mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
                 &copy; {new Date().getFullYear()} StudySphere. All rights reserved.
              </div>
           </div>
         </footer>
-      </main>
     </div>
   );
 }
