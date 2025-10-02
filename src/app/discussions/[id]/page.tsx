@@ -3,7 +3,7 @@
 
 import * as React from 'react';
 import { getDiscussion } from '@/lib/firestore-service';
-import { notFound, useRouter } from 'next/navigation';
+import { notFound, useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -18,10 +18,11 @@ import { useToast } from '@/hooks/use-toast';
 import { createReplyAction } from '@/app/actions';
 import { Card, CardContent } from '@/components/ui/card';
 
-export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
+export default function DiscussionDetailPage() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { id } = params;
+  const params = useParams();
+  const id = params.id as string;
   const { user, isLoggedIn } = useAuth();
   const { toast } = useToast();
   

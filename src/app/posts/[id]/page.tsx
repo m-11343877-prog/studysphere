@@ -3,7 +3,7 @@
 
 import * as React from 'react';
 import { getPost } from '@/lib/firestore-service';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -40,9 +40,10 @@ const renderContent = (content: string) => {
 };
 
 
-export default function PostDetailPage({ params }: { params: { id: string } }) {
+export default function PostDetailPage() {
   const { t } = useTranslation();
-  const { id } = params;
+  const params = useParams();
+  const id = params.id as string;
   const [post, setPost] = React.useState<Post | null>(null);
   const [loading, setLoading] = React.useState(true);
 
