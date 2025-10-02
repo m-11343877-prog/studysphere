@@ -1,6 +1,7 @@
 // src/components/comment-section.tsx
 "use client";
 
+import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,9 +10,10 @@ import { useTranslation } from "@/hooks/use-translation";
 
 type CommentSectionProps = {
     comments: Comment[];
+    postId: string;
 };
 
-export default function CommentSection({ comments }: CommentSectionProps) {
+export default function CommentSection({ comments, postId }: CommentSectionProps) {
   const { t } = useTranslation();
 
   return (
@@ -22,14 +24,16 @@ export default function CommentSection({ comments }: CommentSectionProps) {
       <div className="space-y-6">
         {comments.map((comment) => (
           <div key={comment.id} className="flex gap-4">
-            <Avatar>
-              <AvatarImage src={comment.author.avatarUrl} alt={comment.author.name} />
-              <AvatarFallback>{comment.author.name.charAt(0)}</AvatarFallback>
-            </Avatar>
+            <Link href={`/profile/${comment.author.id}`}>
+                <Avatar>
+                <AvatarImage src={comment.author.avatarUrl} alt={comment.author.name} />
+                <AvatarFallback>{comment.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+            </Link>
             <div className="flex-1">
               <div className="flex items-baseline gap-2">
-                <p className="font-semibold">{comment.author.name}</p>
-                <p className="text-xs text-muted-foreground">{comment.createdAt}</p>
+                <Link href={`/profile/${comment.author.id}`} className="font-semibold hover:underline">{comment.author.name}</Link>
+                <p className="text-xs text-muted-foreground">{comment.createdAt as string}</p>
               </div>
               <p className="text-foreground/90">{comment.text}</p>
             </div>

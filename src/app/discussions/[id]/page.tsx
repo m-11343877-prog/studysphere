@@ -21,7 +21,7 @@ import { Card, CardContent } from '@/components/ui/card';
 export default function DiscussionDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { id } = React.use(params);
+  const { id } = params;
   const { user, isLoggedIn } = useAuth();
   const { toast } = useToast();
   
@@ -102,11 +102,13 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
           </h1>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <span>{t('discussion_detail.started_by')}</span>
-            <Avatar className="h-6 w-6">
-              <AvatarImage src={discussion.author.avatarUrl} alt={discussion.author.name} />
-              <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <span className="font-medium text-foreground">{discussion.author.name}</span>
+            <Link href={`/profile/${discussion.author.id}`} className="flex items-center gap-2 hover:underline">
+                <Avatar className="h-6 w-6">
+                <AvatarImage src={discussion.author.avatarUrl} alt={discussion.author.name} />
+                <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span className="font-medium text-foreground">{discussion.author.name}</span>
+            </Link>
             <span>{t('discussion_detail.on')} {discussion.createdAt as string}</span>
           </div>
         </header>
@@ -115,13 +117,15 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
             <Card className="bg-muted/30 border-primary/20">
                 <CardContent className="p-6">
                     <div className="flex gap-4">
-                        <Avatar className="h-10 w-10">
-                            <AvatarImage src={originalPost.author.avatarUrl} alt={originalPost.author.name} />
-                            <AvatarFallback>{originalPost.author.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
+                        <Link href={`/profile/${originalPost.author.id}`}>
+                            <Avatar className="h-10 w-10">
+                                <AvatarImage src={originalPost.author.avatarUrl} alt={originalPost.author.name} />
+                                <AvatarFallback>{originalPost.author.name.charAt(0)}</AvatarFallback>
+                            </Avatar>
+                        </Link>
                         <div className="flex-1">
                             <div className="flex items-baseline gap-2">
-                            <p className="font-semibold">{originalPost.author.name}</p>
+                            <Link href={`/profile/${originalPost.author.id}`} className="font-semibold hover:underline">{originalPost.author.name}</Link>
                             <p className="text-xs text-muted-foreground">{originalPost.createdAt as string}</p>
                             </div>
                             <div className="prose prose-sm max-w-none text-foreground/90 mt-2">
@@ -141,13 +145,15 @@ export default function DiscussionDetailPage({ params }: { params: { id: string 
             )}
           {replies.map((message) => (
             <div key={message.id} className="flex gap-4">
-              <Avatar className="h-10 w-10">
-                <AvatarImage src={message.author.avatarUrl} alt={message.author.name} />
-                <AvatarFallback>{message.author.name.charAt(0)}</AvatarFallback>
-              </Avatar>
+              <Link href={`/profile/${message.author.id}`}>
+                <Avatar className="h-10 w-10">
+                  <AvatarImage src={message.author.avatarUrl} alt={message.author.name} />
+                  <AvatarFallback>{message.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+              </Link>
               <div className="flex-1">
                 <div className="flex items-baseline gap-2">
-                  <p className="font-semibold">{message.author.name}</p>
+                   <Link href={`/profile/${message.author.id}`} className="font-semibold hover:underline">{message.author.name}</Link>
                   <p className="text-xs text-muted-foreground">{message.createdAt as string}</p>
                 </div>
                 <div className="prose prose-sm max-w-none text-foreground/90 mt-1">

@@ -5,6 +5,7 @@ import * as React from 'react';
 import { getPost } from '@/lib/firestore-service';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { BookOpen, BrainCircuit, Loader2 } from 'lucide-react';
@@ -41,7 +42,7 @@ const renderContent = (content: string) => {
 
 export default function PostDetailPage({ params }: { params: { id: string } }) {
   const { t } = useTranslation();
-  const { id } = React.use(params);
+  const { id } = params;
   const [post, setPost] = React.useState<Post | null>(null);
   const [loading, setLoading] = React.useState(true);
 
@@ -81,7 +82,7 @@ export default function PostDetailPage({ params }: { params: { id: string } }) {
             {post.title}
           </h1>
           <div className="flex items-center gap-4 text-muted-foreground">
-            <div className="flex items-center gap-2">
+            <Link href={`/profile/${post.author.id}`} className="flex items-center gap-2 hover:underline">
               <Avatar className="h-10 w-10">
                 <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
                 <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
@@ -90,7 +91,7 @@ export default function PostDetailPage({ params }: { params: { id: string } }) {
                 <p className="font-semibold text-foreground">{post.author.name}</p>
                 <p className="text-sm">{post.createdAt as string}</p>
               </div>
-            </div>
+            </Link>
             <div className="flex gap-2">
                 <Badge variant="outline">{post.subject}</Badge>
                 <Badge variant="outline">{post.gradeLevel}</Badge>
@@ -114,7 +115,7 @@ export default function PostDetailPage({ params }: { params: { id: string } }) {
         
         <Separator />
         
-        <CommentSection comments={post.comments} />
+        <CommentSection comments={post.comments} postId={post.id} />
       </div>
     </div>
   );

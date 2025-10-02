@@ -46,7 +46,7 @@ const UserList = ({ users }: { users: User[] }) => {
                     </CardContent>
                     <div className="p-4">
                         <Button variant="outline" asChild>
-                           <Link href={`/profile`}>{t('people.view_profile')}</Link>
+                           <Link href={`/profile/${user.id}`}>{t('people.view_profile')}</Link>
                         </Button>
                     </div>
                 </Card>
