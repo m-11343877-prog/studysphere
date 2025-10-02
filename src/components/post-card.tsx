@@ -8,6 +8,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
+  CardTitle,
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -27,27 +28,36 @@ export default function PostCard({ post }: PostCardProps) {
   const commentCount = Array.isArray(post.comments) ? post.comments.length : 0;
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-2xl bg-card border group">
+    <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-lg hover:shadow-2xl rounded-2xl bg-card border group hover:-translate-y-2">
       <CardHeader className="p-0 relative">
-        <div className="relative h-48 w-full">
-            <Image
-                src={post.imageUrl}
-                alt={post.title}
-                fill
-                className="object-cover"
-                data-ai-hint={post.imageHint}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <Badge className="absolute top-3 right-3">{postType}</Badge>
-        </div>
+        <Link href={`/posts/${post.id}`}>
+            <div className="relative h-48 w-full">
+                <Image
+                    src={post.imageUrl}
+                    alt={post.title}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={post.imageHint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            </div>
+        </Link>
+         <Badge className="absolute top-4 right-4">{postType}</Badge>
       </CardHeader>
       
       <CardContent className="p-6 flex flex-col flex-grow">
-        <h3 className="font-bold text-lg leading-tight line-clamp-2 mb-2 group-hover:text-primary transition-colors">
-            {post.title}
-        </h3>
-        <div className="flex items-center gap-2 mb-4">
-          <Avatar className="h-8 w-8">
+        <div className="flex flex-wrap gap-2 mb-4">
+            <Badge variant="secondary">{post.subject}</Badge>
+            <Badge variant="secondary">{post.gradeLevel}</Badge>
+        </div>
+        <CardTitle className="font-bold text-lg leading-tight line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+            <Link href={`/posts/${post.id}`}>{post.title}</Link>
+        </CardTitle>
+        <div className="flex-grow"></div>
+      </CardContent>
+      <CardFooter className="p-6 pt-0 flex justify-between items-center">
+        <Link href={`/profile/${post.author.id}`} className="flex items-center gap-3">
+          <Avatar className="h-10 w-10">
             <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
             <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
           </Avatar>
@@ -55,16 +65,7 @@ export default function PostCard({ post }: PostCardProps) {
             <p className="text-sm font-semibold text-foreground">{post.author.name}</p>
             <p className="text-xs text-muted-foreground">{post.createdAt as string}</p>
           </div>
-        </div>
-        
-        <div className="flex flex-wrap gap-2 mb-4">
-            <Badge variant="outline">{post.subject}</Badge>
-            <Badge variant="outline">{post.gradeLevel}</Badge>
-        </div>
-
-        <div className="flex-grow"></div>
-      </CardContent>
-      <CardFooter className="p-6 pt-0 flex justify-between items-center">
+        </Link>
          <div className="flex items-center gap-4 text-muted-foreground">
             <span className="flex items-center gap-1.5 text-sm">
                 <Heart className="h-4 w-4" />
@@ -75,11 +76,6 @@ export default function PostCard({ post }: PostCardProps) {
                 {commentCount}
             </span>
         </div>
-        <Button size="sm" asChild variant="secondary">
-          <Link href={`/posts/${post.id}`}>
-            {t('post.view_button')} <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
-        </Button>
       </CardFooter>
     </Card>
   );
