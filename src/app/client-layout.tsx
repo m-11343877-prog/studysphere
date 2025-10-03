@@ -21,13 +21,12 @@ export default function ClientLayout({
   return (
       <div
         className={cn(
-          'min-h-screen bg-background font-body antialiased',
-          isAuthPage && "flex items-center justify-center"
+          'min-h-screen bg-background font-body antialiased'
         )}
         data-theme={theme}
         key={`${theme}-${language}`}
       >
-        {!isAuthPage && <Header />}
+        <Header />
         <main className="flex-1 w-full">{children}</main>
         <Toaster />
       </div>
