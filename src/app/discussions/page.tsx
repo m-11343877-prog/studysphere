@@ -9,11 +9,13 @@ import DiscussionCard from "@/components/discussion-card";
 import { useTranslation } from "@/hooks/use-translation";
 import { getDiscussions, createDiscussion } from "@/lib/firestore-service";
 import { type Discussion } from "@/lib/types";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/auth-context";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 
+
+type SortType = 'Latest' | 'Most Popular' | 'Trending' | 'Unanswered';
 
 export default function DiscussionsPage() {
   const { t } = useTranslation();
@@ -22,24 +24,52 @@ export default function DiscussionsPage() {
   const { toast } = useToast();
 
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
+  const [originalDiscussions, setOriginalDiscussions] = useState<Discussion[]>([]);
   const [loading, setLoading] = useState(true);
   const [newDiscussion, setNewDiscussion] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [activeSort, setActiveSort] = useState<SortType>('Latest');
+
+  const fetchDiscussions = useCallback(async () => {
+    setLoading(true);
+    try {
+        const fetchedDiscussions = await getDiscussions();
+        setOriginalDiscussions(fetchedDiscussions);
+        setDiscussions(fetchedDiscussions); // Initially sorted by latest
+    } catch (error) {
+        console.error("Failed to fetch discussions", error);
+    } finally {
+        setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    const fetchDiscussions = async () => {
-        setLoading(true);
-        try {
-            const fetchedDiscussions = await getDiscussions();
-            setDiscussions(fetchedDiscussions);
-        } catch (error) {
-            console.error("Failed to fetch discussions", error);
-        } finally {
-            setLoading(false);
-        }
-    };
     fetchDiscussions();
-  }, []);
+  }, [fetchDiscussions]);
+
+  const sortDiscussions = useCallback((sortType: SortType) => {
+    let sortedDiscussions = [...originalDiscussions];
+    switch (sortType) {
+      case 'Most Popular':
+      case 'Trending':
+        sortedDiscussions.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+        break;
+      case 'Unanswered':
+        sortedDiscussions.sort((a, b) => a.messageCount - b.messageCount);
+        break;
+      case 'Latest':
+      default:
+         sortedDiscussions.sort((a, b) => {
+            const dateA = a.createdAt ? new Date(a.createdAt as string).getTime() : 0;
+            const dateB = b.createdAt ? new Date(b.createdAt as string).getTime() : 0;
+            return dateB - dateA;
+        });
+        break;
+    }
+    setDiscussions(sortedDiscussions);
+    setActiveSort(sortType);
+  }, [originalDiscussions]);
+
 
   const handleCreateDiscussion = async () => {
     if (!isLoggedIn || !user) {
@@ -62,9 +92,7 @@ export default function DiscussionsPage() {
         });
         toast({ title: "Success!", description: "Your discussion has been started." });
         setNewDiscussion('');
-        // Re-fetch discussions to show the new one
-        const fetchedDiscussions = await getDiscussions();
-        setDiscussions(fetchedDiscussions);
+        await fetchDiscussions();
         
     } catch (error) {
         toast({ title: "Error", description: "Failed to start a new discussion. Please try again.", variant: "destructive" });
@@ -91,16 +119,16 @@ export default function DiscussionsPage() {
            <div className="bg-card rounded-2xl p-6 shadow-lg border">
                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2"><Filter className="h-5 w-5 text-primary"/> Filter Discussions</h3>
                 <div className="space-y-2">
-                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active="true">
+                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Latest'} onClick={() => sortDiscussions('Latest')}>
                         <Clock className="mr-2 h-4 w-4"/> Latest
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Most Popular'} onClick={() => sortDiscussions('Most Popular')}>
                         <Flame className="mr-2 h-4 w-4"/> Most Popular
                     </Button>
-                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Trending'} onClick={() => sortDiscussions('Trending')}>
                         <LineChart className="mr-2 h-4 w-4"/> Trending
                     </Button>
-                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Unanswered'} onClick={() => sortDiscussions('Unanswered')}>
                         <HelpCircle className="mr-2 h-4 w-4"/> Unanswered
                     </Button>
                 </div>
