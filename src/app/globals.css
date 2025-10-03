@@ -107,58 +107,37 @@ h6 {
   }
 }
 
-.bg-grid {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        linear-gradient(hsla(var(--primary) / 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, hsla(var(--primary) / 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    z-index: -2;
+.svg-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.4;
 }
 
-.bg-blob {
-    position: fixed;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.15;
-    z-index: -1;
-    animation: float 25s infinite ease-in-out;
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
-
-.blob-1 {
-    background: hsl(var(--primary));
-    top: -200px;
-    right: -200px;
-    animation-delay: 0s;
+.out-top {
+    animation: rotate 20s linear infinite;
+    transform-origin: 13px 25px;
 }
-
-.blob-2 {
-    background: hsl(var(--accent));
-    bottom: -150px;
-    left: -150px;
-    width: 500px;
-    height: 500px;
-    animation-delay: -8s;
+.in-top {
+    animation: rotate 10s linear infinite;
+    transform-origin: 13px 25px;
 }
-
-.blob-3 {
-    background: hsl(var(--secondary));
-    top: 50%;
-    left: 10%;
-    width: 400px;
-    height: 400px;
-    animation-delay: -15s;
+.out-bottom {
+    animation: rotate 25s linear infinite;
+    transform-origin: 84px 93px;
 }
-
-@keyframes float {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    25% { transform: translate(30px, 40px) rotate(5deg); }
-    50% { transform: translate(-20px, 30px) rotate(-5deg); }
-    75% { transform: translate(15px, -20px) rotate(3deg); }
+.in-bottom {
+    animation: rotate 15s linear infinite;
+    transform-origin: 84px 93px;
 }

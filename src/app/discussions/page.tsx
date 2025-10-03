@@ -3,25 +3,28 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { PlusCircle, Search, Loader2 } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { PlusCircle, Search, Loader2, Filter, Clock, Fire, LineChart, HelpCircle, Book, User, Laptop, GraduationCap } from "lucide-react";
 import DiscussionCard from "@/components/discussion-card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useTranslation } from "@/hooks/use-translation";
-import { getDiscussions } from "@/lib/firestore-service";
+import { getDiscussions, createDiscussion } from "@/lib/firestore-service";
 import { type Discussion } from "@/lib/types";
 import { useState, useEffect } from "react";
+import { useAuth } from "@/contexts/auth-context";
+import { useToast } from "@/hooks/use-toast";
+import { useRouter } from "next/navigation";
+
 
 export default function DiscussionsPage() {
   const { t } = useTranslation();
+  const { user, isLoggedIn } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
   const [loading, setLoading] = useState(true);
+  const [newDiscussion, setNewDiscussion] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const fetchDiscussions = async () => {
@@ -38,61 +41,126 @@ export default function DiscussionsPage() {
     fetchDiscussions();
   }, []);
 
+  const handleCreateDiscussion = async () => {
+    if (!isLoggedIn || !user) {
+        toast({ title: "Please log in to start a discussion.", variant: "destructive" });
+        return;
+    }
+    if (newDiscussion.trim().length < 10) {
+        toast({ title: "Discussion message is too short.", variant: "destructive" });
+        return;
+    }
+
+    setIsSubmitting(true);
+    try {
+        const newDiscussionId = await createDiscussion({
+            // For simplicity, we'll use the first part of the message as the title
+            title: newDiscussion.slice(0, 50) + (newDiscussion.length > 50 ? '...' : ''),
+            category: 'General', // Default category
+            message: newDiscussion,
+            author: user,
+        });
+        toast({ title: "Success!", description: "Your discussion has been started." });
+        setNewDiscussion('');
+        // Re-fetch discussions to show the new one
+        const fetchedDiscussions = await getDiscussions();
+        setDiscussions(fetchedDiscussions);
+        
+    } catch (error) {
+        toast({ title: "Error", description: "Failed to start a new discussion. Please try again.", variant: "destructive" });
+    } finally {
+        setIsSubmitting(false);
+    }
+  };
+
+
   return (
     <div className="container mx-auto px-4 py-8">
-      <header className="text-center mb-12">
+      <section className="hero text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight text-primary mb-4">
           {t('discussions.title')}
         </h1>
         <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
           {t('discussions.description')}
         </p>
-      </header>
+      </section>
 
-      <div className="mb-8 flex flex-col md:flex-row gap-4 items-center">
-        <div className="relative w-full md:flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input placeholder={t('discussions.search_placeholder')} className="pl-12 rounded-full py-6" />
-        </div>
-        <div className="flex gap-4 w-full md:w-auto">
-           <Select>
-            <SelectTrigger className="w-full md:w-[180px] rounded-full py-6">
-              <SelectValue placeholder={t('discussions.filter_placeholder')} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">{t('discussions.category_all')}</SelectItem>
-              <SelectItem value="spm-prep">{t('discussions.category_spm_prep')}</SelectItem>
-              <SelectItem value="resource-sharing">{t('discussions.category_resource_sharing')}</SelectItem>
-              <SelectItem value="activities-events">{t('discussions.category_activities_events')}</SelectItem>
-              <SelectItem value="general">{t('discussions.category_general')}</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button asChild className="w-full md:w-auto rounded-full py-6">
-            <Link href="/discussions/new">
-              <PlusCircle className="mr-2 h-4 w-4" />
-              {t('discussions.new_discussion_button')}
-            </Link>
-          </Button>
-        </div>
-      </div>
-      
-      {loading ? (
-         <div className="flex justify-center items-center h-64">
-            <Loader2 className="h-8 w-8 animate-spin" />
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {discussions.map((discussion) => (
-            <DiscussionCard key={discussion.id} discussion={discussion} />
-            ))}
-            {discussions.length === 0 && (
-                <div className="text-center py-16 border-dashed border-2 rounded-lg col-span-full">
-                    <h2 className="text-xl font-semibold">{t('discussions.no_discussions_title')}</h2>
-                    <p className="text-muted-foreground mt-2">{t('discussions.no_discussions_description')}</p>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+         {/* Filters Sidebar */}
+        <aside className="col-span-1 md:sticky top-24 h-fit">
+           <div className="bg-card rounded-2xl p-6 shadow-lg border">
+                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2"><Filter className="h-5 w-5 text-primary"/> Filter Discussions</h3>
+                <div className="space-y-2">
+                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active="true">
+                        <Clock className="mr-2 h-4 w-4"/> Latest
+                    </Button>
+                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                        <Fire className="mr-2 h-4 w-4"/> Most Popular
+                    </Button>
+                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                        <LineChart className="mr-2 h-4 w-4"/> Trending
+                    </Button>
+                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                        <HelpCircle className="mr-2 h-4 w-4"/> Unanswered
+                    </Button>
+                </div>
+                 <h3 className="text-lg font-semibold my-4 flex items-center gap-2"><Search className="h-5 w-5 text-primary"/> Categories</h3>
+                 <div className="space-y-2">
+                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                        <Book className="mr-2 h-4 w-4"/> Study Tips
+                    </Button>
+                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                        <User className="mr-2 h-4 w-4"/> Teaching Methods
+                    </Button>
+                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                        <Laptop className="mr-2 h-4 w-4"/> Digital Tools
+                    </Button>
+                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                        <GraduationCap className="mr-2 h-4 w-4"/> Curriculum
+                    </Button>
+                </div>
+           </div>
+        </aside>
+
+        {/* Main Content */}
+        <div className="col-span-1 md:col-span-3">
+             {/* Create Discussion */}
+            <div className="bg-card rounded-2xl p-6 shadow-lg border mb-8">
+                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2"><PlusCircle className="h-5 w-5 text-primary"/> Start a Discussion</h3>
+                <Textarea 
+                    placeholder="What's on your mind?"
+                    className="min-h-[100px] mb-4"
+                    value={newDiscussion}
+                    onChange={(e) => setNewDiscussion(e.target.value)}
+                    disabled={isSubmitting}
+                />
+                 <div className="flex justify-end">
+                    <Button onClick={handleCreateDiscussion} disabled={isSubmitting}>
+                        {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin"/>}
+                        Post Discussion
+                    </Button>
+                 </div>
+            </div>
+
+            {loading ? (
+                <div className="flex justify-center items-center h-64">
+                    <Loader2 className="h-8 w-8 animate-spin" />
+                </div>
+            ) : (
+                <div className="space-y-6">
+                    {discussions.map((discussion) => (
+                        <DiscussionCard key={discussion.id} discussion={discussion} />
+                    ))}
+                    {discussions.length === 0 && (
+                        <div className="text-center py-16 border-dashed border-2 rounded-lg col-span-full">
+                            <h2 className="text-xl font-semibold">{t('discussions.no_discussions_title')}</h2>
+                            <p className="text-muted-foreground mt-2">{t('discussions.no_discussions_description')}</p>
+                        </div>
+                    )}
                 </div>
             )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
