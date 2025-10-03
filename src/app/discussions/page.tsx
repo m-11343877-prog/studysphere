@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { PlusCircle, Search, Loader2, Filter, Clock, Fire, LineChart, HelpCircle, Book, User, Laptop, GraduationCap } from "lucide-react";
+import { PlusCircle, Search, Loader2, Filter, Clock, Flame, LineChart, HelpCircle, Book, User, Laptop, GraduationCap } from "lucide-react";
 import DiscussionCard from "@/components/discussion-card";
 import { useTranslation } from "@/hooks/use-translation";
 import { getDiscussions, createDiscussion } from "@/lib/firestore-service";
@@ -95,7 +95,7 @@ export default function DiscussionsPage() {
                         <Clock className="mr-2 h-4 w-4"/> Latest
                     </Button>
                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
-                        <Fire className="mr-2 h-4 w-4"/> Most Popular
+                        <Flame className="mr-2 h-4 w-4"/> Most Popular
                     </Button>
                      <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
                         <LineChart className="mr-2 h-4 w-4"/> Trending
