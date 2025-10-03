@@ -61,7 +61,7 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
       await handleVoteAction({ discussionId: discussion.id, voteType: type });
     } catch (error) {
       // Revert optimistic update on error
-      setOptimisticVotes(discussion.votes);
+      setOptimisticVotes(discussion.votes || 0);
       setVoteType(null); // Reset vote state
       toast({ title: "Vote failed", description: "Could not register your vote.", variant: "destructive" });
     }
@@ -75,7 +75,12 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
                 <Button variant="ghost" size="icon" className={cn("rounded-full text-muted-foreground hover:bg-accent/10 hover:text-accent", voteType === 'up' && 'bg-accent/20 text-accent')} onClick={() => handleVote('upvote')}>
                     <ArrowUp className="h-5 w-5" />
                 </Button>
-                <span className="font-bold text-lg text-accent">
+                <span className={cn(
+                    "font-bold text-lg",
+                    optimisticVotes > 0 && "text-accent",
+                    optimisticVotes === 0 && "text-muted-foreground",
+                    optimisticVotes < 0 && "text-secondary"
+                )}>
                     {optimisticVotes}
                 </span>
                 <Button variant="ghost" size="icon" className={cn("rounded-full text-muted-foreground hover:bg-secondary/10 hover:text-secondary", voteType === 'down' && 'bg-secondary/20 text-secondary')} onClick={() => handleVote('downvote')}>
