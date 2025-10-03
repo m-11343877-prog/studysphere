@@ -51,6 +51,7 @@ export default function Header() {
     { href: "/", label: t('header.home') },
     { href: "/posts", label: "Wisdom" },
     { href: "/discussions", label: t('header.discussions') },
+    { href: "/dashboard", label: t('header.dashboard') },
     { href: "/leaderboard", label: t('header.leaderboard') },
     { href: "/people", label: t('header.people') },
     { href: "/about", label: t('header.about') },
@@ -134,7 +135,7 @@ export default function Header() {
                   <DropdownMenuItem asChild><Link href={`/profile/${user.id}`} className="flex items-center gap-2"><UserIcon className="h-4 w-4" />{t('header.user_menu.profile')}</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link href="/settings" className="flex items-center gap-2"><Settings className="h-4 w-4" />{t('header.user_menu.settings')}</Link></DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="flex items-center gap-2"><LogOut className="h-4 w-4" />{t('header.user_menu.logout')}</DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleLogout} className="flex items-center gap-2"><LogOut className="h-4 w-4" />{t('header.user_menu.logout')}</Link></DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
             </div>

@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Users, MessageSquare, BrainCircuit, Lightbulb, PlusCircle, Facebook, Twitter, Instagram, Linkedin, ChevronRight } from "lucide-react";
+import { Search, Users, MessageSquare, BrainCircuit, Lightbulb, PlusCircle, Facebook, Twitter, Instagram, Linkedin, ChevronRight, LayoutGrid } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import Link from "next/link";
 import {
@@ -20,10 +20,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import Logo from '@/components/layout/logo';
+import DashboardPage from "./dashboard/page";
 
 export default function Home() {
   const { t } = useTranslation();
-  const [filter, setFilter] = useState<'community' | 'discussions' | 'wisdom'>('community');
+  const [filter, setFilter] = useState<'community' | 'discussions' | 'dashboard'>('community');
   const [posts, setPosts] = useState<Post[]>([]);
   const [users, setUsers] = useState<User[]>([]);
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
@@ -44,7 +45,7 @@ export default function Home() {
             setDiscussions(fetchedDiscussions.slice(0, 2));
 
         } catch (error) {
-             console.error("Failed to fetch page data:", error);
+            console.error("Failed to fetch page data:", error);
         } finally {
             setLoading(false);
         }
@@ -92,98 +93,104 @@ export default function Home() {
                     Discussions
                 </button>
                  <button 
-                    className={`tab px-8 py-3.5 font-semibold rounded-full transition-all text-base ${filter === 'wisdom' ? 'bg-gradient-to-r from-primary to-accent text-white shadow-lg' : 'text-muted-foreground bg-card'}`}
-                    onClick={() => setFilter('wisdom')}
+                    className={`tab px-8 py-3.5 font-semibold rounded-full transition-all text-base ${filter === 'dashboard' ? 'bg-gradient-to-r from-primary to-accent text-white shadow-lg' : 'text-muted-foreground bg-card'}`}
+                    onClick={() => setFilter('dashboard')}
                 >
-                    Collective Wisdom
+                    Dashboard
                 </button>
             </div>
         </section>
 
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Community Members Card */}
-            <Card className="col-span-1">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-2xl"><Users className="text-primary"/>Community Members</CardTitle>
-                <CardDescription>Find and connect with other students and teachers.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-16 w-full"/>) :
-                  users.map(user => (
-                    <div key={user.id} className="user-item flex items-center gap-4 p-3 rounded-lg transition-colors hover:bg-muted">
-                        <Avatar className="user-avatar h-12 w-12 border-2 border-primary/50">
-                            <AvatarImage src={user.avatarUrl} alt={user.displayName} />
-                            <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <div className="user-info">
-                            <h4 className="font-semibold">{user.displayName}</h4>
-                            <p className="text-sm text-muted-foreground">{user.email}</p>
-                        </div>
-                        <Button variant="outline" size="sm" className="btn btn-outline ml-auto rounded-full" asChild>
-                          <Link href={`/profile/${user.id}`}>View</Link>
-                        </Button>
-                    </div>
-                  ))
-                }
-                 <div className="text-center pt-4">
-                    <Button asChild>
-                        <Link href="/people">View All Members</Link>
-                    </Button>
-                </div>
-              </CardContent>
-            </Card>
+        {filter !== 'dashboard' ? (
+          <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* Community Members Card */}
+              <Card className="col-span-1">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-2xl"><Users className="text-primary"/>Community Members</CardTitle>
+                  <CardDescription>Find and connect with other students and teachers.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                  {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-16 w-full"/>) :
+                    users.map(user => (
+                      <div key={user.id} className="user-item flex items-center gap-4 p-3 rounded-lg transition-colors hover:bg-muted">
+                          <Avatar className="user-avatar h-12 w-12 border-2 border-primary/50">
+                              <AvatarImage src={user.avatarUrl} alt={user.displayName} />
+                              <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
+                          </Avatar>
+                          <div className="user-info">
+                              <h4 className="font-semibold">{user.displayName}</h4>
+                              <p className="text-sm text-muted-foreground">{user.email}</p>
+                          </div>
+                          <Button variant="outline" size="sm" className="btn btn-outline ml-auto rounded-full" asChild>
+                            <Link href={`/profile/${user.id}`}>View</Link>
+                          </Button>
+                      </div>
+                    ))
+                  }
+                   <div className="text-center pt-4">
+                      <Button asChild>
+                          <Link href="/people">View All Members</Link>
+                      </Button>
+                  </div>
+                </CardContent>
+              </Card>
 
-            {/* Discussions Card */}
-            <Card className="col-span-1">
-               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-2xl"><MessageSquare className="text-primary"/>Community Discussions</CardTitle>
-                <CardDescription>Ask questions and share your thoughts.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {loading ? Array.from({length: 2}).map((_, i) => <Skeleton key={i} className="h-24 w-full"/>) :
-                  discussions.map(discussion => (
-                    <div key={discussion.id} className="discussion-item p-4 rounded-lg border transition-colors hover:border-primary/50">
-                        <h4 className="discussion-title font-semibold line-clamp-1">{discussion.title}</h4>
-                        <p className="discussion-meta text-sm text-muted-foreground">by {discussion.author.name}</p>
-                        <div className="discussion-stats flex gap-4 text-xs mt-2 text-muted-foreground">
-                            <span>{discussion.messageCount} replies</span>
-                            <span>{discussion.lastActivity as string}</span>
-                        </div>
-                    </div>
-                  ))
-                }
-                 <div className="text-center pt-4">
-                    <Button asChild>
-                        <Link href="/discussions/new"><PlusCircle className="mr-2 h-4 w-4" /> New Discussion</Link>
-                    </Button>
-                </div>
-              </CardContent>
-            </Card>
+              {/* Discussions Card */}
+              <Card className="col-span-1">
+                 <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-2xl"><MessageSquare className="text-primary"/>Community Discussions</CardTitle>
+                  <CardDescription>Ask questions and share your thoughts.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {loading ? Array.from({length: 2}).map((_, i) => <Skeleton key={i} className="h-24 w-full"/>) :
+                    discussions.map(discussion => (
+                      <div key={discussion.id} className="discussion-item p-4 rounded-lg border transition-colors hover:border-primary/50">
+                          <h4 className="discussion-title font-semibold line-clamp-1">{discussion.title}</h4>
+                          <p className="discussion-meta text-sm text-muted-foreground">by {discussion.author.name}</p>
+                          <div className="discussion-stats flex gap-4 text-xs mt-2 text-muted-foreground">
+                              <span>{discussion.messageCount} replies</span>
+                              <span>{discussion.lastActivity as string}</span>
+                          </div>
+                      </div>
+                    ))
+                  }
+                   <div className="text-center pt-4">
+                      <Button asChild>
+                          <Link href="/discussions/new"><PlusCircle className="mr-2 h-4 w-4" /> New Discussion</Link>
+                      </Button>
+                  </div>
+                </CardContent>
+              </Card>
 
-            {/* Collective Wisdom Card */}
-            <Card className="col-span-1">
-               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-2xl"><BrainCircuit className="text-primary"/>Collective Wisdom</CardTitle>
-                <CardDescription>Innovative methods and shared knowledge.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                 <div className="wisdom-categories flex flex-wrap gap-2">
-                    <Badge variant="outline" className="category">Teaching Methods</Badge>
-                    <Badge variant="outline" className="category">Study Techniques</Badge>
-                    <Badge variant="outline" className="category">Digital Tools</Badge>
-                    <Badge variant="outline" className="category">Assessment</Badge>
-                </div>
-                <div className="share-box p-4 rounded-lg bg-muted/50 border border-primary/20 text-center">
-                    <Lightbulb className="mx-auto h-8 w-8 text-primary mb-2"/>
-                    <h4 className="font-semibold mb-1">Share Your Idea</h4>
-                    <p className="text-sm text-muted-foreground mb-4">Contribute to the community.</p>
-                    <Button size="sm" asChild>
-                        <Link href="/share">Share Your Wisdom</Link>
-                    </Button>
-                </div>
-              </CardContent>
-            </Card>
-        </section>
+              {/* Collective Wisdom Card */}
+              <Card className="col-span-1">
+                 <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-2xl"><BrainCircuit className="text-primary"/>Collective Wisdom</CardTitle>
+                  <CardDescription>Innovative methods and shared knowledge.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                   <div className="wisdom-categories flex flex-wrap gap-2">
+                      <Badge variant="outline" className="category">Teaching Methods</Badge>
+                      <Badge variant="outline" className="category">Study Techniques</Badge>
+                      <Badge variant="outline" className="category">Digital Tools</Badge>
+                      <Badge variant="outline" className="category">Assessment</Badge>
+                  </div>
+                  <div className="share-box p-4 rounded-lg bg-muted/50 border border-primary/20 text-center">
+                      <Lightbulb className="mx-auto h-8 w-8 text-primary mb-2"/>
+                      <h4 className="font-semibold mb-1">Share Your Idea</h4>
+                      <p className="text-sm text-muted-foreground mb-4">Contribute to the community.</p>
+                      <Button size="sm" asChild>
+                          <Link href="/share">Share Your Wisdom</Link>
+                      </Button>
+                  </div>
+                </CardContent>
+              </Card>
+          </section>
+        ) : (
+          <section>
+              <DashboardPage />
+          </section>
+        )}
         
       </main>
       <footer className="bg-card border-t mt-20">
