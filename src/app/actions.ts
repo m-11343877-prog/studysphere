@@ -4,7 +4,6 @@
 import { z } from 'zod';
 import { createPost, getUser, createDiscussion, addReplyToDiscussion } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
-import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 
 const postSchema = z.object({
@@ -42,7 +41,12 @@ export async function submitPost(values: z.infer<typeof postSchema>) {
 
   const newPostId = await createPost(newPostData);
   
-  redirect(`/posts/${newPostId}`);
+  // Revalidate the posts page to show the new post
+  revalidatePath('/posts');
+  revalidatePath('/');
+  
+  // Return the new post ID instead of redirecting
+  return { newPostId };
 }
 
 

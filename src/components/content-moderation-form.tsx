@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Loader2, Sparkles, AlertTriangle } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -47,6 +48,7 @@ const formSchema = z.object({
 export default function ContentModerationForm() {
   const { t } = useTranslation();
   const { user } = useAuth();
+  const router = useRouter();
   const [moderationResult, setModerationResult] =
     useState<ModerateContentOutput | null>(null);
   const [isChecking, setIsChecking] = useState(false);
@@ -105,8 +107,15 @@ export default function ContentModerationForm() {
     
     setIsSubmitting(true);
     try {
-      await submitPost({ ...values, authorId: user.id });
-      // The redirect is handled inside the server action
+      const result = await submitPost({ ...values, authorId: user.id });
+      toast({
+        title: t('share_form.toast.success.title'),
+        description: t('share_form.toast.success.description'),
+      });
+      form.reset();
+      setModerationResult(null);
+      // Optional: redirect after a delay or provide a link
+      // setTimeout(() => router.push(`/posts/${result.newPostId}`), 2000);
     } catch (error) {
        toast({
         title: t('share_form.toast.submit_error.title'),
@@ -148,7 +157,7 @@ export default function ContentModerationForm() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>{t('share_form.subject_label')}</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder={t('share_form.subject_placeholder')} />
@@ -172,7 +181,7 @@ export default function ContentModerationForm() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>{t('share_form.grade_label')}</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder={t('share_form.grade_placeholder')} />
@@ -196,7 +205,7 @@ export default function ContentModerationForm() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>{t('share_form.type_label')}</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder={t('share_form.type_placeholder')} />
