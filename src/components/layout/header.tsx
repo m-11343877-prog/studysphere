@@ -50,7 +50,6 @@ export default function Header() {
     { href: "/", label: t('header.home') },
     { href: "/posts", label: "Wisdom" },
     { href: "/discussions", label: t('header.discussions') },
-    { href: "/dashboard", label: t('header.dashboard') },
     { href: "/leaderboard", label: t('header.leaderboard') },
     { href: "/people", label: t('header.people') },
     { href: "/about", label: t('header.about') },
