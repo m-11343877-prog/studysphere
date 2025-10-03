@@ -180,7 +180,7 @@ export default function Home() {
                       <h4 className="font-semibold mb-1">Share Your Idea</h4>
                       <p className="text-sm text-muted-foreground mb-4">Contribute to the community.</p>
                       <Button size="sm" asChild>
-                          <Link href="/share">Share Your Wisdom</Link>
+                          <Link href="/posts">Share Your Wisdom</Link>
                       </Button>
                   </div>
                 </CardContent>

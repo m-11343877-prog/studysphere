@@ -97,7 +97,7 @@ export default function Header() {
                     {link.label}
                 </Link>
             ))}
-            <Link href="/share" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
+            <Link href="/posts" className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary">
               <PlusCircle className="h-5 w-5" />
               {t('header.share')}
             </Link>
@@ -121,7 +121,7 @@ export default function Header() {
 
       <div className="ml-auto flex items-center gap-4">
         <Button variant="outline" size="sm" asChild>
-            <Link href="/share">
+            <Link href="/posts">
                 <PlusCircle className="mr-2 h-4 w-4" />
                 {t('header.share')}
             </Link>

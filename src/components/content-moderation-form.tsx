@@ -45,7 +45,11 @@ const formSchema = z.object({
   content: z.string().min(50, "Content must be at least 50 characters."),
 });
 
-export default function ContentModerationForm() {
+type ContentModerationFormProps = {
+  onPostCreated?: () => void;
+};
+
+export default function ContentModerationForm({ onPostCreated }: ContentModerationFormProps) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const router = useRouter();
@@ -99,15 +103,18 @@ export default function ContentModerationForm() {
     
     setIsSubmitting(true);
     try {
-      const result = await submitPost({ ...values, authorId: user.id });
+      const { newPostId } = await submitPost({ ...values, authorId: user.id });
       toast({
         title: t('share_form.toast.success.title'),
         description: t('share_form.toast.success.description'),
       });
       form.reset();
       setModerationResult(null);
-      // Optional: redirect after a delay or provide a link
-      // setTimeout(() => router.push(`/posts/${result.newPostId}`), 2000);
+      if (onPostCreated) {
+        onPostCreated();
+      }
+      // Optional: redirect to the new post after a delay
+      // setTimeout(() => router.push(`/posts/${newPostId}`), 1000);
     } catch (error) {
        toast({
         title: t('share_form.toast.submit_error.title'),

@@ -26,7 +26,7 @@ const AppSidebar = () => {
         { href: "/leaderboard", label: t('header.leaderboard'), icon: Trophy },
         { href: "/people", label: t('header.people'), icon: Users },
         { href: "/about", label: t('header.about'), icon: Info },
-        { href: "/share", label: t('header.share'), icon: PlusCircle },
+        { href: "/posts", label: t('header.share'), icon: PlusCircle },
     ];
     
     const bottomMenuItems = [
