@@ -96,14 +96,6 @@ export default function ContentModerationForm() {
         toast({ title: "You must be logged in to post.", variant: "destructive" });
         return;
     }
-    if (!moderationResult) {
-      toast({
-        title: t('share_form.toast.not_checked.title'),
-        description: t('share_form.toast.not_checked.description'),
-        variant: "destructive",
-      });
-      return;
-    }
     
     setIsSubmitting(true);
     try {
@@ -271,7 +263,7 @@ export default function ContentModerationForm() {
                 </Button>
                 <Button
                   type="submit"
-                  disabled={isSubmitting || !moderationResult}
+                  disabled={isSubmitting}
                   className="w-full sm:w-auto"
                 >
                   {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
