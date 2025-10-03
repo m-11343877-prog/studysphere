@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { createPost, getUser, createDiscussion, addReplyToDiscussion } from '@/lib/firestore-service';
+import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
@@ -104,4 +104,20 @@ export async function createReplyAction(values: z.infer<typeof replySchema>) {
     
     // Revalidate the discussion page to show the new reply
     revalidatePath(`/discussions/${values.discussionId}`);
+}
+
+const voteSchema = z.object({
+    discussionId: z.string(),
+    voteType: z.enum(['upvote', 'downvote']),
+});
+
+export async function handleVoteAction(values: z.infer<typeof voteSchema>) {
+    const validation = voteSchema.safeParse(values);
+    if (!validation.success) {
+        throw new Error('Invalid input.');
+    }
+
+    await updateDiscussionVote(values.discussionId, values.voteType);
+
+    revalidatePath('/discussions');
 }

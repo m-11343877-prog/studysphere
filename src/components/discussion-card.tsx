@@ -3,11 +3,15 @@
 
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { type Discussion } from "@/lib/types";
 import { MessageSquare, Eye, ArrowUp, ArrowDown } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { Button } from "./ui/button";
+import { handleVoteAction } from "@/app/actions";
+import { useState } from "react";
+import { useAuth } from "@/contexts/auth-context";
+import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 interface DiscussionCardProps {
   discussion: Discussion;
@@ -15,17 +19,66 @@ interface DiscussionCardProps {
 
 export default function DiscussionCard({ discussion }: DiscussionCardProps) {
   const { t } = useTranslation();
+  const { isLoggedIn } = useAuth();
+  const { toast } = useToast();
+  const [optimisticVotes, setOptimisticVotes] = useState(discussion.votes);
+  const [voteType, setVoteType] = useState<'up' | 'down' | null>(null);
+
+  const handleVote = async (type: 'upvote' | 'downvote') => {
+    if (!isLoggedIn) {
+      toast({ title: "Please log in to vote.", variant: "destructive" });
+      return;
+    }
+
+    let newOptimisticVotes = optimisticVotes;
+    if (type === 'upvote') {
+        if (voteType === 'up') { // Cancel upvote
+            newOptimisticVotes -= 1;
+            setVoteType(null);
+        } else if (voteType === 'down') { // Change from downvote to upvote
+            newOptimisticVotes += 2;
+            setVoteType('up');
+        } else { // New upvote
+            newOptimisticVotes += 1;
+            setVoteType('up');
+        }
+    } else { // downvote
+        if (voteType === 'down') { // Cancel downvote
+            newOptimisticVotes += 1;
+            setVoteType(null);
+        } else if (voteType === 'up') { // Change from upvote to downvote
+            newOptimisticVotes -= 2;
+            setVoteType('down');
+        } else { // New downvote
+            newOptimisticVotes -= 1;
+            setVoteType('down');
+        }
+    }
+    
+    setOptimisticVotes(newOptimisticVotes);
+
+    try {
+      await handleVoteAction({ discussionId: discussion.id, voteType: type });
+    } catch (error) {
+      // Revert optimistic update on error
+      setOptimisticVotes(discussion.votes);
+      setVoteType(null); // Reset vote state
+      toast({ title: "Vote failed", description: "Could not register your vote.", variant: "destructive" });
+    }
+  };
+
+
   return (
     <div className="bg-card rounded-2xl p-6 shadow-lg border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 group">
         <div className="flex gap-4">
             <div className="flex flex-col items-center gap-1">
-                <Button variant="ghost" size="icon" className="rounded-full text-muted-foreground hover:bg-accent/10 hover:text-accent">
+                <Button variant="ghost" size="icon" className={cn("rounded-full text-muted-foreground hover:bg-accent/10 hover:text-accent", voteType === 'up' && 'bg-accent/20 text-accent')} onClick={() => handleVote('upvote')}>
                     <ArrowUp className="h-5 w-5" />
                 </Button>
                 <span className="font-bold text-lg text-accent">
-                    {discussion.messageCount * 3}
+                    {optimisticVotes}
                 </span>
-                <Button variant="ghost" size="icon" className="rounded-full text-muted-foreground hover:bg-secondary/10 hover:text-secondary">
+                <Button variant="ghost" size="icon" className={cn("rounded-full text-muted-foreground hover:bg-secondary/10 hover:text-secondary", voteType === 'down' && 'bg-secondary/20 text-secondary')} onClick={() => handleVote('downvote')}>
                     <ArrowDown className="h-5 w-5" />
                 </Button>
             </div>

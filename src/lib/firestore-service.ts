@@ -146,6 +146,7 @@ export async function createDiscussion(data: { title: string; category: string; 
         createdAt: serverTimestamp(),
         lastActivity: serverTimestamp(),
         messageCount: 1,
+        votes: 0,
     });
 
     // 2. Create the first message in the messages subcollection
@@ -192,4 +193,13 @@ export async function addReplyToDiscussion(data: { discussionId: string; text: s
     });
 
     await batch.commit();
+}
+
+
+export async function updateDiscussionVote(discussionId: string, voteType: 'upvote' | 'downvote') {
+    const discussionRef = doc(db, 'discussions', discussionId);
+    const amount = voteType === 'upvote' ? 1 : -1;
+    await updateDoc(discussionRef, {
+        votes: increment(amount)
+    });
 }

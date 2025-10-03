@@ -51,6 +51,7 @@ export type Discussion = {
   createdAt: string | Timestamp;
   lastActivity: string | Timestamp;
   messageCount: number;
+  votes: number;
   messages: DiscussionMessage[]; // This will be a subcollection
   category: string;
 };
