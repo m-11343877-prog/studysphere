@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { type Discussion } from "@/lib/types";
-import { MessageSquare, Eye, ArrowUp, ArrowDown } from "lucide-react";
+import { MessageSquare, ArrowUp, ArrowDown } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { Button } from "./ui/button";
 import { handleVoteAction } from "@/app/actions";
@@ -114,10 +114,6 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
                         <div className="flex items-center gap-1.5">
                             <MessageSquare className="h-4 w-4" />
                             <span>{discussion.messageCount}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                            <Eye className="h-4 w-4" />
-                            <span>{discussion.messageCount * 13}</span>
                         </div>
                     </div>
                 </div>
