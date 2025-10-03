@@ -21,7 +21,7 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
   const { t } = useTranslation();
   const { isLoggedIn } = useAuth();
   const { toast } = useToast();
-  const [optimisticVotes, setOptimisticVotes] = useState(discussion.votes);
+  const [optimisticVotes, setOptimisticVotes] = useState(discussion.votes || 0);
   const [voteType, setVoteType] = useState<'up' | 'down' | null>(null);
 
   const handleVote = async (type: 'upvote' | 'downvote') => {
