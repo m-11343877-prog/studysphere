@@ -11,7 +11,6 @@ import {
   LogOut,
   Moon,
   Sun,
-  GraduationCap
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
