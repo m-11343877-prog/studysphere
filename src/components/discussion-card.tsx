@@ -36,7 +36,7 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
                     </h3>
                 </Link>
                 <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
-                    {discussion.messages[0]?.text || ''}
+                    {discussion.messages && discussion.messages[0]?.text || ''}
                 </p>
 
                 <div className="flex items-center justify-between mt-4">
