@@ -17,64 +17,64 @@ h6 {
 
 @layer base {
   :root {
-    --background: 222 83% 98%; /* #E8EAF6 */
-    --foreground: 224 23% 18%; /* #2d3748 */
+    --background: 27 80% 98%; /* #FDF8F5 */
+    --foreground: 215 14% 21%; /* #2D3748 */
 
     --card: 0 0% 100%;
-    --card-foreground: 224 23% 18%;
+    --card-foreground: 215 14% 21%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 23% 18%;
+    --popover-foreground: 215 14% 21%;
 
-    --primary: 233 47% 49%; /* #3F51B5 */
+    --primary: 335 94% 57%; /* #F92A83 */
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 233 47% 69%;
-    --secondary-foreground: 224 23% 18%;
+    --secondary: 354 75% 77%; /* #ED7B84 */
+    --secondary-foreground: 215 14% 21%;
 
-    --muted: 222 83% 90%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 27 56% 92%; /* #F5DBCB */
+    --muted-foreground: 216 15% 52%; /* #718096 */
 
-    --accent: 45 100% 51%; /* #FFC107 */
-    --accent-foreground: 224 23% 18%;
+    --accent: 121 39% 62%; /* #7EB77F */
+    --accent-foreground: 215 14% 21%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 222 83% 90%;
-    --input: 222 83% 90%;
-    --ring: 233 47% 49%;
+    --border: 24 43% 94%; /* #F0E6E1 */
+    --input: 24 43% 94%;
+    --ring: 335 94% 57%;
     --radius: 0.5rem; 
   }
 
   .dark {
-    --background: 233 30% 15%;
-    --foreground: 222 83% 98%;
+    --background: 19 19% 14%; /* #2A1F1A */
+    --foreground: 27 80% 98%;
 
-    --card: 233 30% 20%;
-    --card-foreground: 222 83% 98%;
+    --card: 19 16% 20%; /* #3A2D27 */
+    --card-foreground: 27 80% 98%;
 
-    --popover: 233 30% 20%;
-    --popover-foreground: 222 83% 98%;
+    --popover: 19 16% 20%;
+    --popover-foreground: 27 80% 98%;
 
-    --primary: 233 47% 59%;
+    --primary: 335 90% 67%; /* #FA5597 */
     --primary-foreground: 0 0% 0%;
 
-    --secondary: 233 47% 49%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 354 70% 80%; /* #F19299 */
+    --secondary-foreground: 0 0% 0%;
 
-    --muted: 233 30% 25%;
+    --muted: 19 15% 25%;
     --muted-foreground: 215 20.2% 65.1%;
 
-    --accent: 45 100% 61%;
-    --accent-foreground: 224 23% 18%;
+    --accent: 121 35% 72%; /* #95C796 */
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 233 30% 30%;
-    --input: 233 30% 30%;
-    --ring: 233 47% 59%;
+    --border: 20 12% 31%; /* #55473F */
+    --input: 20 12% 31%;
+    --ring: 335 90% 67%;
   }
 }
 
