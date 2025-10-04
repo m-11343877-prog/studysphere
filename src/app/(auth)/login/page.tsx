@@ -1,38 +1,16 @@
 // src/app/(auth)/login/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/auth-context";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
-import { Loader2 } from "lucide-react";
-import Link from "next/link";
-import { useTranslation } from "@/hooks/use-translation";
 
 export default function LoginPage() {
-    const [activeTab, setActiveTab] = useState('student');
+    const [activeTab, setActiveTab] = useState('signup');
     const { login, signup } = useAuth();
     const router = useRouter();
     const { toast } = useToast();
-    const { t } = useTranslation();
 
     // Login State
     const [loginEmail, setLoginEmail] = useState('');
@@ -40,12 +18,43 @@ export default function LoginPage() {
     const [isLoginLoading, setIsLoginLoading] = useState(false);
 
     // Signup State
-    const [signupName, setSignupName] = useState('');
+    const [signupFullName, setSignupFullName] = useState('');
     const [signupEmail, setSignupEmail] = useState('');
     const [signupSchool, setSignupSchool] = useState('');
+    const [signupOtherSchool, setSignupOtherSchool] = useState('');
     const [signupPassword, setSignupPassword] = useState('');
     const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
     const [isSignupLoading, setIsSignupLoading] = useState(false);
+    
+    // Profile Preview State
+    const [avatarPreview, setAvatarPreview] = useState('?');
+    const [namePreview, setNamePreview] = useState('Your Name');
+    const [schoolPreview, setSchoolPreview] = useState('Your School');
+
+    useEffect(() => {
+        if (signupFullName) {
+            const names = signupFullName.split(' ');
+            let initials = '';
+            if (names.length > 0) {
+                initials += names[0].charAt(0).toUpperCase();
+            }
+            if (names.length > 1) {
+                initials += names[names.length - 1].charAt(0).toUpperCase();
+            }
+            setAvatarPreview(initials || '?');
+        } else {
+            setAvatarPreview('?');
+        }
+        setNamePreview(signupFullName || 'Your Name');
+    }, [signupFullName]);
+
+    useEffect(() => {
+        if (signupSchool === 'Other') {
+            setSchoolPreview(signupOtherSchool || 'Your School');
+        } else {
+            setSchoolPreview(signupSchool || 'Your School');
+        }
+    }, [signupSchool, signupOtherSchool]);
 
 
     const handleLogin = async (e: React.FormEvent) => {
@@ -68,13 +77,19 @@ export default function LoginPage() {
             return;
         }
 
+        const finalSchoolName = signupSchool === 'Other' ? signupOtherSchool : signupSchool;
+        if (!finalSchoolName) {
+            toast({ title: "Signup Failed", description: "Please select or enter your school name.", variant: "destructive" });
+            return;
+        }
+
         setIsSignupLoading(true);
 
         const isTeacher = !signupEmail.endsWith('@moe-dl.edu.my');
         
         const { success, error } = await signup(signupEmail, signupPassword, { 
-            name: signupName, 
-            school: signupSchool,
+            name: signupFullName, 
+            school: finalSchoolName,
             role: isTeacher ? 'teacher' : 'student' 
         });
 
@@ -87,93 +102,157 @@ export default function LoginPage() {
         setIsSignupLoading(false);
     };
 
-
     return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
-      <div className="w-full max-w-md">
-        <Tabs defaultValue="login" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="login">{t('login.login_button')}</TabsTrigger>
-            <TabsTrigger value="signup">{t('login.signup_link')}</TabsTrigger>
-          </TabsList>
-          
-          {/* Login Tab */}
-          <TabsContent value="login">
-            <Card>
-              <CardHeader>
-                <CardTitle>{t('login.title')}</CardTitle>
-                <CardDescription>{t('login.description')}</CardDescription>
-              </CardHeader>
-              <form onSubmit={handleLogin}>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="login-email">{t('login.email_label')}</Label>
-                    <Input id="login-email" type="email" placeholder="m@example.com" required value={loginEmail} onChange={e => setLoginEmail(e.target.value)} />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex items-center">
-                        <Label htmlFor="login-password">{t('login.password_label')}</Label>
-                        <Link href="#" className="ml-auto inline-block text-sm underline">
-                         {t('login.forgot_password')}
-                        </Link>
+        <div className="flex min-h-screen items-center justify-center body-bg p-5">
+            <div className="container">
+                {/* Welcome Section */}
+                <div className="welcome-section">
+                     <div className="floating-icon icon-1">
+                        <i className="fas fa-book"></i>
                     </div>
-                    <Input id="login-password" type="password" required value={loginPassword} onChange={e => setLoginPassword(e.target.value)} />
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button type="submit" className="w-full" disabled={isLoginLoading}>
-                     {isLoginLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                     {t('login.login_button')}
-                  </Button>
-                </CardFooter>
-              </form>
-            </Card>
-          </TabsContent>
-          
-          {/* Signup Tab */}
-          <TabsContent value="signup">
-            <Card>
-              <CardHeader>
-                <CardTitle>{t('signup.title')}</CardTitle>
-                 <CardDescription>
-                    {t('signup.description')}
-                 </CardDescription>
-              </CardHeader>
-              <form onSubmit={handleSignup}>
-                <CardContent className="space-y-4">
-                    <div className="space-y-2">
-                        <Label htmlFor="signup-name">{t('signup.full_name_label')}</Label>
-                        <Input id="signup-name" placeholder="Abu bin Ahmad" required value={signupName} onChange={e => setSignupName(e.target.value)} />
+                    <div className="floating-icon icon-2">
+                        <i className="fas fa-graduation-cap"></i>
                     </div>
-                   <div className="space-y-2">
-                        <Label htmlFor="signup-email">{t('signup.teacher.email_label')}</Label>
-                        <Input id="signup-email" type="email" placeholder="email@example.com" required value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
-                        <p className="text-xs text-muted-foreground">{t('signup.student.email_description')}</p>
+                    <div className="floating-icon icon-3">
+                        <i className="fas fa-laptop-code"></i>
                     </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="signup-school">School Name</Label>
-                        <Input id="signup-school" placeholder="e.g. SMK Cyberjaya" required value={signupSchool} onChange={e => setSignupSchool(e.target.value)} />
+
+                    <div className="logo">
+                        <i className="fas fa-graduation-cap floating"></i>
+                        <h1>StudySphere</h1>
                     </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="signup-password">{t('signup.password_label')}</Label>
-                    <Input id="signup-password" type="password" required value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="signup-confirm-password">Confirm Password</Label>
-                    <Input id="signup-confirm-password" type="password" required value={signupConfirmPassword} onChange={e => setSignupConfirmPassword(e.target.value)} />
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button type="submit" className="w-full" disabled={isSignupLoading}>
-                    {isSignupLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    {t('signup.teacher.create_account_button')}
-                  </Button>
-                </CardFooter>
-              </form>
-            </Card>
-          </TabsContent>
-        </Tabs>
-      </div>
-    </div>
+                    
+                    <div className="welcome-content">
+                        <h2>Join Our Community</h2>
+                        <p>Connect with educators and learners across Malaysia to share knowledge and grow together.</p>
+                        
+                        <ul className="features">
+                            <li><i className="fas fa-check-circle"></i> Permanent profile with your name and school</li>
+                            <li><i className="fas fa-check-circle"></i> Access to exclusive teaching resources</li>
+                            <li><i className="fas fa-check-circle"></i> Connect with educators nationwide</li>
+                            <li><i className="fas fa-check-circle"></i> Share and discover best practices</li>
+                        </ul>
+                    </div>
+                </div>
+
+                {/* Form Section */}
+                <div className="form-section">
+                    <div className="form-container">
+                        <div className="tabs">
+                            <div className={`tab ${activeTab === 'login' ? 'active' : ''}`} onClick={() => setActiveTab('login')}>Sign In</div>
+                            <div className={`tab ${activeTab === 'signup' ? 'active' : ''}`} onClick={() => setActiveTab('signup')}>Sign Up</div>
+                        </div>
+                        
+                        {/* Login Form */}
+                        <form className={`form ${activeTab === 'login' ? 'active' : ''}`} id="login" onSubmit={handleLogin}>
+                            <h2 className="form-title">Welcome Back</h2>
+                            <p className="form-subtitle">Sign in to your account to continue your learning journey</p>
+                            <div className="input-group">
+                                <i className="fas fa-envelope"></i>
+                                <input type="email" placeholder="Email Address" required value={loginEmail} onChange={e => setLoginEmail(e.target.value)} />
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-lock"></i>
+                                <input type="password" placeholder="Password" required value={loginPassword} onChange={e => setLoginPassword(e.target.value)} />
+                            </div>
+                            
+                            <div className="options">
+                                <label className="remember">
+                                    <input type="checkbox" /> Remember me
+                                </label>
+                                <a href="#" className="forgot">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" className="btn btn-primary" disabled={isLoginLoading}>
+                                {isLoginLoading ? <i className="fas fa-spinner fa-spin"></i> : <i className="fas fa-sign-in-alt"></i>}
+                                {isLoginLoading ? 'Signing In...' : 'Sign In'}
+                            </button>
+                            
+                            <div className="divider">or continue with</div>
+                            
+                            <button type="button" className="btn btn-google">
+                                <i className="fab fa-google"></i> Google
+                            </button>
+                        </form>
+                        
+                        {/* Signup Form */}
+                        <form className={`form ${activeTab === 'signup' ? 'active' : ''}`} id="signup" onSubmit={handleSignup}>
+                            <h2 className="form-title">Create Account</h2>
+                            <p className="form-subtitle">Join thousands of educators across Malaysia</p>
+                            <div className="permanent-notice">
+                                <i className="fas fa-info-circle"></i>
+                                Your full name and school will be permanent and cannot be changed later
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-user"></i>
+                                <input type="text" id="fullName" placeholder="Full Name (Permanent)" required value={signupFullName} onChange={e => setSignupFullName(e.target.value)} />
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-school"></i>
+                                <select id="schoolName" required value={signupSchool} onChange={e => setSignupSchool(e.target.value)}>
+                                    <option value="" disabled>Select Your School</option>
+                                    <option value="SMK Sultan Abdul Samad">SMK Sultan Abdul Samad</option>
+                                    <option value="SMK Puteri Wilayah">SMK Puteri Wilayah</option>
+                                    <option value="SMK Aminuddin Baki">SMK Aminuddin Baki</option>
+                                    <option value="SMK Seri Bintang Utara">SMK Seri Bintang Utara</option>
+                                    <option value="SMK Bandar Utama Damansara">SMK Bandar Utama Damansara</option>
+                                    <option value="SMK Seksyen 9 Shah Alam">SMK Seksyen 9 Shah Alam</option>
+                                    <option value="SMK Convent Bukit Nanas">SMK Convent Bukit Nanas</option>
+                                    <option value="Other">Other (Please specify)</option>
+                                </select>
+                            </div>
+                            
+                            {signupSchool === 'Other' && (
+                                <div className="input-group" id="otherSchoolContainer">
+                                    <i className="fas fa-pen"></i>
+                                    <input type="text" id="otherSchool" placeholder="Enter your school name" value={signupOtherSchool} onChange={e => setSignupOtherSchool(e.target.value)} />
+                                </div>
+                            )}
+                            
+                            <div className="input-group">
+                                <i className="fas fa-envelope"></i>
+                                <input type="email" placeholder="Email Address" required value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-lock"></i>
+                                <input type="password" placeholder="Password" required value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-lock"></i>
+                                <input type="password" placeholder="Confirm Password" required value={signupConfirmPassword} onChange={e => setSignupConfirmPassword(e.target.value)} />
+                            </div>
+                            
+                            <div className="profile-preview">
+                                <div className="profile-avatar" id="avatarPreview">{avatarPreview}</div>
+                                <div className="profile-name" id="namePreview">{namePreview}</div>
+                                <div className="profile-school" id="schoolPreview">{schoolPreview}</div>
+                            </div>
+                            
+                            <div className="options">
+                                <label className="remember">
+                                    <input type="checkbox" required /> I agree to the <a href="#" className="forgot">Terms & Conditions</a>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" className="btn btn-primary" disabled={isSignupLoading}>
+                                {isSignupLoading ? <i className="fas fa-spinner fa-spin"></i> : <i className="fas fa-user-plus"></i>}
+                                {isSignupLoading ? 'Creating Account...' : 'Create Account'}
+                            </button>
+                            
+                            <div className="divider">or continue with</div>
+                            
+                            <button type="button" className="btn btn-google">
+                                <i className="fab fa-google"></i> Google
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
     );
 }
