@@ -6,12 +6,33 @@ import { useAuth } from "@/contexts/auth-context";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
+import { Loader2 } from "lucide-react";
+import Link from "next/link";
+import { useTranslation } from "@/hooks/use-translation";
 
 export default function LoginPage() {
-    const [activeTab, setActiveTab] = useState('login');
+    const [activeTab, setActiveTab] = useState('student');
     const { login, signup } = useAuth();
     const router = useRouter();
     const { toast } = useToast();
+    const { t } = useTranslation();
 
     // Login State
     const [loginEmail, setLoginEmail] = useState('');
@@ -68,122 +89,87 @@ export default function LoginPage() {
 
 
     return (
-        <div className="login-body">
-            <div className="login-container">
-                {/* Welcome Section */}
-                <div className="welcome-section">
-                    <div className="floating-icon icon-1">
-                        <i className="fas fa-book"></i>
+    <div className="flex min-h-screen items-center justify-center bg-muted/40 p-4">
+      <div className="w-full max-w-md">
+        <Tabs defaultValue="login" className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="login">{t('login.login_button')}</TabsTrigger>
+            <TabsTrigger value="signup">{t('login.signup_link')}</TabsTrigger>
+          </TabsList>
+          
+          {/* Login Tab */}
+          <TabsContent value="login">
+            <Card>
+              <CardHeader>
+                <CardTitle>{t('login.title')}</CardTitle>
+                <CardDescription>{t('login.description')}</CardDescription>
+              </CardHeader>
+              <form onSubmit={handleLogin}>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="login-email">{t('login.email_label')}</Label>
+                    <Input id="login-email" type="email" placeholder="m@example.com" required value={loginEmail} onChange={e => setLoginEmail(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center">
+                        <Label htmlFor="login-password">{t('login.password_label')}</Label>
+                        <Link href="#" className="ml-auto inline-block text-sm underline">
+                         {t('login.forgot_password')}
+                        </Link>
                     </div>
-                    <div className="floating-icon icon-2">
-                        <i className="fas fa-graduation-cap"></i>
+                    <Input id="login-password" type="password" required value={loginPassword} onChange={e => setLoginPassword(e.target.value)} />
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button type="submit" className="w-full" disabled={isLoginLoading}>
+                     {isLoginLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                     {t('login.login_button')}
+                  </Button>
+                </CardFooter>
+              </form>
+            </Card>
+          </TabsContent>
+          
+          {/* Signup Tab */}
+          <TabsContent value="signup">
+            <Card>
+              <CardHeader>
+                <CardTitle>{t('signup.title')}</CardTitle>
+                 <CardDescription>
+                    {t('signup.description')}
+                 </CardDescription>
+              </CardHeader>
+              <form onSubmit={handleSignup}>
+                <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="signup-name">{t('signup.full_name_label')}</Label>
+                        <Input id="signup-name" placeholder="Abu bin Ahmad" required value={signupName} onChange={e => setSignupName(e.target.value)} />
                     </div>
-                    <div className="floating-icon icon-3">
-                        <i className="fas fa-laptop-code"></i>
+                   <div className="space-y-2">
+                        <Label htmlFor="signup-email">{t('signup.teacher.email_label')}</Label>
+                        <Input id="signup-email" type="email" placeholder="email@example.com" required value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                        <p className="text-xs text-muted-foreground">{t('signup.student.email_description')}</p>
                     </div>
-                    
-                    <div className="logo">
-                        <i className="fas fa-graduation-cap floating"></i>
-                        <h1>StudySphere</h1>
-                    </div>
-                    
-                    <div className="welcome-content">
-                        <h2>Welcome to StudySphere</h2>
-                        <p>Join our community of learners and educators to expand your knowledge, share insights, and achieve your academic goals.</p>
-                        
-                        <ul className="features">
-                            <li><i className="fas fa-check-circle"></i> Connect with peers and mentors</li>
-                            <li><i className="fas fa-check-circle"></i> Access curated learning resources</li>
-                            <li><i className="fas fa-check-circle"></i> Track your progress and achievements</li>
-                            <li><i className="fas fa-check-circle"></i> Join engaging discussions</li>
-                        </ul>
-                    </div>
-                </div>
-
-                {/* Form Section */}
-                <div className="form-section">
-                    <div className="form-container">
-                        <h2 className="form-title">{activeTab === 'login' ? 'Welcome Back' : 'Create an Account'}</h2>
-                        <p className="form-subtitle">{activeTab === 'login' ? 'Sign in to continue your learning journey' : 'Join our growing community today'}</p>
-                        
-                        <div className="tabs">
-                            <button className={cn("tab-btn", activeTab === 'login' && "active")} onClick={() => setActiveTab('login')}>Sign In</button>
-                            <button className={cn("tab-btn", activeTab === 'signup' && "active")} onClick={() => setActiveTab('signup')}>Sign Up</button>
-                        </div>
-                        
-                        {/* Login Form */}
-                        <form className={cn("form", activeTab === 'login' && "active")} onSubmit={handleLogin}>
-                            <div className="input-group">
-                                <i className="fas fa-envelope"></i>
-                                <input type="email" placeholder="Email Address" required value={loginEmail} onChange={e => setLoginEmail(e.target.value)} />
-                            </div>
-                            
-                            <div className="input-group">
-                                <i className="fas fa-lock"></i>
-                                <input type="password" placeholder="Password" required value={loginPassword} onChange={e => setLoginPassword(e.target.value)} />
-                            </div>
-                            
-                            <div className="options">
-                                <label className="remember">
-                                    <input type="checkbox" /> Remember me
-                                </label>
-                                <a href="#" className="forgot">Forgot password?</a>
-                            </div>
-                            
-                            <button type="submit" className="btn btn-primary" disabled={isLoginLoading}>
-                                {isLoginLoading ? <i className="fas fa-spinner fa-spin"></i> : <i className="fas fa-sign-in-alt"></i>}
-                                {isLoginLoading ? 'Signing In...' : 'Sign In'}
-                            </button>
-                            
-                            <div className="divider">or continue with</div>
-                            
-                            <button type="button" className="btn btn-google">
-                                <i className="fab fa-google"></i> Google
-                            </button>
-                        </form>
-                        
-                        {/* Signup Form */}
-                        <form className={cn("form", activeTab === 'signup' && "active")} onSubmit={handleSignup}>
-                            <div className="input-group">
-                                <i className="fas fa-user"></i>
-                                <input type="text" placeholder="Full Name" required value={signupName} onChange={e => setSignupName(e.target.value)} />
-                            </div>
-                            
-                            <div className="input-group">
-                                <i className="fas fa-envelope"></i>
-                                <input type="email" placeholder="Email Address (MOE for students)" required value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
-                            </div>
-                            
-                            <div className="input-group">
-                                <i className="fas fa-lock"></i>
-                                <input type="password" placeholder="Password" required value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
-                            </div>
-                            
-                            <div className="input-group">
-                                <i className="fas fa-lock"></i>
-                                <input type="password" placeholder="Confirm Password" required value={signupConfirmPassword} onChange={e => setSignupConfirmPassword(e.target.value)} />
-                            </div>
-                            
-                            <div className="options">
-                                <label className="remember">
-                                    <input type="checkbox" required /> I agree to the <a href="#" className="forgot">Terms & Conditions</a>
-                                </label>
-                            </div>
-                            
-                            <button type="submit" className="btn btn-primary" disabled={isSignupLoading}>
-                                {isSignupLoading ? <i className="fas fa-spinner fa-spin"></i> : <i className="fas fa-user-plus"></i>}
-                                {isSignupLoading ? 'Creating Account...' : 'Create Account'}
-                            </button>
-                            
-                            <div className="divider">or continue with</div>
-                            
-                            <button type="button" className="btn btn-google">
-                                <i className="fab fa-google"></i> Google
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-password">{t('signup.password_label')}</Label>
+                    <Input id="signup-password" type="password" required value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-confirm-password">{t('signup.password_label')}</Label>
+                    <Input id="signup-confirm-password" type="password" required value={signupConfirmPassword} onChange={e => setSignupConfirmPassword(e.target.value)} />
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button type="submit" className="w-full" disabled={isSignupLoading}>
+                    {isSignupLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {t('signup.teacher.create_account_button')}
+                  </Button>
+                </CardFooter>
+              </form>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
     );
 }
