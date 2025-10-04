@@ -42,6 +42,7 @@ export default function LoginPage() {
     // Signup State
     const [signupName, setSignupName] = useState('');
     const [signupEmail, setSignupEmail] = useState('');
+    const [signupSchool, setSignupSchool] = useState('');
     const [signupPassword, setSignupPassword] = useState('');
     const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
     const [isSignupLoading, setIsSignupLoading] = useState(false);
@@ -73,8 +74,7 @@ export default function LoginPage() {
         
         const { success, error } = await signup(signupEmail, signupPassword, { 
             name: signupName, 
-            // This is a simplified school selection for the new design
-            school: isTeacher ? 'SMK (P) Sri Aman' : 'Sekolah Menengah Kebangsaan Cyberjaya',
+            school: signupSchool,
             role: isTeacher ? 'teacher' : 'student' 
         });
 
@@ -150,12 +150,16 @@ export default function LoginPage() {
                         <Input id="signup-email" type="email" placeholder="email@example.com" required value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
                         <p className="text-xs text-muted-foreground">{t('signup.student.email_description')}</p>
                     </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="signup-school">School Name</Label>
+                        <Input id="signup-school" placeholder="e.g. SMK Cyberjaya" required value={signupSchool} onChange={e => setSignupSchool(e.target.value)} />
+                    </div>
                   <div className="space-y-2">
                     <Label htmlFor="signup-password">{t('signup.password_label')}</Label>
                     <Input id="signup-password" type="password" required value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="signup-confirm-password">{t('signup.password_label')}</Label>
+                    <Label htmlFor="signup-confirm-password">Confirm Password</Label>
                     <Input id="signup-confirm-password" type="password" required value={signupConfirmPassword} onChange={e => setSignupConfirmPassword(e.target.value)} />
                   </div>
                 </CardContent>

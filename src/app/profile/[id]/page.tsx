@@ -209,6 +209,11 @@ export default function ProfilePage() {
                 <Input id="real-name" value={profileUser.name} disabled />
                 <p className="text-xs text-muted-foreground">{t('profile.edit_dialog.real_name_description')}</p>
               </div>
+               <div className="grid gap-2">
+                <Label htmlFor="school-name">School</Label>
+                <Input id="school-name" value={profileUser.school} disabled />
+                <p className="text-xs text-muted-foreground">Your school cannot be changed.</p>
+              </div>
               <div className="grid gap-2">
                 <Label htmlFor="display-name">{t('profile.edit_dialog.display_name_label')}</Label>
                 <Input

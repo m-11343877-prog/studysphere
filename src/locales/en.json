@@ -149,8 +149,8 @@
         "edit_dialog": {
             "title": "Edit Profile",
             "description": "Update your display name and profile picture.",
-            "real_name_label": "Government Name",
-            "real_name_description": "Your real name cannot be changed.",
+            "real_name_label": "Full Name",
+            "real_name_description": "Your full name cannot be changed.",
             "display_name_label": "Display Name",
             "about_me_placeholder": "Tell us a little about yourself...",
             "avatar_label": "Profile Picture",
