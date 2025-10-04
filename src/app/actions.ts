@@ -76,6 +76,7 @@ export async function createDiscussionAction(values: z.infer<typeof discussionSc
     author: author,
   });
 
+  revalidatePath('/discussions');
   return newDiscussionId;
 }
 
