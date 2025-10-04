@@ -1,236 +1,189 @@
 // src/app/(auth)/login/page.tsx
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 import { useAuth } from "@/contexts/auth-context";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { Loader2, UserCheck, ShieldCheck, Mail, Lock, UserPlus, School, Briefcase, GraduationCap, ChevronRight, CheckCircle, Clock } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
-export default function VerificationPage() {
-  const { signup } = useAuth();
-  const router = useRouter();
-  const { toast } = useToast();
+export default function LoginPage() {
+    const [activeTab, setActiveTab] = useState('login');
+    const { login, signup } = useAuth();
+    const router = useRouter();
+    const { toast } = useToast();
 
-  const [teacherEmail, setTeacherEmail] = useState('');
-  const [teacherSchool, setTeacherSchool] = useState('');
-  const [studentEmail, setStudentEmail] = useState('');
-  const [studentSchool, setStudentSchool] = useState('');
-  const [classCode, setClassCode] = useState('');
-  const [teacherName, setTeacherName] = useState('');
-  const [studentName, setStudentName] = useState('');
-  const [teacherPassword, setTeacherPassword] = useState('');
-  const [studentPassword, setStudentPassword] = useState('');
+    // Login State
+    const [loginEmail, setLoginEmail] = useState('');
+    const [loginPassword, setLoginPassword] = useState('');
+    const [isLoginLoading, setIsLoginLoading] = useState(false);
 
-  const [isTeacherLoading, setIsTeacherLoading] = useState(false);
-  const [isStudentLoading, setIsStudentLoading] = useState(false);
-
-  const handleTeacherSignup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsTeacherLoading(true);
-    const { success, error } = await signup(teacherEmail, teacherPassword, { name: teacherName, school: teacherSchool, role: 'teacher' });
-    if (success) {
-      toast({ title: "Verification Started", description: "Please check your MOE email to continue." });
-      router.push("/interests");
-    } else {
-      toast({ title: "Signup Failed", description: error, variant: "destructive" });
-    }
-    setIsTeacherLoading(false);
-  };
-
-  const handleStudentSignup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsStudentLoading(true);
-    if (!studentEmail.endsWith('@moe-dl.edu.my')) {
-        toast({ title: "Invalid Email", description: "Please use a valid MOE student email.", variant: "destructive" });
-        setIsStudentLoading(false);
-        return;
-    }
-    const { success, error } = await signup(studentEmail, studentPassword, { name: studentName, school: studentSchool, role: 'student' });
-    if (success) {
-      toast({ title: "Account Created!", description: "Welcome to StudySphere!" });
-      router.push("/interests");
-    } else {
-      toast({ title: "Signup Failed", description: error, variant: "destructive" });
-    }
-    setIsStudentLoading(false);
-  };
+    // Signup State
+    const [signupName, setSignupName] = useState('');
+    const [signupEmail, setSignupEmail] = useState('');
+    const [signupPassword, setSignupPassword] = useState('');
+    const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
+    const [isSignupLoading, setIsSignupLoading] = useState(false);
 
 
-  return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="svg-background">
-        <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 100 100">
-            <defs>
-                <path id="wave" d="M-100 50 C-75 10, -25 90, 0 50 C 25 10, 75 90, 100 50 C 125 10, 175 90, 200 50 L200 100 L-100 100 Z" />
-            </defs>
-            <use href="#wave" x="0" y="-2" fill="hsla(var(--primary) / 0.1)" />
-            <use href="#wave" x="0" y="1" fill="hsla(var(--accent) / 0.1)" />
-            <use href="#wave" x="0" y="4" fill="hsla(var(--secondary) / 0.1)" />
-        </svg>
-    </div>
+    const handleLogin = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setIsLoginLoading(true);
+        const { success, error } = await login(loginEmail, loginPassword);
+        if (success) {
+            toast({ title: "Login Successful!", description: "Redirecting to your dashboard..." });
+            router.push("/");
+        } else {
+            toast({ title: "Login Failed", description: error, variant: "destructive" });
+        }
+        setIsLoginLoading(false);
+    };
 
-      <section className="hero text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight text-primary mb-4">
-          Secure Verification
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-          Ensuring authentic teacher and student identities for a trusted learning environment.
-        </p>
-      </section>
+    const handleSignup = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (signupPassword !== signupConfirmPassword) {
+            toast({ title: "Signup Failed", description: "Passwords do not match.", variant: "destructive" });
+            return;
+        }
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-        <Card className="text-center">
-            <CardHeader>
-                <div className="mx-auto bg-gradient-to-r from-primary to-secondary text-primary-foreground h-16 w-16 rounded-full flex items-center justify-center mb-4">
-                    <Briefcase className="h-8 w-8" />
-                </div>
-                <CardTitle className="font-headline text-2xl">Teacher Account</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-muted-foreground mb-4">Verified educators with access to teaching resources, student management, and curriculum tools.</p>
-                <ul className="text-left space-y-2 text-muted-foreground">
-                    <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-accent" /> Create and manage classes</li>
-                    <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-accent" /> Access teaching resources</li>
-                    <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-accent" /> Grade student submissions</li>
-                    <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-accent" /> Professional development</li>
-                </ul>
-            </CardContent>
-        </Card>
-        <Card className="text-center">
-             <CardHeader>
-                <div className="mx-auto bg-gradient-to-r from-accent to-neutral text-primary-foreground h-16 w-16 rounded-full flex items-center justify-center mb-4">
-                    <GraduationCap className="h-8 w-8" />
-                </div>
-                <CardTitle className="font-headline text-2xl">Student Account</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-muted-foreground mb-4">Authenticated students with access to learning materials, discussions, and assignment submissions.</p>
-                 <ul className="text-left space-y-2 text-muted-foreground">
-                    <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-accent" /> Access course materials</li>
-                    <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-accent" /> Submit assignments</li>
-                    <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-accent" /> Join class discussions</li>
-                    <li className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-accent" /> Track learning progress</li>
-                </ul>
-            </CardContent>
-        </Card>
-      </div>
+        setIsSignupLoading(true);
 
-       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-3"><UserCheck className="text-primary"/> Teacher Verification</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-muted-foreground mb-4">Complete this process to verify your identity as an educator and access teacher-specific features.</p>
-                    <form onSubmit={handleTeacherSignup} className="space-y-4">
-                        <div className="space-y-1">
-                            <Label htmlFor="teacher-name">Full Name</Label>
-                            <Input id="teacher-name" placeholder="Your Full Name" required value={teacherName} onChange={(e) => setTeacherName(e.target.value)} />
-                        </div>
-                        <div className="space-y-1">
-                            <Label htmlFor="teacher-email">MOE Email Address</Label>
-                            <Input type="email" id="teacher-email" placeholder="your.name@moe.gov.my" required value={teacherEmail} onChange={(e) => setTeacherEmail(e.target.value)} />
-                        </div>
-                        <div className="space-y-1">
-                            <Label htmlFor="teacher-password">Password</Label>
-                            <Input type="password" id="teacher-password" placeholder="Create a secure password" required value={teacherPassword} onChange={(e) => setTeacherPassword(e.target.value)} />
-                        </div>
-                        <div className="space-y-1">
-                            <Label htmlFor="teacher-school">School</Label>
-                            <Select required onValueChange={setTeacherSchool} value={teacherSchool}>
-                                <SelectTrigger><SelectValue placeholder="Select your school" /></SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="SMK Sultan Abdul Samad">SMK Sultan Abdul Samad</SelectItem>
-                                    <SelectItem value="SMK Puteri Titiwangsa">SMK Puteri Titiwangsa</SelectItem>
-                                    <SelectItem value="SMK Seri Permata">SMK Seri Permata</SelectItem>
-                                    <SelectItem value="SMK Bandar Utama">SMK Bandar Utama</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <Button type="submit" className="w-full" disabled={isTeacherLoading}>
-                            {isTeacherLoading ? <Loader2 className="animate-spin" /> : <ChevronRight />}
-                            Start Teacher Verification
-                        </Button>
-                    </form>
-                </CardContent>
-            </Card>
-             <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-3"><GraduationCap className="text-accent"/> Student Verification</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-muted-foreground mb-4">Verify your student status to access learning materials and join class discussions.</p>
-                     <form onSubmit={handleStudentSignup} className="space-y-4">
-                        <div className="space-y-1">
-                            <Label htmlFor="student-name">Full Name</Label>
-                            <Input id="student-name" placeholder="Your Full Name" required value={studentName} onChange={(e) => setStudentName(e.target.value)} />
-                        </div>
-                        <div className="space-y-1">
-                            <Label htmlFor="student-email">Student MOE Email</Label>
-                            <Input type="email" id="student-email" placeholder="m-xxxxxxxx@moe-dl.edu.my" required value={studentEmail} onChange={(e) => setStudentEmail(e.target.value)} />
-                             <p className="text-xs text-muted-foreground">Format: m-xxxxxxxx@moe-dl.edu.my</p>
-                        </div>
-                        <div className="space-y-1">
-                            <Label htmlFor="student-password">Password</Label>
-                            <Input type="password" id="student-password" placeholder="Create a secure password" required value={studentPassword} onChange={(e) => setStudentPassword(e.target.value)} />
-                        </div>
-                         <div className="space-y-1">
-                            <Label htmlFor="student-school">School</Label>
-                            <Select required onValueChange={setStudentSchool} value={studentSchool}>
-                                <SelectTrigger><SelectValue placeholder="Select your school" /></SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="SMK Sultan Abdul Samad">SMK Sultan Abdul Samad</SelectItem>
-                                    <SelectItem value="SMK Puteri Titiwangsa">SMK Puteri Titiwangsa</SelectItem>
-                                    <SelectItem value="SMK Seri Permata">SMK Seri Permata</SelectItem>
-                                    <SelectItem value="SMK Bandar Utama">SMK Bandar Utama</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <Button type="submit" variant="secondary" className="w-full" disabled={isStudentLoading}>
-                             {isStudentLoading ? <Loader2 className="animate-spin" /> : <UserPlus />}
-                            Verify Student Account
-                        </Button>
-                    </form>
-                </CardContent>
-            </Card>
-       </div>
+        const isTeacher = !signupEmail.endsWith('@moe-dl.edu.my');
+        
+        const { success, error } = await signup(signupEmail, signupPassword, { 
+            name: signupName, 
+            // This is a simplified school selection for the new design
+            school: isTeacher ? 'SMK (P) Sri Aman' : 'Sekolah Menengah Kebangsaan Cyberjaya',
+            role: isTeacher ? 'teacher' : 'student' 
+        });
 
-        <Card>
-            <CardHeader>
-                 <CardTitle className="flex items-center gap-3"><ShieldCheck className="text-primary"/> Security Features</CardTitle>
-            </CardHeader>
-            <CardContent>
-                 <p className="text-muted-foreground mb-6">Our multi-layered verification system ensures only authentic teachers and students can access the platform.</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div className="space-y-2">
-                        <Mail className="h-8 w-8 text-primary"/>
-                        <h4 className="font-semibold">Email Domain Validation</h4>
-                        <p className="text-sm text-muted-foreground">Automatic detection of MOE email patterns to prevent fake accounts.</p>
+        if (success) {
+            toast({ title: "Account Created!", description: "Welcome! Please choose your interests to continue." });
+            router.push("/interests");
+        } else {
+            toast({ title: "Signup Failed", description: error, variant: "destructive" });
+        }
+        setIsSignupLoading(false);
+    };
+
+
+    return (
+        <div className="login-body">
+            <div className="login-container">
+                {/* Welcome Section */}
+                <div className="welcome-section">
+                    <div className="floating-icon icon-1">
+                        <i className="fas fa-book"></i>
                     </div>
-                     <div className="space-y-2">
-                        <School className="h-8 w-8 text-primary"/>
-                        <h4 className="font-semibold">School Database Integration</h4>
-                        <p className="text-sm text-muted-foreground">Real-time verification with official MOE school databases.</p>
+                    <div className="floating-icon icon-2">
+                        <i className="fas fa-graduation-cap"></i>
                     </div>
-                     <div className="space-y-2">
-                        <Briefcase className="h-8 w-8 text-primary"/>
-                        <h4 className="font-semibold">Document Verification</h4>
-                        <p className="text-sm text-muted-foreground">Teachers must provide valid certification or staff identification.</p>
+                    <div className="floating-icon icon-3">
+                        <i className="fas fa-laptop-code"></i>
                     </div>
-                     <div className="space-y-2">
-                        <Clock className="h-8 w-8 text-primary"/>
-                        <h4 className="font-semibold">Periodic Re-verification</h4>
-                        <p className="text-sm text-muted-foreground">Regular checks to ensure account authenticity over time.</p>
+                    
+                    <div className="logo">
+                        <i className="fas fa-graduation-cap floating"></i>
+                        <h1>StudySphere</h1>
+                    </div>
+                    
+                    <div className="welcome-content">
+                        <h2>Welcome to StudySphere</h2>
+                        <p>Join our community of learners and educators to expand your knowledge, share insights, and achieve your academic goals.</p>
+                        
+                        <ul className="features">
+                            <li><i className="fas fa-check-circle"></i> Connect with peers and mentors</li>
+                            <li><i className="fas fa-check-circle"></i> Access curated learning resources</li>
+                            <li><i className="fas fa-check-circle"></i> Track your progress and achievements</li>
+                            <li><i className="fas fa-check-circle"></i> Join engaging discussions</li>
+                        </ul>
                     </div>
                 </div>
-            </CardContent>
-        </Card>
-    </div>
-  );
+
+                {/* Form Section */}
+                <div className="form-section">
+                    <div className="form-container">
+                        <h2 className="form-title">{activeTab === 'login' ? 'Welcome Back' : 'Create an Account'}</h2>
+                        <p className="form-subtitle">{activeTab === 'login' ? 'Sign in to continue your learning journey' : 'Join our growing community today'}</p>
+                        
+                        <div className="tabs">
+                            <button className={cn("tab-btn", activeTab === 'login' && "active")} onClick={() => setActiveTab('login')}>Sign In</button>
+                            <button className={cn("tab-btn", activeTab === 'signup' && "active")} onClick={() => setActiveTab('signup')}>Sign Up</button>
+                        </div>
+                        
+                        {/* Login Form */}
+                        <form className={cn("form", activeTab === 'login' && "active")} onSubmit={handleLogin}>
+                            <div className="input-group">
+                                <i className="fas fa-envelope"></i>
+                                <input type="email" placeholder="Email Address" required value={loginEmail} onChange={e => setLoginEmail(e.target.value)} />
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-lock"></i>
+                                <input type="password" placeholder="Password" required value={loginPassword} onChange={e => setLoginPassword(e.target.value)} />
+                            </div>
+                            
+                            <div className="options">
+                                <label className="remember">
+                                    <input type="checkbox" /> Remember me
+                                </label>
+                                <a href="#" className="forgot">Forgot password?</a>
+                            </div>
+                            
+                            <button type="submit" className="btn btn-primary" disabled={isLoginLoading}>
+                                {isLoginLoading ? <i className="fas fa-spinner fa-spin"></i> : <i className="fas fa-sign-in-alt"></i>}
+                                {isLoginLoading ? 'Signing In...' : 'Sign In'}
+                            </button>
+                            
+                            <div className="divider">or continue with</div>
+                            
+                            <button type="button" className="btn btn-google">
+                                <i className="fab fa-google"></i> Google
+                            </button>
+                        </form>
+                        
+                        {/* Signup Form */}
+                        <form className={cn("form", activeTab === 'signup' && "active")} onSubmit={handleSignup}>
+                            <div className="input-group">
+                                <i className="fas fa-user"></i>
+                                <input type="text" placeholder="Full Name" required value={signupName} onChange={e => setSignupName(e.target.value)} />
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-envelope"></i>
+                                <input type="email" placeholder="Email Address (MOE for students)" required value={signupEmail} onChange={e => setSignupEmail(e.target.value)} />
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-lock"></i>
+                                <input type="password" placeholder="Password" required value={signupPassword} onChange={e => setSignupPassword(e.target.value)} />
+                            </div>
+                            
+                            <div className="input-group">
+                                <i className="fas fa-lock"></i>
+                                <input type="password" placeholder="Confirm Password" required value={signupConfirmPassword} onChange={e => setSignupConfirmPassword(e.target.value)} />
+                            </div>
+                            
+                            <div className="options">
+                                <label className="remember">
+                                    <input type="checkbox" required /> I agree to the <a href="#" className="forgot">Terms & Conditions</a>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" className="btn btn-primary" disabled={isSignupLoading}>
+                                {isSignupLoading ? <i className="fas fa-spinner fa-spin"></i> : <i className="fas fa-user-plus"></i>}
+                                {isSignupLoading ? 'Creating Account...' : 'Create Account'}
+                            </button>
+                            
+                            <div className="divider">or continue with</div>
+                            
+                            <button type="button" className="btn btn-google">
+                                <i className="fab fa-google"></i> Google
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
 }
