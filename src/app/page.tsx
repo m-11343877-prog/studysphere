@@ -1,212 +1,373 @@
-// src/app/page.tsx
-"use client";
+'use client';
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Search, Users, MessageSquare, BrainCircuit, Lightbulb, PlusCircle, Facebook, Twitter, Instagram, Linkedin, ChevronRight, LayoutGrid, Clock } from "lucide-react";
-import { useTranslation } from "@/hooks/use-translation";
-import Link from "next/link";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  CardContent
-} from "@/components/ui/card";
-import { useState, useEffect } from "react";
-import { getPosts, getUsers, getDiscussions } from "@/lib/firestore-service";
-import type { Post, User, Discussion } from "@/lib/types";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import Logo from '@/components/layout/logo';
-import DashboardPage from "./dashboard/page";
+import { useState, useEffect } from 'react';
 
-const Sidebar = () => (
-    <div className="flex flex-col gap-5">
-        <div className="wisdom-section bg-card rounded-2xl p-6 shadow-md">
-            <h3 className="wisdom-title text-xl font-bold mb-4 text-center">Collective Wisdom</h3>
-            <div className="category-grid grid grid-cols-1 gap-3">
-                {["Teaching Methods", "Study Techniques", "Digital Tools", "Classroom Resources", "Assessment Strategies"].map(category => (
-                    <div key={category} className="category-card bg-gradient-to-r from-accent to-primary/30 p-4 rounded-lg text-center font-semibold cursor-pointer transition-transform hover:-translate-y-1">
-                        {category}
-                    </div>
-                ))}
-            </div>
-        </div>
-        <div className="share-section bg-gradient-to-br from-primary to-secondary text-white rounded-2xl p-6 text-center shadow-lg">
-            <h3 className="share-title text-xl font-bold mb-2">Share Your Idea</h3>
-            <p className="share-description opacity-90 mb-4 text-sm">Contribute to the community and help fellow educators grow.</p>
-            <Button variant="outline" className="share-btn bg-white text-primary w-full hover:bg-white/90">
-                <Lightbulb className="mr-2 h-4 w-4" /> Share Your Wisdom
-            </Button>
-        </div>
-    </div>
+// Types
+interface Discussion {
+  id: string;
+  title: string;
+  author: string;
+  replies: number;
+  timestamp: string;
+  likes: number;
+  userLiked: boolean;
+  userDisliked: boolean;
+}
+
+interface UserProfile {
+  email: string;
+  name: string;
+  avatar: string;
+}
+
+// Mock data
+const mockDiscussions: Discussion[] = [
+  {
+    id: '1',
+    title: 'korang suka apa weh, matcha ke kopi',
+    author: 'm-10446323@moe-d.edu.my',
+    replies: 2,
+    timestamp: '3 days ago',
+    likes: 15,
+    userLiked: false,
+    userDisliked: false
+  },
+  {
+    id: '2',
+    title: 'yes test haha',
+    author: 'm-11343877@moe-d.edu.my',
+    replies: 4,
+    timestamp: '4 days ago',
+    likes: 8,
+    userLiked: false,
+    userDisliked: false
+  }
+];
+
+const mockUser: UserProfile = {
+  email: 'm-10446323@moe-d.edu.my',
+  name: 'Ahmad Rizal',
+  avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face'
+};
+
+// Simple SVG Icons to replace Lucide
+const SunIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+  </svg>
 );
 
+const MoonIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+  </svg>
+);
 
-export default function Home() {
-  const { t } = useTranslation();
-  const [filter, setFilter] = useState<'community' | 'discussions' | 'dashboard'>('community');
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [users, setUsers] = useState<User[]>([]);
+const MessageIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+  </svg>
+);
+
+const ShareIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+  </svg>
+);
+
+const PlusIcon = () => (
+  <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+  </svg>
+);
+
+const ArrowUpIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+  </svg>
+);
+
+const ArrowDownIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+  </svg>
+);
+
+export default function CommunityDiscussions() {
+  const [darkMode, setDarkMode] = useState(false);
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
+  const [user, setUser] = useState<UserProfile | null>(null);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
 
-  const [loading, setLoading] = useState(true);
-
+  // Initialize data and theme
   useEffect(() => {
-    async function fetchData() {
-        setLoading(true);
-        try {
-            const [fetchedPosts, fetchedUsers, fetchedDiscussions] = await Promise.all([
-              getPosts(3),
-              getUsers(),
-              getDiscussions(),
-            ]);
-            setPosts(fetchedPosts);
-            setUsers(fetchedUsers.slice(0, 3));
-            setDiscussions(fetchedDiscussions.slice(0, 2));
-
-        } catch (error) {
-            console.error("Failed to fetch page data:", error);
-        } finally {
-            setLoading(false);
-        }
+    // Load discussions from localStorage or API
+    const savedDiscussions = localStorage.getItem('discussions');
+    if (savedDiscussions) {
+      setDiscussions(JSON.parse(savedDiscussions));
+    } else {
+      setDiscussions(mockDiscussions);
+      localStorage.setItem('discussions', JSON.stringify(mockDiscussions));
     }
-    fetchData();
+
+    // Load user from localStorage or API
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      setUser(JSON.parse(savedUser));
+    } else {
+      setUser(mockUser);
+      localStorage.setItem('user', JSON.stringify(mockUser));
+    }
+
+    // Load theme preference
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+      setDarkMode(true);
+      document.documentElement.classList.add('dark');
+    }
   }, []);
 
-  return (
-    <div className="container mx-auto py-4">
-      <main>
-        <section className="hero text-center py-12 px-4 mb-8">
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 font-headline text-primary !leading-tight tracking-tight">
-                Connect, Learn & Grow Together
-            </h1>
-            <p className="text-base md:text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-                Join Malaysia's largest educational community of students and teachers sharing knowledge and experiences.
-            </p>
-            <div className="max-w-xl mx-auto relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                    type="text"
-                    placeholder="Search for keywords, subjects, or topics..."
-                    className="w-full rounded-full py-6 pl-12 shadow-sm text-base bg-card/80 backdrop-blur-sm"
-                />
-            </div>
-        </section>
+  // Toggle dark mode
+  const toggleDarkMode = () => {
+    setDarkMode(!darkMode);
+    if (!darkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  };
 
-
-        <div className="main-layout grid grid-cols-1 lg:grid-cols-[1fr,350px] gap-6">
-            <div className="lg:col-span-1 space-y-6">
-                 {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-xl"/>) :
-                    discussions.map(discussion => (
-                      <DiscussionCard key={discussion.id} discussion={discussion} />
-                    ))
-                  }
-                   {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-xl"/>) :
-                    posts.map(post => (
-                      <PostCard key={post.id} post={post} />
-                    ))
-                  }
-            </div>
-            <aside className="sidebar lg:col-span-1">
-                <Sidebar/>
-            </aside>
-        </div>
+  // Vote system
+  const handleVote = (discussionId: string, type: 'like' | 'dislike') => {
+    const updatedDiscussions = discussions.map(discussion => {
+      if (discussion.id === discussionId) {
+        const newDiscussion = { ...discussion };
         
-      </main>
-      <footer className="bg-card border-t mt-12">
-        <div className="container mx-auto py-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div className="footer-section col-span-1 md:col-span-2 lg:col-span-1">
-                    <Logo />
-                    <p className="text-muted-foreground mt-3 text-xs">Connecting students and educators across Malaysia to foster collaboration and knowledge sharing.</p>
-                    <div className="social-links flex gap-3 mt-4">
-                        <Link href="#" className="social-link"><Facebook className="h-4 w-4"/></Link>
-                        <Link href="#" className="social-link"><Twitter className="h-4 w-4"/></Link>
-                        <Link href="#" className="social-link"><Instagram className="h-4 w-4"/></Link>
-                        <Link href="#" className="social-link"><Linkedin className="h-4 w-4"/></Link>
+        if (type === 'like') {
+          if (newDiscussion.userLiked) {
+            // Remove like
+            newDiscussion.likes -= 1;
+            newDiscussion.userLiked = false;
+          } else {
+            // Add like, remove dislike if present
+            newDiscussion.likes += 1;
+            if (newDiscussion.userDisliked) {
+              newDiscussion.likes += 1; // Compensate for removing dislike
+              newDiscussion.userDisliked = false;
+            }
+            newDiscussion.userLiked = true;
+          }
+        } else if (type === 'dislike') {
+          if (newDiscussion.userDisliked) {
+            // Remove dislike
+            newDiscussion.likes += 1;
+            newDiscussion.userDisliked = false;
+          } else {
+            // Add dislike, remove like if present
+            newDiscussion.likes -= 1;
+            if (newDiscussion.userLiked) {
+              newDiscussion.likes -= 1; // Compensate for removing like
+              newDiscussion.userLiked = false;
+            }
+            newDiscussion.userDisliked = true;
+          }
+        }
+        
+        return newDiscussion;
+      }
+      return discussion;
+    });
+
+    setDiscussions(updatedDiscussions);
+    localStorage.setItem('discussions', JSON.stringify(updatedDiscussions));
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 transition-colors duration-300">
+      {/* Header */}
+      <header className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg border-b border-slate-200 dark:border-slate-700 sticky top-0 z-50 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-2">
+              <MessageIcon />
+              <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                EduConnect
+              </span>
+            </div>
+            
+            <div className="flex items-center space-x-4">
+              {/* Theme Toggle */}
+              <button
+                onClick={toggleDarkMode}
+                className="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors duration-200"
+              >
+                {darkMode ? <SunIcon /> : <MoonIcon />}
+              </button>
+
+              {/* Profile Menu */}
+              {user && (
+                <div className="relative">
+                  <button
+                    onClick={() => setShowProfileMenu(!showProfileMenu)}
+                    className="flex items-center space-x-3 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors duration-200"
+                  >
+                    <img
+                      src={user.avatar}
+                      alt={user.name}
+                      className="h-8 w-8 rounded-full ring-2 ring-blue-500 dark:ring-blue-400"
+                    />
+                    <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                      {user.name}
+                    </span>
+                  </button>
+
+                  {showProfileMenu && (
+                    <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700 py-1 transition-all duration-200">
+                      <div className="px-4 py-2 border-b border-slate-200 dark:border-slate-700">
+                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{user.name}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">{user.email}</p>
+                      </div>
+                      <button className="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors duration-200">
+                        Profile Settings
+                      </button>
+                      <button className="w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors duration-200">
+                        Sign Out
+                      </button>
                     </div>
+                  )}
                 </div>
-                <div className="footer-section">
-                    <h3 className="font-semibold mb-3 text-base">Quick Links</h3>
-                    <ul className="footer-links space-y-2 text-xs text-muted-foreground">
-                        <li><Link href="/discussions" className="hover:text-primary flex items-center gap-1"><ChevronRight className="h-3 w-3"/>Discussions</Link></li>
-                        <li><Link href="/leaderboard" className="hover:text-primary flex items-center gap-1"><ChevronRight className="h-3 w-3"/>Leaderboard</Link></li>
-                        <li><Link href="/people" className="hover:text-primary flex items-center gap-1"><ChevronRight className="h-3 w-3"/>Community</Link></li>
-                        <li><Link href="/posts" className="hover:text-primary flex items-center gap-1"><ChevronRight className="h-3 w-3"/>Resources</Link></li>
-                    </ul>
-                </div>
-                <div className="footer-section">
-                   <h3 className="font-semibold mb-3 text-base">Support</h3>
-                  <ul className="footer-links space-y-2 text-xs text-muted-foreground">
-                    <li><Link href="#" className="hover:text-primary flex items-center gap-1"><ChevronRight className="h-3 w-3"/>Help Center</Link></li>
-                    <li><Link href="#" className="hover:text-primary flex items-center gap-1"><ChevronRight className="h-3 w-3"/>Privacy Policy</Link></li>
-                    <li><Link href="#" className="hover:text-primary flex items-center gap-1"><ChevronRight className="h-3 w-3"/>Terms of Service</Link></li>
-                  </ul>
-                </div>
-                 <div className="footer-section">
-                    <h3 className="font-semibold mb-3 text-base">Connect</h3>
-                     <p className="text-xs text-muted-foreground">Stay up to date with the latest news and updates.</p>
-                </div>
-             </div>
-             <div className="copyright mt-8 pt-6 border-t text-center text-xs text-muted-foreground">
-                &copy; {new Date().getFullYear()} StudySphere. All rights reserved.
-             </div>
+              )}
+            </div>
           </div>
-        </footer>
+        </div>
+      </header>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Main Content */}
+          <div className="lg:col-span-3 space-y-6">
+            {/* Search Bar */}
+            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 transition-colors duration-300">
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Search discussions..."
+                  className="w-full px-4 py-3 pl-12 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400"
+                />
+                <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 dark:text-slate-500">
+                  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            {/* Discussions List */}
+            <div className="space-y-4">
+              {discussions.map((discussion) => (
+                <div
+                  key={discussion.id}
+                  className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-md transition-all duration-300 group"
+                >
+                  <div className="flex gap-4">
+                    {/* Voting */}
+                    <div className="flex flex-col items-center space-y-2">
+                      <button
+                        onClick={() => handleVote(discussion.id, 'like')}
+                        className={`p-2 rounded-lg transition-colors duration-200 ${
+                          discussion.userLiked
+                            ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400'
+                            : 'bg-slate-100 dark:bg-slate-700 text-slate-400 hover:bg-green-50 dark:hover:bg-green-900/20 hover:text-green-500'
+                        }`}
+                      >
+                        <ArrowUpIcon />
+                      </button>
+                      <span className={`font-semibold text-sm ${
+                        discussion.likes > 0 
+                          ? 'text-green-600 dark:text-green-400' 
+                          : discussion.likes < 0 
+                          ? 'text-red-600 dark:text-red-400'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}>
+                        {discussion.likes}
+                      </span>
+                      <button
+                        onClick={() => handleVote(discussion.id, 'dislike')}
+                        className={`p-2 rounded-lg transition-colors duration-200 ${
+                          discussion.userDisliked
+                            ? 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400'
+                            : 'bg-slate-100 dark:bg-slate-700 text-slate-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500'
+                        }`}
+                      >
+                        <ArrowDownIcon />
+                      </button>
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200">
+                        {discussion.title}
+                      </h3>
+                      <div className="flex items-center space-x-4 text-sm text-slate-500 dark:text-slate-400">
+                        <span className="font-medium">{discussion.author}</span>
+                        <span>{discussion.replies} replies</span>
+                        <span>{discussion.timestamp}</span>
+                      </div>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex items-center space-x-2">
+                      <button className="p-2 text-slate-400 hover:text-blue-500 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors duration-200">
+                        <MessageIcon />
+                      </button>
+                      <button className="p-2 text-slate-400 hover:text-green-500 dark:hover:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors duration-200">
+                        <ShareIcon />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <div className="lg:col-span-1 space-y-6">
+            {/* Collective Wisdom */}
+            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 transition-colors duration-300">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">
+                Collective Wisdom
+              </h3>
+              <div className="space-y-3">
+                {['Teaching Methods', 'Study Techniques', 'Digital Tools', 'Classroom Resources', 'Assessment Strategies'].map((category) => (
+                  <button
+                    key={category}
+                    className="w-full text-left px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Share Your Idea */}
+            <div className="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg">
+              <div className="text-center">
+                <PlusIcon />
+                <h3 className="text-lg font-semibold mb-2">Share Your Idea</h3>
+                <p className="text-blue-100 text-sm mb-4">
+                  Contribute to the community and help fellow educators grow.
+                </p>
+                <button className="w-full bg-white text-blue-600 font-semibold py-3 px-4 rounded-xl hover:bg-blue-50 transition-colors duration-200 shadow-md">
+                  Share Your Wisdom
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
-
-const DiscussionCard = ({ discussion }: { discussion: Discussion }) => (
-    <div className="discussion-card block bg-card/50 dark:bg-primary/10 rounded-xl p-5 border-l-4 border-accent transition-all duration-300 hover:bg-card hover:shadow-lg hover:translate-x-1 cursor-pointer">
-        <div className="discussion-content mb-3">
-            <h3 className="discussion-title text-lg font-semibold text-foreground mb-2">{discussion.title}</h3>
-            <p className="discussion-text text-sm text-muted-foreground line-clamp-2">
-                {discussion.messages && discussion.messages.length > 0 ? discussion.messages[0].text : ''}
-            </p>
-        </div>
-        <div className="discussion-meta flex justify-between items-center text-xs text-muted-foreground/80">
-            <div className="discussion-author flex items-center gap-2">
-                <div className="author-avatar w-6 h-6 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-xs">
-                    {discussion.author.name.charAt(0)}
-                </div>
-                <span>{discussion.author.name}</span>
-            </div>
-            <div className="discussion-stats flex items-center gap-4">
-                <span className="stat flex items-center gap-1.5">
-                    <MessageSquare className="inline h-4 w-4 mr-1" />
-                    <span>{discussion.messageCount} replies</span>
-                </span>
-                <span className="stat flex items-center gap-1.5">
-                     <Clock className="h-4 w-4" />
-                    <span>{discussion.lastActivity as string}</span>
-                </span>
-            </div>
-        </div>
-    </div>
-);
-
-
-const PostCard = ({ post }: { post: Post }) => (
-    <div className="bg-white rounded-2xl p-6 shadow-md transition-all duration-300 hover:shadow-lg hover:border-primary/30 border-2 border-transparent cursor-pointer">
-        <h3 className="font-bold text-lg mb-2 text-primary">{post.title}</h3>
-        <p className="text-sm text-gray-600 line-clamp-2 mb-4">{post.content}</p>
-        <div className="flex justify-between items-center text-xs text-gray-500">
-            <div className="flex items-center gap-2">
-                <Avatar className="h-6 w-6">
-                    <AvatarImage src={post.author.avatarUrl} />
-                    <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <span>{post.author.name}</span>
-            </div>
-            <div className="flex items-center gap-4">
-                <span className="flex items-center gap-1">
-                  <Badge variant="secondary">{post.subject}</Badge>
-                </span>
-            </div>
-        </div>
-    </div>
-);
