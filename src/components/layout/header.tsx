@@ -62,7 +62,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-white/95 px-4 backdrop-blur-sm sm:px-6 h-[60px] flex items-center shadow-sm">
+    <header className="sticky top-0 z-40 w-full border-b bg-card/80 px-4 backdrop-blur-sm sm:px-6 h-[60px] flex items-center shadow-sm">
       <div className="container mx-auto flex h-full items-center">
         <Link href="/" className="mr-6 flex items-center gap-2">
             <GraduationCap className="h-7 w-7 text-primary" />
@@ -108,19 +108,14 @@ export default function Header() {
         )}
 
         <div className={cn("flex items-center gap-3 ml-auto")}>
-           <Button variant="ghost" size="icon" className="rounded-full h-9 w-9" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-            <span className="sr-only">Toggle theme</span>
-          </Button>
+           <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} className="theme-toggle flex items-center gap-2 rounded-full border py-1 px-3 text-sm transition-all hover:bg-muted">
+            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            <span className='hidden sm:inline'>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+          </button>
 
           {isLoggedIn && user ? (
             <div className="flex items-center gap-3">
-               <Button variant="ghost" size="icon" className="rounded-full h-9 w-9">
-                  <Bell className="h-5 w-5" />
-                  <span className="sr-only">Toggle notifications</span>
-              </Button>
-              <Button asChild className="bg-gradient-to-r from-primary to-secondary text-white rounded-lg hidden sm:flex">
+              <Button asChild className="new-discussion-btn bg-gradient-to-r from-primary to-secondary text-white rounded-lg hidden sm:flex">
                 <Link href="/discussions/new"><Plus className="mr-2 h-4 w-4"/> New Discussion</Link>
               </Button>
               <DropdownMenu>
@@ -138,7 +133,7 @@ export default function Header() {
                   <DropdownMenuItem asChild><Link href={`/profile/${user.id}`} className="flex items-center gap-2"><UserIcon className="h-4 w-4" />{t('header.user_menu.profile')}</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link href="/settings" className="flex items-center gap-2"><Settings className="h-4 w-4" />{t('header.user_menu.settings')}</Link></DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="flex items-center gap-2"><LogOut className="h-4 w-4" />{t('header.user_menu.logout')}</DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleLogout} className="flex items-center gap-2"><LogOut className="h-4 w-4" />{t('header.user_menu.logout')}</Link></DropdownMenuItem>
                   </DropdownMenuContent>
               </DropdownMenu>
             </div>

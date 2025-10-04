@@ -23,21 +23,21 @@ import Logo from '@/components/layout/logo';
 import DashboardPage from "./dashboard/page";
 
 const Sidebar = () => (
-    <div className="space-y-6">
-        <div className="bg-white rounded-2xl p-6 shadow-md">
-            <h3 className="text-xl font-bold mb-4 text-center">Collective Wisdom</h3>
-            <div className="grid grid-cols-1 gap-3">
+    <div className="flex flex-col gap-5">
+        <div className="wisdom-section bg-card rounded-2xl p-6 shadow-md">
+            <h3 className="wisdom-title text-xl font-bold mb-4 text-center">Collective Wisdom</h3>
+            <div className="category-grid grid grid-cols-1 gap-3">
                 {["Teaching Methods", "Study Techniques", "Digital Tools", "Classroom Resources", "Assessment Strategies"].map(category => (
-                    <div key={category} className="bg-gradient-to-r from-accent to-pink-300 p-4 rounded-lg text-center font-semibold cursor-pointer transition-transform hover:-translate-y-1">
+                    <div key={category} className="category-card bg-gradient-to-r from-accent to-primary/30 p-4 rounded-lg text-center font-semibold cursor-pointer transition-transform hover:-translate-y-1">
                         {category}
                     </div>
                 ))}
             </div>
         </div>
-        <div className="bg-gradient-to-br from-primary to-secondary text-white rounded-2xl p-6 text-center shadow-lg">
-            <h3 className="text-xl font-bold mb-2">Share Your Idea</h3>
-            <p className="opacity-90 mb-4 text-sm">Contribute to the community and help fellow educators grow.</p>
-            <Button variant="outline" className="bg-white text-primary w-full hover:bg-white/90">
+        <div className="share-section bg-gradient-to-br from-primary to-secondary text-white rounded-2xl p-6 text-center shadow-lg">
+            <h3 className="share-title text-xl font-bold mb-2">Share Your Idea</h3>
+            <p className="share-description opacity-90 mb-4 text-sm">Contribute to the community and help fellow educators grow.</p>
+            <Button variant="outline" className="share-btn bg-white text-primary w-full hover:bg-white/90">
                 <Lightbulb className="mr-2 h-4 w-4" /> Share Your Wisdom
             </Button>
         </div>
@@ -97,8 +97,8 @@ export default function Home() {
         </section>
 
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 space-y-6">
+        <div className="main-layout grid grid-cols-1 lg:grid-cols-[1fr,350px] gap-6">
+            <div className="lg:col-span-1 space-y-6">
                  {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-xl"/>) :
                     discussions.map(discussion => (
                       <DiscussionCard key={discussion.id} discussion={discussion} />
@@ -110,7 +110,7 @@ export default function Home() {
                     ))
                   }
             </div>
-            <aside className="lg:col-span-1">
+            <aside className="sidebar lg:col-span-1">
                 <Sidebar/>
             </aside>
         </div>
@@ -161,22 +161,29 @@ export default function Home() {
 }
 
 const DiscussionCard = ({ discussion }: { discussion: Discussion }) => (
-    <div className="bg-white rounded-2xl p-6 shadow-md transition-all duration-300 hover:shadow-lg hover:border-primary/30 border-2 border-transparent cursor-pointer">
-        <h3 className="font-bold text-lg mb-2 text-primary">{discussion.title}</h3>
-        <p className="text-sm text-gray-600 line-clamp-2 mb-4">
-            {discussion.messages[0]?.text}
-        </p>
-        <div className="flex justify-between items-center text-xs text-gray-500">
-            <div className="flex items-center gap-2">
-                <Avatar className="h-6 w-6">
-                    <AvatarImage src={discussion.author.avatarUrl} />
-                    <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
-                </Avatar>
+    <div className="discussion-card block bg-card/50 dark:bg-primary/10 rounded-xl p-5 border-l-4 border-accent transition-all duration-300 hover:bg-card hover:shadow-lg hover:translate-x-1 cursor-pointer">
+        <div className="discussion-content mb-3">
+            <h3 className="discussion-title text-lg font-semibold text-foreground mb-2">{discussion.title}</h3>
+            <p className="discussion-text text-sm text-muted-foreground line-clamp-2">
+                {discussion.messages[0]?.text}
+            </p>
+        </div>
+        <div className="discussion-meta flex justify-between items-center text-xs text-muted-foreground/80">
+            <div className="discussion-author flex items-center gap-2">
+                <div className="author-avatar w-6 h-6 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-xs">
+                    {discussion.author.name.charAt(0)}
+                </div>
                 <span>{discussion.author.name}</span>
             </div>
-            <div className="flex items-center gap-4">
-                <span><MessageSquare className="inline h-4 w-4 mr-1" />{discussion.messageCount} replies</span>
-                <span>{discussion.lastActivity as string}</span>
+            <div className="discussion-stats flex items-center gap-4">
+                <span className="stat flex items-center gap-1.5">
+                    <MessageSquare className="inline h-4 w-4 mr-1" />
+                    <span>{discussion.messageCount} replies</span>
+                </span>
+                <span className="stat flex items-center gap-1.5">
+                     <Clock className="h-4 w-4" />
+                    <span>{discussion.lastActivity as string}</span>
+                </span>
             </div>
         </div>
     </div>
