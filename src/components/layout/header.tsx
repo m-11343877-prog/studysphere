@@ -11,7 +11,8 @@ import {
   LogOut,
   Moon,
   Sun,
-  GraduationCap
+  GraduationCap,
+  Plus
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -61,7 +62,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-card/80 px-4 backdrop-blur-sm sm:px-6 h-[60px] flex items-center">
+    <header className="sticky top-0 z-40 w-full border-b bg-white/95 px-4 backdrop-blur-sm sm:px-6 h-[60px] flex items-center shadow-sm">
       <div className="container mx-auto flex h-full items-center">
         <Link href="/" className="mr-6 flex items-center gap-2">
             <GraduationCap className="h-7 w-7 text-primary" />
@@ -106,18 +107,21 @@ export default function Header() {
           </nav>
         )}
 
-        <div className={cn("flex items-center gap-2 ml-auto")}>
-          <Button variant="ghost" size="icon" className="rounded-full h-9 w-9" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+        <div className={cn("flex items-center gap-3 ml-auto")}>
+           <Button variant="ghost" size="icon" className="rounded-full h-9 w-9" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
             <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
             <span className="sr-only">Toggle theme</span>
           </Button>
 
           {isLoggedIn && user ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
                <Button variant="ghost" size="icon" className="rounded-full h-9 w-9">
                   <Bell className="h-5 w-5" />
                   <span className="sr-only">Toggle notifications</span>
+              </Button>
+              <Button asChild className="bg-gradient-to-r from-primary to-secondary text-white rounded-lg hidden sm:flex">
+                <Link href="/discussions/new"><Plus className="mr-2 h-4 w-4"/> New Discussion</Link>
               </Button>
               <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -126,7 +130,6 @@ export default function Header() {
                           <AvatarImage src={user.avatarUrl} alt={user.displayName} />
                           <AvatarFallback className="text-xs">{user.displayName.charAt(0)}</AvatarFallback>
                       </Avatar>
-                      <span className="text-xs font-medium hidden lg:block">{user.displayName}</span>
                   </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
@@ -144,7 +147,7 @@ export default function Header() {
               <Button variant="ghost" size="sm" asChild>
                   <Link href="/login">{t('header.login')}</Link>
               </Button>
-              <Button size="sm" asChild className="signup-button rounded-full font-bold">
+              <Button size="sm" asChild className="bg-gradient-to-r from-primary to-secondary text-white rounded-full font-bold">
                   <Link href="/login">{t('header.signup')}</Link>
               </Button>
             </div>

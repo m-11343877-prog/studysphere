@@ -22,6 +22,29 @@ import { Badge } from "@/components/ui/badge";
 import Logo from '@/components/layout/logo';
 import DashboardPage from "./dashboard/page";
 
+const Sidebar = () => (
+    <div className="space-y-6">
+        <div className="bg-white rounded-2xl p-6 shadow-md">
+            <h3 className="text-xl font-bold mb-4 text-center">Collective Wisdom</h3>
+            <div className="grid grid-cols-1 gap-3">
+                {["Teaching Methods", "Study Techniques", "Digital Tools", "Classroom Resources", "Assessment Strategies"].map(category => (
+                    <div key={category} className="bg-gradient-to-r from-accent to-pink-300 p-4 rounded-lg text-center font-semibold cursor-pointer transition-transform hover:-translate-y-1">
+                        {category}
+                    </div>
+                ))}
+            </div>
+        </div>
+        <div className="bg-gradient-to-br from-primary to-secondary text-white rounded-2xl p-6 text-center shadow-lg">
+            <h3 className="text-xl font-bold mb-2">Share Your Idea</h3>
+            <p className="opacity-90 mb-4 text-sm">Contribute to the community and help fellow educators grow.</p>
+            <Button variant="outline" className="bg-white text-primary w-full hover:bg-white/90">
+                <Lightbulb className="mr-2 h-4 w-4" /> Share Your Wisdom
+            </Button>
+        </div>
+    </div>
+);
+
+
 export default function Home() {
   const { t } = useTranslation();
   const [filter, setFilter] = useState<'community' | 'discussions' | 'dashboard'>('community');
@@ -68,120 +91,29 @@ export default function Home() {
                 <Input
                     type="text"
                     placeholder="Search for keywords, subjects, or topics..."
-                    className="w-full rounded-lg py-6 pl-12 shadow-sm text-base bg-card/80 backdrop-blur-sm"
+                    className="w-full rounded-full py-6 pl-12 shadow-sm text-base bg-card/80 backdrop-blur-sm"
                 />
             </div>
         </section>
 
-        <section className="mb-8">
-            <div className="tabs flex justify-center gap-2 p-1">
-                <Button 
-                    variant={filter === 'community' ? 'default' : 'secondary'}
-                    onClick={() => setFilter('community')}
-                >
-                    Community Members
-                </Button>
-                <Button 
-                    variant={filter === 'discussions' ? 'default' : 'secondary'}
-                    onClick={() => setFilter('discussions')}
-                >
-                    Discussions
-                </Button>
-                 <Button 
-                    variant={filter === 'dashboard' ? 'default' : 'secondary'}
-                    onClick={() => setFilter('dashboard')}
-                >
-                    Dashboard
-                </Button>
-            </div>
-        </section>
 
-        {filter !== 'dashboard' ? (
-          <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Community Members Card */}
-              <Card className="col-span-1 shadow-sm">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg"><Users className="text-primary"/>Community Members</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-12 w-full"/>) :
-                    users.map(user => (
-                      <div key={user.id} className="user-item flex items-center gap-3 p-2 rounded-md transition-colors hover:bg-muted">
-                          <Avatar className="user-avatar h-9 w-9 border-2 border-primary/50">
-                              <AvatarImage src={user.avatarUrl} alt={user.displayName} />
-                              <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
-                          </Avatar>
-                          <div className="user-info">
-                              <h4 className="font-semibold text-sm">{user.displayName}</h4>
-                              <p className="text-xs text-muted-foreground">{user.email}</p>
-                          </div>
-                          <Button variant="outline" size="sm" className="btn btn-outline ml-auto rounded-md text-xs h-8" asChild>
-                            <Link href={`/profile/${user.id}`}>View</Link>
-                          </Button>
-                      </div>
-                    ))
-                  }
-                   <div className="text-center pt-2">
-                      <Button asChild size="sm">
-                          <Link href="/people">View All Members</Link>
-                      </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Discussions Card */}
-              <Card className="col-span-1 shadow-sm">
-                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg"><MessageSquare className="text-primary"/>Community Discussions</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {loading ? Array.from({length: 2}).map((_, i) => <Skeleton key={i} className="h-20 w-full"/>) :
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 space-y-6">
+                 {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-xl"/>) :
                     discussions.map(discussion => (
-                      <div key={discussion.id} className="discussion-item p-3 rounded-md border transition-colors hover:border-primary/50">
-                          <h4 className="discussion-title font-semibold line-clamp-1 text-sm">{discussion.title}</h4>
-                          <p className="discussion-meta text-xs text-muted-foreground">by {discussion.author.name}</p>
-                          <div className="discussion-stats flex gap-3 text-xs mt-1 text-muted-foreground">
-                              <span>{discussion.messageCount} replies</span>
-                              <span>{discussion.lastActivity as string}</span>
-                          </div>
-                      </div>
+                      <DiscussionCard key={discussion.id} discussion={discussion} />
                     ))
                   }
-                   <div className="text-center pt-2">
-                      <Button asChild size="sm">
-                          <Link href="/discussions/new"><PlusCircle className="mr-2 h-4 w-4" /> New Discussion</Link>
-                      </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Collective Wisdom Card */}
-              <Card className="col-span-1 shadow-sm">
-                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg"><BrainCircuit className="text-primary"/>Collective Wisdom</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                   <div className="wisdom-categories flex flex-wrap gap-2">
-                      <Badge variant="secondary" className="category">Teaching Methods</Badge>
-                      <Badge variant="secondary" className="category">Study Techniques</Badge>
-                      <Badge variant="secondary" className="category">Digital Tools</Badge>
-                  </div>
-                  <div className="share-box p-3 rounded-md bg-muted/50 border border-primary/20 text-center">
-                      <Lightbulb className="mx-auto h-6 w-6 text-primary mb-1"/>
-                      <h4 className="font-semibold mb-1 text-sm">Share Your Idea</h4>
-                      <p className="text-xs text-muted-foreground mb-3">Contribute to the community.</p>
-                      <Button size="sm" asChild>
-                          <Link href="/posts">Share Your Wisdom</Link>
-                      </Button>
-                  </div>
-                </CardContent>
-              </Card>
-          </section>
-        ) : (
-          <section>
-              <DashboardPage />
-          </section>
-        )}
+                   {loading ? Array.from({length: 3}).map((_, i) => <Skeleton key={i} className="h-32 w-full rounded-xl"/>) :
+                    posts.map(post => (
+                      <PostCard key={post.id} post={post} />
+                    ))
+                  }
+            </div>
+            <aside className="lg:col-span-1">
+                <Sidebar/>
+            </aside>
+        </div>
         
       </main>
       <footer className="bg-card border-t mt-12">
@@ -227,3 +159,47 @@ export default function Home() {
     </div>
   );
 }
+
+const DiscussionCard = ({ discussion }: { discussion: Discussion }) => (
+    <div className="bg-white rounded-2xl p-6 shadow-md transition-all duration-300 hover:shadow-lg hover:border-primary/30 border-2 border-transparent cursor-pointer">
+        <h3 className="font-bold text-lg mb-2 text-primary">{discussion.title}</h3>
+        <p className="text-sm text-gray-600 line-clamp-2 mb-4">
+            {discussion.messages[0]?.text}
+        </p>
+        <div className="flex justify-between items-center text-xs text-gray-500">
+            <div className="flex items-center gap-2">
+                <Avatar className="h-6 w-6">
+                    <AvatarImage src={discussion.author.avatarUrl} />
+                    <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span>{discussion.author.name}</span>
+            </div>
+            <div className="flex items-center gap-4">
+                <span><MessageSquare className="inline h-4 w-4 mr-1" />{discussion.messageCount} replies</span>
+                <span>{discussion.lastActivity as string}</span>
+            </div>
+        </div>
+    </div>
+);
+
+
+const PostCard = ({ post }: { post: Post }) => (
+    <div className="bg-white rounded-2xl p-6 shadow-md transition-all duration-300 hover:shadow-lg hover:border-primary/30 border-2 border-transparent cursor-pointer">
+        <h3 className="font-bold text-lg mb-2 text-primary">{post.title}</h3>
+        <p className="text-sm text-gray-600 line-clamp-2 mb-4">{post.content}</p>
+        <div className="flex justify-between items-center text-xs text-gray-500">
+            <div className="flex items-center gap-2">
+                <Avatar className="h-6 w-6">
+                    <AvatarImage src={post.author.avatarUrl} />
+                    <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span>{post.author.name}</span>
+            </div>
+            <div className="flex items-center gap-4">
+                <span className="flex items-center gap-1">
+                  <Badge variant="secondary">{post.subject}</Badge>
+                </span>
+            </div>
+        </div>
+    </div>
+);
