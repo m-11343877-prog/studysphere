@@ -21,7 +21,7 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
   const { t } = useTranslation();
   const { isLoggedIn } = useAuth();
   const { toast } = useToast();
-  const [optimisticVotes, setOptimisticVotes] = useState(discussion.votes || 0);
+  const [optimisticVotes, setOptimisticVotes] = useState(discussion.votes ?? 0);
   const [voteType, setVoteType] = useState<'up' | 'down' | null>(null);
 
   const handleVote = async (type: 'upvote' | 'downvote') => {
@@ -69,50 +69,50 @@ export default function DiscussionCard({ discussion }: DiscussionCardProps) {
 
 
   return (
-    <div className="bg-card rounded-2xl p-6 shadow-lg border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 group">
+    <div className="bg-card rounded-lg p-4 shadow-sm border transition-all duration-300 hover:border-primary/40 hover:shadow-md group">
         <div className="flex gap-4">
-            <div className="flex flex-col items-center gap-1">
-                <Button variant="ghost" size="icon" className={cn("rounded-full text-muted-foreground hover:bg-accent/10 hover:text-accent", voteType === 'up' && 'bg-accent/20 text-accent')} onClick={() => handleVote('upvote')}>
-                    <ArrowUp className="h-5 w-5" />
+            <div className="flex flex-col items-center gap-1 text-center w-12">
+                <Button variant="ghost" size="icon" className={cn("rounded-full h-7 w-7 text-muted-foreground hover:bg-accent/10 hover:text-accent", voteType === 'up' && 'bg-accent/20 text-accent')} onClick={() => handleVote('upvote')}>
+                    <ArrowUp className="h-4 w-4" />
                 </Button>
                 <span className={cn(
-                    "font-bold text-lg",
+                    "font-bold text-base",
                     optimisticVotes > 0 && "text-accent",
                     optimisticVotes === 0 && "text-muted-foreground",
-                    optimisticVotes < 0 && "text-secondary"
+                    optimisticVotes < 0 && "text-destructive"
                 )}>
                     {optimisticVotes}
                 </span>
-                <Button variant="ghost" size="icon" className={cn("rounded-full text-muted-foreground hover:bg-secondary/10 hover:text-secondary", voteType === 'down' && 'bg-secondary/20 text-secondary')} onClick={() => handleVote('downvote')}>
-                    <ArrowDown className="h-5 w-5" />
+                <Button variant="ghost" size="icon" className={cn("rounded-full h-7 w-7 text-muted-foreground hover:bg-destructive/10 hover:text-destructive", voteType === 'down' && 'bg-destructive/20 text-destructive')} onClick={() => handleVote('downvote')}>
+                    <ArrowDown className="h-4 w-4" />
                 </Button>
             </div>
             <div className="flex-1">
                 <Link href={`/discussions/${discussion.id}`}>
-                    <h3 className="font-semibold text-lg md:text-xl group-hover:text-primary transition-colors line-clamp-2">
+                    <h3 className="font-semibold text-base group-hover:text-primary transition-colors line-clamp-2">
                         {discussion.title}
                     </h3>
                 </Link>
-                <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+                <p className="text-sm text-muted-foreground mt-1 line-clamp-1 text-xs">
                     {discussion.messages && discussion.messages[0]?.text || ''}
                 </p>
 
-                <div className="flex items-center justify-between mt-4">
-                    <div className="flex items-center gap-2 text-xs md:text-sm text-muted-foreground">
-                        <Link href={`/profile/${discussion.author.id}`} className="flex items-center gap-2 hover:underline">
-                            <Avatar className="h-7 w-7">
+                <div className="flex items-center justify-between mt-3">
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <Link href={`/profile/${discussion.author.id}`} className="flex items-center gap-1.5 hover:underline">
+                            <Avatar className="h-5 w-5">
                                 <AvatarImage src={discussion.author.avatarUrl} alt={discussion.author.name} />
-                                <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
+                                <AvatarFallback className="text-xs">{discussion.author.name.charAt(0)}</AvatarFallback>
                             </Avatar>
-                            <span className="font-medium text-foreground">{discussion.author.name}</span>
+                            <span className="font-medium text-foreground text-xs">{discussion.author.name}</span>
                         </Link>
                         <span>·</span>
                         <span>{discussion.createdAt as string}</span>
                     </div>
 
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1.5">
-                            <MessageSquare className="h-4 w-4" />
+                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <div className="flex items-center gap-1">
+                            <MessageSquare className="h-3 w-3" />
                             <span>{discussion.messageCount}</span>
                         </div>
                     </div>

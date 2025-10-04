@@ -67,35 +67,35 @@ export default function PostsPage() {
 
 
     return (
-        <div className="container mx-auto px-4 py-8">
-            <section className="hero text-center mb-12 p-6 rounded-lg bg-card/80 backdrop-blur-sm shadow-lg relative overflow-hidden">
+        <div className="container mx-auto px-4 py-4">
+            <section className="hero text-center mb-6 p-5 rounded-lg bg-card/80 backdrop-blur-sm shadow-sm relative overflow-hidden">
                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 -z-10"></div>
-                <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight text-primary mb-4">
+                <h1 className="text-2xl font-bold font-headline tracking-tight text-primary mb-2">
                   {t('share.title')}
                 </h1>
-                <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                <p className="text-sm text-muted-foreground max-w-xl mx-auto">
                   {t('share.description')}
                 </p>
             </section>
 
-            <div className="max-w-2xl mx-auto relative mb-6">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <div className="max-w-xl mx-auto relative mb-4">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                     type="text"
                     placeholder="Search for keywords, subjects, or grade levels..."
-                    className="w-full rounded-full p-6 pl-12 shadow-md text-base"
+                    className="w-full rounded-lg p-2 pl-9 text-sm"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
             </div>
 
-            <div className="flex justify-center gap-2 mb-8">
-                 <Button variant={activeFilter === 'all' ? 'default' : 'outline'} onClick={() => setActiveFilter('all')}>All</Button>
-                 <Button variant={activeFilter === 'method' ? 'default' : 'outline'} onClick={() => setActiveFilter('method')}>Teaching Methods</Button>
-                 <Button variant={activeFilter === 'knowledge' ? 'default' : 'outline'} onClick={() => setActiveFilter('knowledge')}>Knowledge</Button>
+            <div className="flex justify-center gap-2 mb-6">
+                 <Button size="sm" variant={activeFilter === 'all' ? 'default' : 'outline'} onClick={() => setActiveFilter('all')}>All</Button>
+                 <Button size="sm" variant={activeFilter === 'method' ? 'default' : 'outline'} onClick={() => setActiveFilter('method')}>Teaching Methods</Button>
+                 <Button size="sm" variant={activeFilter === 'knowledge' ? 'default' : 'outline'} onClick={() => setActiveFilter('knowledge')}>Knowledge</Button>
             </div>
 
-            <Accordion type="single" collapsible value={isFormOpen ? "item-1" : ""} onValueChange={(value) => setIsFormOpen(!!value)} className="w-full mb-12">
+            <Accordion type="single" collapsible value={isFormOpen ? "item-1" : ""} onValueChange={(value) => setIsFormOpen(!!value)} className="w-full mb-6">
               <AccordionItem value="item-1" className="border-none">
                 <AccordionContent>
                   <ContentModerationForm onPostCreated={() => {
@@ -108,17 +108,17 @@ export default function PostsPage() {
 
 
             {loading ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {Array.from({ length: 3 }).map((_, i) => (
-                        <div key={i} className="space-y-4">
-                            <Skeleton className="h-48 w-full" />
-                            <Skeleton className="h-6 w-3/4" />
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                    {Array.from({ length: 4 }).map((_, i) => (
+                        <div key={i} className="space-y-3">
+                            <Skeleton className="h-32 w-full" />
+                            <Skeleton className="h-5 w-3/4" />
                             <Skeleton className="h-4 w-1/2" />
                         </div>
                     ))}
                 </div>
             ) : filteredPosts.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {filteredPosts.map((post) => (
                         <PostCard key={post.id} post={post} />
                     ))}
@@ -133,9 +133,9 @@ export default function PostsPage() {
             {!isFormOpen && (
                  <button 
                     onClick={() => setIsFormOpen(true)}
-                    className="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-gradient-to-br from-primary to-accent text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110"
+                    className="fixed bottom-4 right-4 h-12 w-12 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110"
                 >
-                    <Plus className="h-7 w-7"/>
+                    <Plus className="h-6 w-6"/>
                  </button>
             )}
         </div>

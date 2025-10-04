@@ -103,47 +103,47 @@ export default function DiscussionsPage() {
 
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <section className="hero text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold font-headline tracking-tight text-primary mb-4">
+    <div className="container mx-auto px-4 py-4">
+      <section className="hero text-center mb-6 p-5 rounded-lg bg-card/80 backdrop-blur-sm shadow-sm">
+        <h1 className="text-2xl font-bold font-headline tracking-tight text-primary mb-2">
           {t('discussions.title')}
         </h1>
-        <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+        <p className="text-sm text-muted-foreground max-w-xl mx-auto">
           {t('discussions.description')}
         </p>
       </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
          {/* Filters Sidebar */}
-        <aside className="col-span-1 md:sticky top-24 h-fit">
-           <div className="bg-card rounded-2xl p-6 shadow-lg border">
-                <h3 className="text-lg font-semibold mb-4 flex items-center gap-2"><Filter className="h-5 w-5 text-primary"/> Filter Discussions</h3>
-                <div className="space-y-2">
-                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Latest'} onClick={() => sortDiscussions('Latest')}>
+        <aside className="col-span-1 md:sticky top-20 h-fit">
+           <div className="bg-card rounded-lg p-4 shadow-sm border">
+                <h3 className="text-base font-semibold mb-3 flex items-center gap-2"><Filter className="h-4 w-4 text-primary"/> Filter Discussions</h3>
+                <div className="space-y-1">
+                    <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Latest'} onClick={() => sortDiscussions('Latest')}>
                         <Clock className="mr-2 h-4 w-4"/> Latest
                     </Button>
-                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Most Popular'} onClick={() => sortDiscussions('Most Popular')}>
+                    <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Most Popular'} onClick={() => sortDiscussions('Most Popular')}>
                         <Flame className="mr-2 h-4 w-4"/> Most Popular
                     </Button>
-                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Trending'} onClick={() => sortDiscussions('Trending')}>
+                     <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Trending'} onClick={() => sortDiscussions('Trending')}>
                         <LineChart className="mr-2 h-4 w-4"/> Trending
                     </Button>
-                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Unanswered'} onClick={() => sortDiscussions('Unanswered')}>
+                     <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 data-[active=true]:bg-primary/10 data-[active=true]:text-primary" data-active={activeSort === 'Unanswered'} onClick={() => sortDiscussions('Unanswered')}>
                         <HelpCircle className="mr-2 h-4 w-4"/> Unanswered
                     </Button>
                 </div>
-                 <h3 className="text-lg font-semibold my-4 flex items-center gap-2"><Search className="h-5 w-5 text-primary"/> Categories</h3>
-                 <div className="space-y-2">
-                    <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                 <h3 className="text-base font-semibold my-3 flex items-center gap-2"><Search className="h-4 w-4 text-primary"/> Categories</h3>
+                 <div className="space-y-1">
+                    <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
                         <Book className="mr-2 h-4 w-4"/> Study Tips
                     </Button>
-                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                     <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
                         <User className="mr-2 h-4 w-4"/> Teaching Methods
                     </Button>
-                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                     <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
                         <Laptop className="mr-2 h-4 w-4"/> Digital Tools
                     </Button>
-                     <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
+                     <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10">
                         <GraduationCap className="mr-2 h-4 w-4"/> Curriculum
                     </Button>
                 </div>
@@ -153,17 +153,17 @@ export default function DiscussionsPage() {
         {/* Main Content */}
         <div className="col-span-1 md:col-span-3">
              {/* Create Discussion */}
-            <div className="bg-card rounded-2xl p-6 shadow-lg border mb-8">
-                <h3 className="text-lg font-semibold mb-3 flex items-center gap-2"><PlusCircle className="h-5 w-5 text-primary"/> Start a Discussion</h3>
+            <div className="bg-card rounded-lg p-4 shadow-sm border mb-6">
+                <h3 className="text-base font-semibold mb-2 flex items-center gap-2"><PlusCircle className="h-4 w-4 text-primary"/> Start a Discussion</h3>
                 <Textarea 
                     placeholder="What's on your mind?"
-                    className="min-h-[100px] mb-4"
+                    className="min-h-[80px] mb-3"
                     value={newDiscussion}
                     onChange={(e) => setNewDiscussion(e.target.value)}
                     disabled={isSubmitting}
                 />
                  <div className="flex justify-end">
-                    <Button onClick={handleCreateDiscussion} disabled={isSubmitting}>
+                    <Button size="sm" onClick={handleCreateDiscussion} disabled={isSubmitting}>
                         {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin"/>}
                         Post Discussion
                     </Button>
@@ -175,7 +175,7 @@ export default function DiscussionsPage() {
                     <Loader2 className="h-8 w-8 animate-spin" />
                 </div>
             ) : (
-                <div className="space-y-6">
+                <div className="space-y-4">
                     {discussions.map((discussion) => (
                         <DiscussionCard key={discussion.id} discussion={discussion} />
                     ))}

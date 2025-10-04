@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { Post } from '@/lib/types';
-import { Heart, MessageCircle, ArrowRight } from 'lucide-react';
+import { Heart, MessageCircle, ArrowRight, BookOpen, BrainCircuit } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 
 type PostCardProps = {
@@ -26,53 +26,48 @@ export default function PostCard({ post }: PostCardProps) {
   
   const postType = post.type === 'method' ? t('post.type_method_short') : t('post.type_knowledge_short');
   const commentCount = Array.isArray(post.comments) ? post.comments.length : 0;
+  const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-lg hover:shadow-2xl rounded-2xl bg-card border group hover:-translate-y-2">
+    <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-lg border group hover:-translate-y-1">
       <CardHeader className="p-0 relative">
         <Link href={`/posts/${post.id}`}>
-            <div className="relative h-48 w-full">
-                <Image
-                    src={post.imageUrl}
-                    alt={post.title}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={post.imageHint}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div className="relative h-36 w-full">
+               <div className="w-full h-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                 <Icon className="h-12 w-12 text-primary-foreground/50"/>
+               </div>
             </div>
         </Link>
-         <Badge className="absolute top-4 right-4">{postType}</Badge>
       </CardHeader>
       
-      <CardContent className="p-6 flex flex-col flex-grow">
-        <div className="flex flex-wrap gap-2 mb-4">
-            <Badge variant="secondary">{post.subject}</Badge>
-            <Badge variant="secondary">{post.gradeLevel}</Badge>
+      <CardContent className="p-4 flex flex-col flex-grow">
+        <div className="flex flex-wrap gap-1 mb-2">
+            <Badge variant="outline" className="text-xs">{post.subject}</Badge>
+            <Badge variant="outline" className="text-xs">{post.gradeLevel}</Badge>
         </div>
-        <CardTitle className="font-bold text-lg leading-tight line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+        <CardTitle className="font-semibold text-base leading-tight line-clamp-2 mb-2 group-hover:text-primary transition-colors">
             <Link href={`/posts/${post.id}`}>{post.title}</Link>
         </CardTitle>
-        <div className="flex-grow"></div>
+        <p className="text-xs text-muted-foreground line-clamp-2 flex-grow">{post.content}</p>
       </CardContent>
-      <CardFooter className="p-6 pt-0 flex justify-between items-center">
-        <Link href={`/profile/${post.author.id}`} className="flex items-center gap-3">
-          <Avatar className="h-10 w-10">
+
+      <CardFooter className="p-3 pt-0 flex justify-between items-center bg-muted/50">
+        <Link href={`/profile/${post.author.id}`} className="flex items-center gap-2">
+          <Avatar className="h-6 w-6">
             <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
-            <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
+            <AvatarFallback className="text-xs">{post.author.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div>
-            <p className="text-sm font-semibold text-foreground">{post.author.name}</p>
-            <p className="text-xs text-muted-foreground">{post.createdAt as string}</p>
+            <p className="text-xs font-semibold text-foreground">{post.author.name}</p>
           </div>
         </Link>
-         <div className="flex items-center gap-4 text-muted-foreground">
-            <span className="flex items-center gap-1.5 text-sm">
-                <Heart className="h-4 w-4" />
+         <div className="flex items-center gap-3 text-muted-foreground">
+            <span className="flex items-center gap-1 text-xs">
+                <Heart className="h-3 w-3" />
                 {post.likesCount}
             </span>
-            <span className="flex items-center gap-1.5 text-sm">
-                <MessageCircle className="h-4 w-4" />
+            <span className="flex items-center gap-1 text-xs">
+                <MessageCircle className="h-3 w-3" />
                 {commentCount}
             </span>
         </div>

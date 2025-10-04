@@ -104,7 +104,7 @@ export default function LoginPage() {
 
     return (
         <div className="flex min-h-screen items-center justify-center body-bg p-5">
-            <div className="container">
+            <div className="container-auth">
                 {/* Welcome Section */}
                 <div className="welcome-section">
                      <div className="floating-icon icon-1">
