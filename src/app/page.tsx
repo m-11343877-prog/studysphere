@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Users, MessageSquare, BrainCircuit, Lightbulb, PlusCircle, Facebook, Twitter, Instagram, Linkedin, ChevronRight, LayoutGrid } from "lucide-react";
+import { Search, Users, MessageSquare, BrainCircuit, Lightbulb, PlusCircle, Facebook, Twitter, Instagram, Linkedin, ChevronRight, LayoutGrid, Clock } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import Link from "next/link";
 import {
@@ -165,7 +165,7 @@ const DiscussionCard = ({ discussion }: { discussion: Discussion }) => (
         <div className="discussion-content mb-3">
             <h3 className="discussion-title text-lg font-semibold text-foreground mb-2">{discussion.title}</h3>
             <p className="discussion-text text-sm text-muted-foreground line-clamp-2">
-                {discussion.messages[0]?.text}
+                {discussion.messages && discussion.messages[0]?.text || ''}
             </p>
         </div>
         <div className="discussion-meta flex justify-between items-center text-xs text-muted-foreground/80">
