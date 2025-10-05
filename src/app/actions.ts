@@ -2,9 +2,10 @@
 'use server';
 
 import { z } from 'zod';
-import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost } from '@/lib/firestore-service';
+import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost, deletePost } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 
 const postSchema = z.object({
   title: z.string(),
@@ -153,4 +154,22 @@ export async function addCommentAction(values: z.infer<typeof commentSchema>) {
 
   // Revalidate the post page to show the new comment
   revalidatePath(`/posts/${values.postId}`);
+}
+
+const deletePostSchema = z.object({
+    postId: z.string(),
+    authorId: z.string(),
+});
+
+export async function deletePostAction(values: z.infer<typeof deletePostSchema>) {
+    const validation = deletePostSchema.safeParse(values);
+    if (!validation.success) {
+        throw new Error("Invalid input.");
+    }
+    
+    await deletePost(values.postId, values.authorId);
+
+    revalidatePath('/posts');
+    revalidatePath('/');
+    redirect('/posts');
 }

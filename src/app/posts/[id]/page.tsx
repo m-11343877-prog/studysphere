@@ -4,25 +4,44 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Post } from '@/lib/types';
 import { getPost } from '@/lib/firestore-service';
-import { notFound, useParams } from 'next/navigation';
+import { notFound, useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import CommentSection from '@/components/comment-section';
 import { Separator } from '@/components/ui/separator';
-import { Loader2, BookOpen, BrainCircuit } from 'lucide-react';
+import { Loader2, BookOpen, BrainCircuit, Trash2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import ReactMarkdown from 'react-markdown';
+import { useAuth } from '@/contexts/auth-context';
+import { Button } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { deletePostAction } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
 
 export default function PostDetailPage() {
   const { t } = useTranslation();
   const params = useParams();
+  const router = useRouter();
+  const { toast } = useToast();
   const id = params.id as string;
+  const { user: currentUser } = useAuth();
   
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const fetchPost = useCallback(async () => {
     setLoading(true);
@@ -46,6 +65,24 @@ export default function PostDetailPage() {
     fetchPost();
   }, [id, fetchPost]);
 
+  const handleDeletePost = async () => {
+    if (!post || !currentUser || currentUser.id !== post.authorId) {
+      toast({ title: "Error", description: "You are not authorized to delete this post.", variant: "destructive" });
+      return;
+    }
+    setIsDeleting(true);
+    try {
+      await deletePostAction({ postId: post.id, authorId: currentUser.id });
+      toast({ title: "Success", description: "Your contribution has been deleted." });
+      // The action will redirect, but we can push here as a fallback
+      router.push('/posts');
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to delete the post. Please try again.", variant: "destructive" });
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   if (loading) {
     return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
@@ -54,7 +91,7 @@ export default function PostDetailPage() {
     return notFound();
   }
   
-  const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
+  const isAuthor = currentUser?.id === post.authorId;
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
@@ -72,10 +109,38 @@ export default function PostDetailPage() {
         )}
         <div className="p-6 md:p-8">
           <header className="mb-6">
-            <div className="flex flex-wrap gap-2 mb-4">
-              <Badge variant="secondary">{post.subject}</Badge>
-              <Badge variant="secondary">{post.gradeLevel}</Badge>
-              <Badge variant="secondary">{post.type === 'method' ? t('post.type_method') : t('post.type_knowledge')}</Badge>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="flex flex-wrap gap-2 mb-4">
+                    <Badge variant="secondary">{post.subject}</Badge>
+                    <Badge variant="secondary">{post.gradeLevel}</Badge>
+                    <Badge variant="secondary">{post.type === 'method' ? t('post.type_method') : t('post.type_knowledge')}</Badge>
+                </div>
+                {isAuthor && (
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="destructive" size="sm" className="flex items-center gap-2">
+                                <Trash2 className="h-4 w-4" />
+                                <span>Delete</span>
+                            </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                This action cannot be undone. This will permanently delete your contribution
+                                and remove your data from our servers.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+                                <AlertDialogAction onClick={handleDeletePost} disabled={isDeleting}>
+                                {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                Continue
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                )}
             </div>
             <h1 className="text-3xl md:text-4xl font-bold font-headline tracking-tight text-primary">
               {post.title}

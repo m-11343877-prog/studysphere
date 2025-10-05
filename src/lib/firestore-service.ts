@@ -19,6 +19,7 @@ import {
   increment,
   arrayUnion,
   arrayRemove,
+  deleteDoc,
 } from 'firebase/firestore';
 import type { Post, User, Discussion, DiscussionMessage, Comment } from './types';
 import { notFound } from 'next/navigation';
@@ -141,6 +142,33 @@ export async function addCommentToPost(data: { postId: string, text: string, aut
     batch.update(userRef, {
         points: increment(1) // Award 1 point for a comment
     });
+
+    await batch.commit();
+}
+
+export async function deletePost(postId: string, userId: string): Promise<void> {
+    const postRef = doc(db, 'posts', postId);
+    const postSnap = await getDoc(postRef);
+
+    if (!postSnap.exists() || postSnap.data().authorId !== userId) {
+        throw new Error("Post not found or user not authorized to delete.");
+    }
+
+    const batch = writeBatch(db);
+
+    // 1. Delete the post document
+    batch.delete(postRef);
+
+    // 2. Decrement user points
+    const userRef = doc(db, 'users', userId);
+    batch.update(userRef, {
+        points: increment(-10) // Deduct 10 points for deleting a post
+    });
+    
+    // Note: Deleting subcollections (like comments) from the client/server-side SDK is complex.
+    // A better approach is using a Firebase Cloud Function triggered on document deletion.
+    // For this implementation, we will delete the main post and accept orphaned comments,
+    // which won't be visible anyway once the post is gone.
 
     await batch.commit();
 }
