@@ -106,12 +106,13 @@ export async function getPost(id: string): Promise<Post | null> {
   return formatTimestamps(post);
 }
 
-export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments' | 'likesCount'>): Promise<string> {
+export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments' | 'likesCount' | 'likers'>): Promise<string> {
   const postsCol = collection(db, 'posts');
   const newPostData = {
     ...post,
     createdAt: serverTimestamp(),
     likesCount: 0,
+    likers: [],
   };
   const docRef = await addDoc(postsCol, newPostData);
   
@@ -169,6 +170,41 @@ export async function deletePost(postId: string, userId: string): Promise<void> 
     // A better approach is using a Firebase Cloud Function triggered on document deletion.
     // For this implementation, we will delete the main post and accept orphaned comments,
     // which won't be visible anyway once the post is gone.
+
+    await batch.commit();
+}
+
+export async function updatePostLike(postId: string, userId: string): Promise<void> {
+    const postRef = doc(db, 'posts', postId);
+    const postSnap = await getDoc(postRef);
+
+    if (!postSnap.exists()) {
+        throw new Error("Post not found");
+    }
+
+    const postData = postSnap.data();
+    const likers = postData.likers || [];
+    const userHasLiked = likers.includes(userId);
+
+    const batch = writeBatch(db);
+
+    if (userHasLiked) {
+        // User is unliking the post
+        batch.update(postRef, { 
+            likers: arrayRemove(userId),
+            likesCount: increment(-1)
+        });
+        // Deduct points from post author
+        batch.update(doc(db, 'users', postData.authorId), { points: increment(-1) });
+    } else {
+        // User is liking the post
+        batch.update(postRef, {
+            likers: arrayUnion(userId),
+            likesCount: increment(1)
+        });
+        // Award points to post author
+        batch.update(doc(db, 'users', postData.authorId), { points: increment(1) });
+    }
 
     await batch.commit();
 }

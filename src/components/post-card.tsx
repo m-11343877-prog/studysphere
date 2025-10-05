@@ -12,10 +12,14 @@ import {
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import type { Post } from '@/lib/types';
-import { Heart, MessageCircle, ArrowRight, BookOpen, BrainCircuit } from 'lucide-react';
+import { Heart, MessageCircle, BookOpen, BrainCircuit } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { useAuth } from '@/contexts/auth-context';
+import { useToast } from '@/hooks/use-toast';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
+import { handlePostLikeAction } from '@/app/actions';
 
 type PostCardProps = {
   post: Post;
@@ -23,11 +27,37 @@ type PostCardProps = {
 
 export default function PostCard({ post }: PostCardProps) {
   const { t } = useTranslation();
-  
-  const postType = post.type === 'method' ? t('post.type_method_short') : t('post.type_knowledge_short');
-  const commentCount = Array.isArray(post.comments) ? post.comments.length : 0;
-  const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
+  const { user, isLoggedIn } = useAuth();
+  const { toast } = useToast();
 
+  const [localLikes, setLocalLikes] = useState(post.likesCount || 0);
+  const [isLiked, setIsLiked] = useState(user ? (post.likers || []).includes(user.id) : false);
+
+  const handleLike = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!isLoggedIn || !user) {
+      toast({ title: "Please log in to like a post.", variant: "destructive" });
+      return;
+    }
+
+    // Optimistic UI update
+    setIsLiked(!isLiked);
+    setLocalLikes(isLiked ? localLikes - 1 : localLikes + 1);
+
+    try {
+      await handlePostLikeAction({ postId: post.id, userId: user.id });
+    } catch (error) {
+      // Revert UI on error
+      setIsLiked(isLiked);
+      setLocalLikes(localLikes);
+      toast({ title: "Failed to update like", description: "Please try again.", variant: "destructive" });
+    }
+  };
+
+  const commentCount = Array.isArray(post.comments) ? post.comments.length : 0;
+  
   return (
     <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-lg border group hover:-translate-y-1">
       {post.imageUrl && (
@@ -70,14 +100,14 @@ export default function PostCard({ post }: PostCardProps) {
           </div>
         </Link>
          <div className="flex items-center gap-3 text-muted-foreground">
-            <span className="flex items-center gap-1 text-xs">
-                <Heart className="h-3 w-3" />
-                {post.likesCount}
-            </span>
-            <span className="flex items-center gap-1 text-xs">
+            <button onClick={handleLike} className={cn("flex items-center gap-1 text-xs transition-colors", isLiked ? "text-red-500" : "hover:text-red-500")}>
+                <Heart className={cn("h-3 w-3", isLiked && "fill-current")} />
+                {localLikes}
+            </button>
+            <Link href={`/posts/${post.id}`} className="flex items-center gap-1 text-xs hover:text-primary">
                 <MessageCircle className="h-3 w-3" />
                 {commentCount}
-            </span>
+            </Link>
         </div>
       </CardFooter>
     </Card>

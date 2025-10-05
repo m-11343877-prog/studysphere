@@ -35,6 +35,7 @@ export type Post = {
   type: 'method' | 'knowledge';
   comments: Comment[]; // This would likely be a sub-collection
   likesCount: number;
+  likers: string[]; // Array of user IDs who liked the post
   imageUrl?: string;
   imageHint?: string;
 };

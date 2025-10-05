@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost, deletePost } from '@/lib/firestore-service';
+import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost, deletePost, updatePostLike } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -172,4 +172,23 @@ export async function deletePostAction(values: z.infer<typeof deletePostSchema>)
     revalidatePath('/posts');
     revalidatePath('/');
     redirect('/posts');
+}
+
+
+const likePostSchema = z.object({
+  postId: z.string(),
+  userId: z.string(),
+});
+
+export async function handlePostLikeAction(values: z.infer<typeof likePostSchema>) {
+    const validation = likePostSchema.safeParse(values);
+    if (!validation.success) {
+        throw new Error("Invalid input.");
+    }
+    
+    await updatePostLike(values.postId, values.userId);
+
+    // Revalidate relevant pages
+    revalidatePath('/posts');
+    revalidatePath(`/posts/${values.postId}`);
 }
