@@ -23,9 +23,9 @@ const AppSidebar = () => {
     const menuItems = [
         { href: "/discussions", label: t('header.discussions'), icon: MessageSquare },
         { href: "/posts", label: t('header.share'), icon: PlusCircle },
+        { href: "/shop", label: t('header.shop'), icon: ShoppingBag },
         { href: "/leaderboard", label: t('header.leaderboard'), icon: Trophy },
         { href: "/people", label: t('header.people'), icon: Users },
-        { href: "/shop", label: t('header.shop'), icon: ShoppingBag },
         { href: "/about", label: t('header.about'), icon: Info },
     ];
     
