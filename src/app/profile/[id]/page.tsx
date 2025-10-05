@@ -37,6 +37,7 @@ import { notFound, useParams } from "next/navigation";
 import { useSettings } from "@/contexts/settings-context";
 import { cn } from "@/lib/utils";
 import { format } from 'date-fns';
+import { useToast } from "@/hooks/use-toast";
 
 // SVG Icons
 const CameraIcon = () => (
@@ -84,6 +85,7 @@ export default function ProfilePage() {
   const { theme } = useSettings();
   const params = useParams();
   const userId = params.id as string;
+  const { toast } = useToast();
 
   const [profileUser, setProfileUser] = useState<User | null>(null);
   const [pageLoading, setPageLoading] = useState(true);
@@ -154,14 +156,48 @@ export default function ProfilePage() {
 
   const handleAvatarUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const newAvatarUrl = e.target?.result as string;
-        setEditAvatarUrl(newAvatarUrl);
-      };
-      reader.readAsDataURL(file);
+    if (!file) return;
+
+    if (file.size > 2 * 1024 * 1024) { // 2MB limit
+        toast({
+            title: "File too large",
+            description: "Please upload an image smaller than 2MB.",
+            variant: "destructive",
+        });
+        return;
     }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = document.createElement('img');
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_WIDTH = 200;
+            const MAX_HEIGHT = 200;
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height) {
+                if (width > MAX_WIDTH) {
+                    height *= MAX_WIDTH / width;
+                    width = MAX_WIDTH;
+                }
+            } else {
+                if (height > MAX_HEIGHT) {
+                    width *= MAX_HEIGHT / height;
+                    height = MAX_HEIGHT;
+                }
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx?.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL(file.type);
+            setEditAvatarUrl(dataUrl);
+        };
+        img.src = e.target?.result as string;
+    };
+    reader.readAsDataURL(file);
   };
   
   const handleBannerChange = async (bannerUrl: string) => {
@@ -175,6 +211,14 @@ export default function ProfilePage() {
   const handleBannerUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && profileUser) {
+      if (file.size > 2 * 1024 * 1024) { // 2MB limit
+        toast({
+            title: "File too large",
+            description: "Please upload an image smaller than 2MB.",
+            variant: "destructive",
+        });
+        return;
+    }
       const reader = new FileReader();
       reader.onload = (e) => {
         const bannerUrl = e.target?.result as string;
