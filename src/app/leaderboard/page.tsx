@@ -113,7 +113,7 @@ const CountdownTimer = () => {
         const calculateTimeLeft = () => {
             const now = new Date();
             const nextMonday = new Date();
-            nextMonday.setDate(now.getDate() + ((1 + 7 - now.getDay()) % 7 || 7));
+            nextMonday.setDate(now.getDate() + (1 + 7 - now.getDay()) % 7 || 7);
             nextMonday.setHours(0, 0, 0, 0);
 
             const difference = nextMonday.getTime() - now.getTime();
@@ -134,6 +134,9 @@ const CountdownTimer = () => {
         const timer = setInterval(() => {
             setTimeLeft(calculateTimeLeft() as any);
         }, 1000);
+
+        // Set initial time left
+        setTimeLeft(calculateTimeLeft() as any);
 
         return () => clearInterval(timer);
     }, []);
