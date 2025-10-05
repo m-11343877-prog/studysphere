@@ -18,6 +18,7 @@ export type User = {
 export type Comment = {
   id: string;
   author: User;
+  authorId: string;
   createdAt: string | Timestamp;
   text: string;
 };

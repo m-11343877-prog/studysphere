@@ -2,6 +2,7 @@
 "use client";
 
 import Link from 'next/link';
+import * as React from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,6 +10,9 @@ import { type Comment } from "@/lib/types";
 import { useTranslation } from "@/hooks/use-translation";
 import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '@/contexts/auth-context';
+import { addCommentAction } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+import { Loader2 } from 'lucide-react';
 
 type CommentSectionProps = {
     comments: Comment[];
@@ -19,11 +23,46 @@ type CommentSectionProps = {
 export default function CommentSection({ comments, postId, onCommentPosted }: CommentSectionProps) {
   const { t } = useTranslation();
   const { user, isLoggedIn } = useAuth();
+  const { toast } = useToast();
+  const [commentText, setCommentText] = React.useState('');
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   const formatDate = (dateString: string | undefined) => {
     if (!dateString) return '';
     return formatDistanceToNow(new Date(dateString), { addSuffix: true });
   }
+
+  const handleCommentSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isLoggedIn || !user) {
+      toast({ title: "Please log in to comment.", variant: "destructive" });
+      return;
+    }
+    if (!commentText.trim()) {
+      toast({ title: "Comment cannot be empty.", variant: "destructive" });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await addCommentAction({
+        postId: postId,
+        text: commentText,
+        authorId: user.id,
+      });
+      setCommentText('');
+      toast({ title: "Comment posted successfully!" });
+      onCommentPosted(); // This will trigger a re-fetch in the parent component
+    } catch (error) {
+      toast({
+        title: "Failed to post comment.",
+        description: "Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section className="space-y-6">
@@ -50,21 +89,29 @@ export default function CommentSection({ comments, postId, onCommentPosted }: Co
         ))}
       </div>
       
-      {isLoggedIn ? (
+      {isLoggedIn && user ? (
         <div className="pt-6">
           <h3 className="text-lg font-semibold mb-2">{t('comments.join_conversation_title')}</h3>
-          <div className="flex gap-4">
+          <form onSubmit={handleCommentSubmit} className="flex gap-4">
             <Avatar>
-              <AvatarImage src={user?.avatarUrl} alt={user?.displayName} />
-              <AvatarFallback>{user?.displayName.charAt(0)}</AvatarFallback>
+              <AvatarImage src={user.avatarUrl} alt={user.displayName} />
+              <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex-1 space-y-2">
-              <Textarea placeholder={t('comments.placeholder')} />
+              <Textarea 
+                placeholder={t('comments.placeholder')} 
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                disabled={isSubmitting}
+              />
               <div className="flex justify-end">
-                <Button>{t('comments.post_button')}</Button>
+                <Button type="submit" disabled={isSubmitting}>
+                  {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {t('comments.post_button')}
+                </Button>
               </div>
             </div>
-          </div>
+          </form>
         </div>
       ) : (
         <div className="pt-6 text-center">
