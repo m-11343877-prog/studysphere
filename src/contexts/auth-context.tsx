@@ -1,4 +1,3 @@
-
 // src/contexts/auth-context.tsx
 "use client";
 
@@ -47,6 +46,7 @@ const createNewUserFromFirebaseAuth = async (fbUser: FirebaseUser): Promise<User
         points: 0,
         school: "Not Set",
         aboutMe: "",
+        interests: [],
     };
     await createUser(newUser);
     return newUser;
@@ -109,6 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         points: 0,
         school: data.school,
         aboutMe: "",
+        interests: [],
       };
       
       await createUser(newUser);
@@ -139,7 +140,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
   
   if (loading) {
-    return null;
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    );
   }
 
   return (

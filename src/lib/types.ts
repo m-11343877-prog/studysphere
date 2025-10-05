@@ -1,4 +1,3 @@
-
 import { Timestamp } from 'firebase/firestore';
 
 export type User = {
@@ -54,7 +53,6 @@ export type Discussion = {
   votes: number;
   messages: DiscussionMessage[]; // This will be a subcollection
   category: string;
-  upvoters: string[];
-  downvoters: string[];
+  upvoters?: string[];
+  downvoters?: string[];
 };
-

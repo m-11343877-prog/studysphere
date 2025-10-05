@@ -20,6 +20,9 @@ export default function DiscussionCard({ discussion: initialDiscussion }: Discus
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
 
+  // Optimistic state
+  const [discussion, setDiscussion] = useState(initialDiscussion);
+
   const handleVote = (voteType: 'upvote' | 'downvote') => {
     if (!isLoggedIn || !user) {
         toast({ title: "Please log in to vote.", variant: "destructive" });
@@ -27,21 +30,64 @@ export default function DiscussionCard({ discussion: initialDiscussion }: Discus
     }
     if (isPending) return;
 
+    // Optimistic UI update
+    const currentHasUpvoted = discussion.upvoters?.includes(user.id);
+    const currentHasDownvoted = discussion.downvoters?.includes(user.id);
+    let newVoteCount = discussion.votes || 0;
+    let newUpvoters = [...(discussion.upvoters || [])];
+    let newDownvoters = [...(discussion.downvoters || [])];
+
+    if (voteType === 'upvote') {
+      if (currentHasUpvoted) {
+        newVoteCount--;
+        newUpvoters = newUpvoters.filter(id => id !== user.id);
+      } else {
+        newVoteCount++;
+        newUpvoters.push(user.id);
+        if (currentHasDownvoted) {
+          newVoteCount++;
+          newDownvoters = newDownvoters.filter(id => id !== user.id);
+        }
+      }
+    } else { // downvote
+      if (currentHasDownvoted) {
+        newVoteCount++;
+        newDownvoters = newDownvoters.filter(id => id !== user.id);
+      } else {
+        newVoteCount--;
+        newDownvoters.push(user.id);
+        if (currentHasUpvoted) {
+          newVoteCount--;
+          newUpvoters = newUpvoters.filter(id => id !== user.id);
+        }
+      }
+    }
+    
+    setDiscussion({
+        ...discussion,
+        votes: newVoteCount,
+        upvoters: newUpvoters,
+        downvoters: newDownvoters
+    });
+
+
     startTransition(async () => {
         try {
-            await handleVoteAction({ discussionId: initialDiscussion.id, userId: user.id, voteType });
+            await handleVoteAction({ discussionId: discussion.id, userId: user.id, voteType });
         } catch(e) {
+            // Revert optimistic update on failure
+            setDiscussion(initialDiscussion);
             toast({ title: "Vote failed", description: "Please try again later.", variant: "destructive" });
         }
     });
   };
 
-  const hasUpvoted = user && initialDiscussion.upvoters?.includes(user.id);
-  const hasDownvoted = user && initialDiscussion.downvoters?.includes(user.id);
+  const hasUpvoted = discussion.upvoters?.includes(user?.id || '');
+  const hasDownvoted = discussion.downvoters?.includes(user?.id || '');
 
   return (
     <div
-      key={initialDiscussion.id}
+      key={discussion.id}
       className="bg-card rounded-2xl p-6 shadow-sm border hover:shadow-md transition-all duration-300 group"
     >
       <div className="flex gap-4">
@@ -61,10 +107,10 @@ export default function DiscussionCard({ discussion: initialDiscussion }: Discus
           </button>
           <span className={cn(
               "font-semibold text-sm", 
-              initialDiscussion.votes > 0 ? 'text-green-600 dark:text-green-400' : 
-              initialDiscussion.votes < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'
+              discussion.votes > 0 ? 'text-green-600 dark:text-green-400' : 
+              discussion.votes < 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-500 dark:text-slate-400'
             )}>
-            {initialDiscussion.votes || 0}
+            {discussion.votes || 0}
           </span>
           <button
             onClick={() => handleVote('downvote')}
@@ -83,18 +129,18 @@ export default function DiscussionCard({ discussion: initialDiscussion }: Discus
         {/* Content */}
         <div className="flex-1">
           <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors duration-200">
-            <Link href={`/discussions/${initialDiscussion.id}`}>{initialDiscussion.title}</Link>
+            <Link href={`/discussions/${discussion.id}`}>{discussion.title}</Link>
           </h3>
           <div className="flex items-center space-x-4 text-sm text-muted-foreground">
              <div className="flex items-center gap-2">
                 <Avatar className="h-6 w-6">
-                    <AvatarImage src={initialDiscussion.author.avatarUrl} alt={initialDiscussion.author.name} />
-                    <AvatarFallback className="text-xs">{initialDiscussion.author.name.charAt(0)}</AvatarFallback>
+                    <AvatarImage src={discussion.author.avatarUrl} alt={discussion.author.name} />
+                    <AvatarFallback className="text-xs">{discussion.author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <span className="font-medium">{initialDiscussion.author.name}</span>
+                <span className="font-medium">{discussion.author.name}</span>
             </div>
-            <span className="flex items-center gap-1.5"><MessageSquare className="h-4 w-4"/>{initialDiscussion.messageCount} replies</span>
-            <span className="flex items-center gap-1.5"><Clock className="h-4 w-4"/>{initialDiscussion.createdAt as string}</span>
+            <span className="flex items-center gap-1.5"><MessageSquare className="h-4 w-4"/>{discussion.messageCount} replies</span>
+            <span className="flex items-center gap-1.5"><Clock className="h-4 w-4"/>{discussion.createdAt as string}</span>
           </div>
         </div>
 

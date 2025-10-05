@@ -18,9 +18,6 @@ import {
   writeBatch,
   increment,
   runTransaction,
-  FieldValue,
-  arrayRemove,
-  arrayUnion,
 } from 'firebase/firestore';
 import type { Post, User, Discussion, DiscussionMessage, Comment } from './types';
 import { notFound } from 'next/navigation';
@@ -45,6 +42,7 @@ export async function createUser(user: User): Promise<void> {
   await setDoc(doc(db, 'users', user.id), {
       ...user,
       interests: [],
+      createdAt: serverTimestamp(),
   });
 }
 
@@ -52,7 +50,7 @@ export async function getUser(uid: string): Promise<User | null> {
   const docRef = doc(db, 'users', uid);
   const docSnap = await getDoc(docRef);
   if (docSnap.exists()) {
-    return docSnap.data() as User;
+    return formatTimestamps(docSnap.data()) as User;
   }
   return null;
 }
@@ -61,7 +59,7 @@ export async function getUsers(): Promise<User[]> {
     const usersCol = collection(db, 'users');
     const q = query(usersCol, orderBy('points', 'desc'));
     const snapshot = await getDocs(q);
-    return snapshot.docs.map(doc => doc.data() as User);
+    return snapshot.docs.map(doc => formatTimestamps(doc.data()) as User);
 }
 
 export async function updateUser(uid: string, data: Partial<User>): Promise<void> {
