@@ -13,7 +13,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import type { Post } from '@/lib/types';
-import { Heart, MessageCircle, BookOpen, BrainCircuit } from 'lucide-react';
+import { Heart, MessageCircle, BookOpen, BrainCircuit, Shield } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
@@ -57,6 +57,7 @@ export default function PostCard({ post }: PostCardProps) {
   };
 
   const commentCount = Array.isArray(post.comments) ? post.comments.length : 0;
+  const displayRole = post.author.role === 'admin' ? post.author.baseRole : post.author.role;
   
   return (
     <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-lg border group hover:-translate-y-1">
@@ -97,7 +98,8 @@ export default function PostCard({ post }: PostCardProps) {
           </Avatar>
           <div className='flex items-center gap-1.5'>
             <p className="text-xs font-semibold text-foreground">{post.author.name}</p>
-            <Badge variant="outline" className="text-[10px] capitalize px-1.5 py-0">{post.author.role}</Badge>
+            {post.author.role === 'admin' && <Badge className="admin-badge text-[10px] px-1.5 py-0"><Shield className="h-2.5 w-2.5 mr-0.5"/>A</Badge>}
+            {displayRole && <Badge variant="outline" className="text-[10px] capitalize px-1.5 py-0">{displayRole}</Badge>}
           </div>
         </Link>
          <div className="flex items-center gap-3 text-muted-foreground">

@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import CommentSection from '@/components/comment-section';
 import { Separator } from '@/components/ui/separator';
-import { Loader2, BookOpen, BrainCircuit, Trash2 } from 'lucide-react';
+import { Loader2, BookOpen, BrainCircuit, Trash2, Shield } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import Link from 'next/link';
 import { format } from 'date-fns';
@@ -92,6 +92,7 @@ export default function PostDetailPage() {
   }
   
   const isAuthor = currentUser?.id === post.authorId;
+  const displayRole = post.author.role === 'admin' ? post.author.baseRole : post.author.role;
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
@@ -153,7 +154,8 @@ export default function PostDetailPage() {
                 </Avatar>
                 <span className="font-medium text-foreground">{post.author.name}</span>
               </Link>
-              <Badge variant="outline" className="text-xs capitalize">{post.author.role}</Badge>
+              {post.author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
+              {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}
               <span>•</span>
               <time dateTime={post.createdAt as string}>
                 {format(new Date(post.createdAt as string), 'MMMM d, yyyy')}

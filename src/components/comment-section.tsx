@@ -12,7 +12,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '@/contexts/auth-context';
 import { addCommentAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Shield } from 'lucide-react';
 import { Badge } from './ui/badge';
 
 type CommentSectionProps = {
@@ -71,24 +71,28 @@ export default function CommentSection({ comments, postId, onCommentPosted }: Co
         {t('comments.discussion_title')} ({comments.length})
       </h2>
       <div className="space-y-6">
-        {comments.map((comment) => (
-          <div key={comment.id} className="flex gap-4">
-            <Link href={`/profile/${comment.author.id}`}>
-                <Avatar>
-                <AvatarImage src={comment.author.avatarUrl} alt={comment.author.name} />
-                <AvatarFallback>{comment.author.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-            </Link>
-            <div className="flex-1">
-              <div className="flex items-baseline gap-2">
-                <Link href={`/profile/${comment.author.id}`} className="font-semibold hover:underline">{comment.author.name}</Link>
-                <Badge variant="outline" className="text-xs capitalize">{comment.author.role}</Badge>
-                <p className="text-xs text-muted-foreground">{formatDate(comment.createdAt as string)}</p>
+        {comments.map((comment) => {
+           const displayRole = comment.author.role === 'admin' ? comment.author.baseRole : comment.author.role;
+           return (
+              <div key={comment.id} className="flex gap-4">
+                <Link href={`/profile/${comment.author.id}`}>
+                    <Avatar>
+                    <AvatarImage src={comment.author.avatarUrl} alt={comment.author.name} />
+                    <AvatarFallback>{comment.author.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                </Link>
+                <div className="flex-1">
+                  <div className="flex items-baseline gap-2">
+                    <Link href={`/profile/${comment.author.id}`} className="font-semibold hover:underline">{comment.author.name}</Link>
+                    {comment.author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
+                    {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}
+                    <p className="text-xs text-muted-foreground">{formatDate(comment.createdAt as string)}</p>
+                  </div>
+                  <p className="text-foreground/90">{comment.text}</p>
+                </div>
               </div>
-              <p className="text-foreground/90">{comment.text}</p>
-            </div>
-          </div>
-        ))}
+           );
+        })}
       </div>
       
       {isLoggedIn && user ? (

@@ -7,7 +7,8 @@ export type User = {
   displayName: string;
   email: string;
   avatarUrl: string;
-  role: 'student' | 'teacher';
+  role: 'student' | 'teacher' | 'admin';
+  baseRole?: 'student' | 'teacher'; // For admins, what was their original role?
   points: number;
   school?: string;
   aboutMe?: string;

@@ -101,6 +101,25 @@ h6 {
   }
 }
 
+/* Admin Badge Style */
+.admin-badge {
+    position: relative;
+    background: linear-gradient(45deg, #ff7e5f, #feb47b, #86A8E7, #91EAE4);
+    background-size: 400% 400%;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    animation: gradient-animation 8s ease infinite;
+    box-shadow: 0 0 10px rgba(255, 126, 95, 0.6), 0 0 20px rgba(134, 168, 231, 0.6);
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
 /* Login Page Styles */
 .body-bg {
     background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));

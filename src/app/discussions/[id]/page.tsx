@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
-import { ChevronLeft, Loader2 } from 'lucide-react';
+import { ChevronLeft, Loader2, Shield } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import type { Discussion, DiscussionMessage } from '@/lib/types';
 import { useAuth } from '@/contexts/auth-context';
@@ -89,6 +89,50 @@ export default function DiscussionDetailPage() {
   const originalPost: DiscussionMessage | undefined = discussion.messages[0];
   const replies: DiscussionMessage[] = discussion.messages.slice(1);
 
+  const AuthorDisplay = ({ author }: { author: DiscussionMessage['author'] }) => {
+    const displayRole = author.role === 'admin' ? author.baseRole : author.role;
+    return (
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>{t('discussion_detail.started_by')}</span>
+            <Link href={`/profile/${author.id}`} className="flex items-center gap-2 hover:underline">
+                <Avatar className="h-6 w-6">
+                <AvatarImage src={author.avatarUrl} alt={author.name} />
+                <AvatarFallback>{author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span className="font-medium text-foreground">{author.name}</span>
+            </Link>
+            {author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
+            {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}
+            <span>{t('discussion_detail.on')} {formatDate(discussion.createdAt as string)}</span>
+        </div>
+    );
+  };
+
+  const MessageDisplay = ({ message }: { message: DiscussionMessage }) => {
+    const displayRole = message.author.role === 'admin' ? message.author.baseRole : message.author.role;
+    return (
+        <div className="flex gap-4">
+            <Link href={`/profile/${message.author.id}`}>
+                <Avatar className="h-10 w-10">
+                    <AvatarImage src={message.author.avatarUrl} alt={message.author.name} />
+                    <AvatarFallback>{message.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+            </Link>
+            <div className="flex-1">
+                <div className="flex items-baseline gap-2">
+                <Link href={`/profile/${message.author.id}`} className="font-semibold hover:underline">{message.author.name}</Link>
+                {message.author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
+                {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}
+                <p className="text-xs text-muted-foreground">{formatDate(message.createdAt as string)}</p>
+                </div>
+                <div className="prose prose-sm max-w-none text-foreground/90 mt-2">
+                    <p>{message.text}</p>
+                </div>
+            </div>
+        </div>
+    );
+  };
+
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
@@ -107,41 +151,13 @@ export default function DiscussionDetailPage() {
           <h1 className="text-3xl md:text-4xl font-bold font-headline tracking-tight text-primary">
             {discussion.title}
           </h1>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>{t('discussion_detail.started_by')}</span>
-            <Link href={`/profile/${discussion.author.id}`} className="flex items-center gap-2 hover:underline">
-                <Avatar className="h-6 w-6">
-                <AvatarImage src={discussion.author.avatarUrl} alt={discussion.author.name} />
-                <AvatarFallback>{discussion.author.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <span className="font-medium text-foreground">{discussion.author.name}</span>
-            </Link>
-             <Badge variant="outline" className="text-xs capitalize">{discussion.author.role}</Badge>
-            <span>{t('discussion_detail.on')} {formatDate(discussion.createdAt as string)}</span>
-          </div>
+          <AuthorDisplay author={discussion.author} />
         </header>
         
         {originalPost && (
             <Card className="bg-muted/30 border-primary/20">
                 <CardContent className="p-6">
-                    <div className="flex gap-4">
-                        <Link href={`/profile/${originalPost.author.id}`}>
-                            <Avatar className="h-10 w-10">
-                                <AvatarImage src={originalPost.author.avatarUrl} alt={originalPost.author.name} />
-                                <AvatarFallback>{originalPost.author.name.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                        </Link>
-                        <div className="flex-1">
-                            <div className="flex items-baseline gap-2">
-                            <Link href={`/profile/${originalPost.author.id}`} className="font-semibold hover:underline">{originalPost.author.name}</Link>
-                            <Badge variant="outline" className="text-xs capitalize">{originalPost.author.role}</Badge>
-                            <p className="text-xs text-muted-foreground">{formatDate(originalPost.createdAt as string)}</p>
-                            </div>
-                            <div className="prose prose-sm max-w-none text-foreground/90 mt-2">
-                                <p>{originalPost.text}</p>
-                            </div>
-                        </div>
-                    </div>
+                    <MessageDisplay message={originalPost} />
                 </CardContent>
             </Card>
         )}
@@ -153,24 +169,7 @@ export default function DiscussionDetailPage() {
                 <h3 className="text-xl font-semibold -mb-4">Replies ({replies.length})</h3>
             )}
           {replies.map((message) => (
-            <div key={message.id} className="flex gap-4">
-              <Link href={`/profile/${message.author.id}`}>
-                <Avatar className="h-10 w-10">
-                  <AvatarImage src={message.author.avatarUrl} alt={message.author.name} />
-                  <AvatarFallback>{message.author.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-              </Link>
-              <div className="flex-1">
-                <div className="flex items-baseline gap-2">
-                   <Link href={`/profile/${message.author.id}`} className="font-semibold hover:underline">{message.author.name}</Link>
-                   <Badge variant="outline" className="text-xs capitalize">{message.author.role}</Badge>
-                  <p className="text-xs text-muted-foreground">{formatDate(message.createdAt as string)}</p>
-                </div>
-                <div className="prose prose-sm max-w-none text-foreground/90 mt-1">
-                    <p>{message.text}</p>
-                </div>
-              </div>
-            </div>
+            <MessageDisplay key={message.id} message={message} />
           ))}
         </div>
 

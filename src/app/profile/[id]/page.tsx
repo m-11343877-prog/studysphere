@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, FileText, Gem, Award } from "lucide-react";
+import { Loader2, FileText, Gem, Award, Shield, UserX, Trash2 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -264,6 +264,7 @@ export default function ProfilePage() {
   }
   
   const isOwnProfile = currentUser?.id === profileUser.id;
+  const isAdminViewing = currentUser?.role === 'admin';
   const contributionsCount = userPosts.length;
   const bannerUrl = profileUser.banner || 'https://images.unsplash.com/photo-1579546929662-711aa81148cf?w=1200&h=300&fit=crop';
   
@@ -271,6 +272,7 @@ export default function ProfilePage() {
   const userInventoryItems = shopItems.filter(item => profileUser.inventory?.includes(item.id));
   const userAwards = (profileUser.awards || []).map(id => awardsMap[id]).filter(Boolean);
 
+  const displayRole = profileUser.role === 'admin' ? profileUser.baseRole : profileUser.role;
 
   return (
     <div className={cn("min-h-screen", theme === 'dark' ? 'dark' : '')}>
@@ -323,13 +325,16 @@ export default function ProfilePage() {
                         <h1 className="text-2xl font-bold text-foreground">
                             {profileUser.displayName}
                         </h1>
-                         {userAwards.length > 0 && (
+                         {profileUser.role === 'admin' && (
+                            <Badge className="admin-badge"><Shield className="mr-1.5 h-3.5 w-3.5" />Admin</Badge>
+                        )}
+                        {userAwards.length > 0 && (
                             <Badge variant="default" className="bg-yellow-500 text-white gap-1.5">
                                 <Award className="h-4 w-4" />
                                 {userAwards[0].name}
                             </Badge>
                         )}
-                        <Badge variant="outline" className="text-sm capitalize">{profileUser.role}</Badge>
+                        {displayRole && <Badge variant="outline" className="text-sm capitalize">{displayRole}</Badge>}
                     </div>
                   <p className="text-muted-foreground">{profileUser.name}</p>
                    <p className="text-sm text-muted-foreground mt-1">
@@ -337,6 +342,12 @@ export default function ProfilePage() {
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
+                    {isAdminViewing && !isOwnProfile && (
+                        <>
+                           <Button variant="destructive" size="sm"><UserX className="mr-2 h-4 w-4"/>Ban User</Button>
+                           <Button variant="destructive" size="sm" variant="outline"><Trash2 className="mr-2 h-4 w-4"/>Delete User</Button>
+                        </>
+                    )}
                     <Button variant="outline" onClick={() => setIsAwardsOpen(true)}>
                         <Award className="mr-2 h-4 w-4" />
                         <span>Awards</span>
