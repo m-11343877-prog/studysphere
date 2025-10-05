@@ -2,7 +2,6 @@
 "use client";
 
 import Image from "next/image";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
 import { Instagram, BrainCircuit, Database, Wind } from "lucide-react";
@@ -13,28 +12,24 @@ const creators = [
   {
     name: "ADAM SALIHIN",
     roleKey: "creator_one.role",
-    avatarUrl: "https://picsum.photos/seed/creator-adam-new/200/200",
     descriptionKey: "creator_one.description",
     instagram: "#",
   },
   {
     name: "IDLAN HARIEZ",
     roleKey: "creator_two.role",
-    avatarUrl: "https://picsum.photos/seed/creator-idlan-new/200/200",
     descriptionKey: "creator_two.description",
     instagram: "#",
   },
   {
     name: "AQILAH AYUNI",
     roleKey: "creator_three.role",
-    avatarUrl: "https://picsum.photos/seed/creator-aqilah-new/200/200",
     descriptionKey: "creator_three.description",
     instagram: "#",
   },
   {
     name: "SYAZWINA BALQIS",
     roleKey: "creator_four.role",
-    avatarUrl: "/images/syazwina.png",
     descriptionKey: "creator_four.description",
     instagram: "#",
   },
@@ -65,19 +60,10 @@ export default function AboutPage() {
 
       {/* Our Mission Section */}
       <section className="py-16">
-        <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <div className="relative h-80 w-full rounded-2xl overflow-hidden shadow-lg">
-            <Image
-              src="https://picsum.photos/seed/about-mission/800/600"
-              alt="Our Mission"
-              fill
-              className="object-cover"
-              data-ai-hint="collaboration learning community"
-            />
-          </div>
+        <div className="container mx-auto text-center">
           <div>
             <h2 className="text-3xl font-bold font-headline mb-4">Our Mission</h2>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed max-w-3xl mx-auto">
               At StudySphere, our mission is to create a collaborative and accessible learning ecosystem for educators and students across Malaysia. We believe in the power of shared knowledge to elevate education, foster innovation in teaching, and empower the next generation of learners. By providing a platform for connection and resource sharing, we aim to build a stronger, more united educational community.
             </p>
           </div>
@@ -91,17 +77,11 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {creators.map((creator) => (
               <Card key={creator.name} className="bg-card rounded-2xl shadow-md overflow-hidden text-center group">
-                <CardHeader className="p-0">
-                  <div className="relative h-40 bg-gradient-to-br from-secondary/20 to-accent/20">
-                     <Avatar className="h-28 w-28 absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 border-4 border-background shadow-lg transition-transform group-hover:scale-110">
-                        <AvatarImage src={creator.avatarUrl} alt={creator.name} />
-                        <AvatarFallback>{creator.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                  </div>
-                </CardHeader>
-                <CardContent className="pt-20 px-6 pb-6 text-center">
+                <CardHeader className="p-6">
                     <h3 className="font-headline text-xl font-semibold">{creator.name}</h3>
-                    <p className="text-sm font-medium text-primary mb-3">{t(`about.creators.${creator.roleKey}`)}</p>
+                    <p className="text-sm font-medium text-primary">{t(`about.creators.${creator.roleKey}`)}</p>
+                </CardHeader>
+                <CardContent className="px-6 pb-6 text-center">
                     <p className="text-muted-foreground text-sm mb-4">{t(`about.creators.${creator.descriptionKey}`)}</p>
                     <div className="flex justify-center gap-4">
                         <Link href={creator.instagram} target="_blank" rel="noopener noreferrer">
