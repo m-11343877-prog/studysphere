@@ -1,7 +1,7 @@
 // src/app/profile/[id]/page.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   Card,
@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { User as UserIcon, Edit, Award, School, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -29,26 +29,73 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
-import { getPosts, getUser } from "@/lib/firestore-service";
+import { getPosts, getUser, updateUser as updateFirestoreUser } from "@/lib/firestore-service";
 import type { Post, User } from "@/lib/types";
 import { notFound, useParams } from "next/navigation";
+import { useSettings } from "@/contexts/settings-context";
+import { cn } from "@/lib/utils";
+
+// SVG Icons
+const CameraIcon = () => (
+  <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+  </svg>
+);
+
+const EditIcon = () => (
+  <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+  </svg>
+);
+
+const InfoIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+);
+
+const StarIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+  </svg>
+);
+
+const UsersIcon = () => (
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+  </svg>
+);
+
+const defaultBanners = [
+  'https://images.unsplash.com/photo-1579546929662-711aa81148cf?w=1200&h=300&fit=crop',
+  'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=1200&h=300&fit=crop',
+  'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=300&fit=crop',
+  'https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&h=300&fit=crop',
+  'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=1200&h=300&fit=crop',
+  'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=300&fit=crop'
+];
 
 export default function ProfilePage() {
-  const { t } = useTranslation();
-  const { user: currentUser, updateUser: updateCurrentUser, loading: authLoading } = useAuth();
+  const { user: currentUser, loading: authLoading, updateUser: updateAuthContextUser } = useAuth();
+  const { theme } = useSettings();
   const params = useParams();
   const userId = params.id as string;
 
   const [profileUser, setProfileUser] = useState<User | null>(null);
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [pageLoading, setPageLoading] = useState(true);
   
-  // State for the edit dialog
-  const [displayName, setDisplayName] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState("");
-  const [aboutMe, setAboutMe] = useState("");
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [showBannerPicker, setShowBannerPicker] = useState(false);
+  const [activeTab, setActiveTab] = useState('about');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Form state for editing
+  const [editDisplayName, setEditDisplayName] = useState('');
+  const [editAboutMe, setEditAboutMe] = useState('');
+  const [editAvatarUrl, setEditAvatarUrl] = useState('');
   
   const [userPosts, setUserPosts] = useState<Post[]>([]);
-  const [pageLoading, setPageLoading] = useState(true);
 
   useEffect(() => {
     if (!userId) return;
@@ -62,16 +109,23 @@ export default function ProfilePage() {
           return;
         }
         setProfileUser(fetchedUser);
-        
-        // Initialize dialog state only if it's the current user's profile
+
         if (currentUser && currentUser.id === fetchedUser.id) {
-          setDisplayName(fetchedUser.displayName);
-          setAvatarUrl(fetchedUser.avatarUrl);
-          setAboutMe(fetchedUser.aboutMe || "");
+          setEditDisplayName(fetchedUser.displayName);
+          setEditAboutMe(fetchedUser.aboutMe || "");
+          setEditAvatarUrl(fetchedUser.avatarUrl);
         }
 
         const allPosts = await getPosts();
-        setUserPosts(allPosts.filter(p => p.authorId === userId));
+        const userContributions = allPosts.filter(p => p.authorId === userId);
+        setUserPosts(userContributions);
+
+        if (fetchedUser.contributions !== userContributions.length) {
+            await updateFirestoreUser(fetchedUser.id, { contributions: userContributions.length });
+            setProfileUser(prev => prev ? { ...prev, contributions: userContributions.length } : null);
+        }
+
+
       } catch (error) {
         console.error("Failed to fetch profile data:", error);
         notFound();
@@ -83,170 +137,288 @@ export default function ProfilePage() {
     fetchProfileData();
   }, [userId, currentUser]);
 
-  if (pageLoading || authLoading) {
-    return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
-  }
-
-  if (!profileUser) {
-    return <p className="text-center p-8">User not found.</p>;
-  }
-
-  const isOwnProfile = currentUser?.id === profileUser.id;
-
-  const handleSave = async () => {
-    await updateCurrentUser({ displayName, avatarUrl, aboutMe });
-    // Optimistically update the displayed profile user data
-    setProfileUser(prev => prev ? {...prev, displayName, avatarUrl, aboutMe} : null);
+  const handleEditSave = async () => {
+    if (!profileUser) return;
+    const updatedData = {
+      displayName: editDisplayName,
+      aboutMe: editAboutMe,
+      avatarUrl: editAvatarUrl,
+    };
+    await updateAuthContextUser(updatedData);
+    setProfileUser(prev => prev ? {...prev, ...updatedData} : null);
     setIsEditDialogOpen(false);
   };
-  
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+
+  const handleAvatarUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
     if (file) {
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setAvatarUrl(reader.result as string);
+      reader.onload = (e) => {
+        const newAvatarUrl = e.target?.result as string;
+        setEditAvatarUrl(newAvatarUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+  
+  const handleBannerChange = async (bannerUrl: string) => {
+    if (profileUser) {
+      await updateFirestoreUser(profileUser.id, { banner: bannerUrl });
+      setProfileUser(prev => prev ? { ...prev, banner: bannerUrl } : null);
+      setShowBannerPicker(false);
+    }
+  };
+
+  const handleBannerUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file && profileUser) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const bannerUrl = e.target?.result as string;
+        handleBannerChange(bannerUrl);
       };
       reader.readAsDataURL(file);
     }
   };
 
-  return (
-    <div className="container mx-auto px-4 py-8">
-      <Card className="mb-8 overflow-hidden">
-        <div className="h-32 bg-primary/20 relative">
-             <Image src="https://picsum.photos/seed/profilebg/1200/300" alt="Profile banner" fill className="object-cover"/>
-        </div>
-        <CardContent className="p-6 pt-0">
-          <div className="flex flex-col sm:flex-row items-center sm:items-end -mt-16 sm:-mt-20 space-y-4 sm:space-y-0 sm:space-x-6">
-            <div className="relative h-32 w-32 sm:h-40 sm:w-40 rounded-full border-4 border-card shadow-lg">
-                <Image
-                src={profileUser.avatarUrl}
-                alt={profileUser.displayName}
-                fill
-                className="rounded-full object-cover"
-                data-ai-hint="person portrait"
-                />
-            </div>
-            <div className="flex-1 text-center sm:text-left">
-              <h1 className="text-3xl font-bold font-headline">{profileUser.displayName}</h1>
-              <p className="text-muted-foreground">{profileUser.name}</p>
-               <div className="flex items-center justify-center sm:justify-start gap-4 mt-1">
-                <p className="text-muted-foreground capitalize flex items-center gap-2">
-                    <UserIcon className="h-4 w-4" />
-                    {profileUser.role}
-                </p>
-                {profileUser.school && (
-                    <p className="text-muted-foreground flex items-center gap-2">
-                        <School className="h-4 w-4" />
-                        {profileUser.school}
-                    </p>
-                )}
-              </div>
-               <div className="flex items-center justify-center sm:justify-start gap-2 mt-1">
-                <Award className="h-5 w-5 text-yellow-500" />
-                <span className="font-bold text-lg">{profileUser.points} {t('profile.points')}</span>
-              </div>
-            </div>
-            {isOwnProfile && (
-              <Button variant="outline" onClick={() => setIsEditDialogOpen(true)}>
-                <Edit className="mr-2 h-4 w-4" />
-                {t('profile.edit_profile_button')}
-              </Button>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+  const triggerBannerFileInput = () => {
+    fileInputRef.current?.click();
+  };
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="md:col-span-1 space-y-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle>{t('profile.about_me_title')}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-muted-foreground">{profileUser.aboutMe || t('profile.no_about_me')}</p>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle>{t('profile.interests_title')}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-wrap gap-2">
-                    {profileUser.interests && profileUser.interests.length > 0 ? (
-                        profileUser.interests.map(interest => <Badge key={interest}>{interest}</Badge>)
-                    ) : (
-                         <p className="text-muted-foreground text-sm">{t('profile.no_interests')}</p>
-                    )}
-                </CardContent>
-            </Card>
-        </div>
-        <div className="md:col-span-2">
-            <h2 className="text-2xl font-bold font-headline mb-4">{t('profile.my_contributions_title')} ({userPosts.length})</h2>
-            <Separator className="mb-6"/>
-             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {pageLoading ? (
-                    <div className="flex justify-center col-span-full"><Loader2 className="h-8 w-8 animate-spin" /></div>
-                ) : userPosts.length > 0 ? userPosts.map(post => (
-                    <PostCard key={post.id} post={post} />
-                )) : (
-                    <p className="text-muted-foreground text-center py-8 col-span-full">{t('profile.no_contributions')}</p>
-                )}
+  if (pageLoading || authLoading) {
+    return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
+  }
+
+  if (!profileUser) {
+    return notFound();
+  }
+  
+  const isOwnProfile = currentUser?.id === profileUser.id;
+  const contributionsCount = userPosts.length;
+  const bannerUrl = profileUser.banner || 'https://images.unsplash.com/photo-1579546929662-711aa81148cf?w=1200&h=300&fit=crop';
+
+
+  return (
+    <div className={cn("min-h-screen", theme === 'dark' ? 'dark' : '')}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="relative rounded-2xl overflow-hidden shadow-lg mb-8 group">
+          <div 
+            className="h-48 md:h-64 bg-cover bg-center transition-all duration-500"
+            style={{ backgroundImage: `url(${bannerUrl})` }}
+          />
+          {isOwnProfile && (
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <button
+                onClick={() => setShowBannerPicker(true)}
+                className="bg-white/90 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-white dark:hover:bg-slate-800 transition-colors duration-200 shadow-lg"
+              >
+                <CameraIcon />
+                <span>Change Banner</span>
+              </button>
             </div>
+          )}
+          <div className="absolute -bottom-8 left-8">
+            <div className="relative group/avatar">
+              <Avatar className="h-24 w-24 md:h-32 md:w-32 rounded-2xl border-4 border-card shadow-lg bg-card">
+                  <AvatarImage src={profileUser.avatarUrl} alt={profileUser.displayName} />
+                  <AvatarFallback>{profileUser.displayName.charAt(0)}</AvatarFallback>
+              </Avatar>
+              {isOwnProfile && (
+                <button 
+                  onClick={() => setIsEditDialogOpen(true)} 
+                  className="absolute bottom-0 right-0 bg-blue-500 text-white p-2 rounded-full shadow-lg hover:bg-blue-600 transition-colors duration-200 opacity-0 group-hover/avatar:opacity-100"
+                >
+                  <EditIcon />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mt-16">
+          <div className="lg:col-span-3 space-y-6">
+            <div className="bg-card rounded-2xl p-6 shadow-sm border">
+              <div className="flex justify-between items-start mb-6">
+                <div>
+                  <h1 className="text-2xl font-bold text-foreground mb-1">
+                    {profileUser.displayName}
+                  </h1>
+                  <p className="text-muted-foreground">{profileUser.name}</p>
+                </div>
+                {isOwnProfile && (
+                  <Button onClick={() => setIsEditDialogOpen(true)} variant="outline">
+                    <EditIcon />
+                    <span>Edit Profile</span>
+                  </Button>
+                )}
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="bg-muted/50 rounded-xl p-4 text-center">
+                  <div className="text-2xl font-bold text-primary mb-1">
+                    {profileUser.points}
+                  </div>
+                  <div className="text-sm text-muted-foreground">Points</div>
+                </div>
+                <div className="bg-muted/50 rounded-xl p-4 text-center">
+                  <div className="text-2xl font-bold text-green-600 dark:text-green-400 mb-1">
+                    {contributionsCount}
+                  </div>
+                  <div className="text-sm text-muted-foreground">Contributions</div>
+                </div>
+                <div className="bg-muted/50 rounded-xl p-4 text-center">
+                  <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 mb-1">
+                    {profileUser.interests?.length || 0}
+                  </div>
+                  <div className="text-sm text-muted-foreground">Interests</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-card rounded-2xl p-6 shadow-sm border">
+              <div className="flex space-x-8 border-b">
+                {[
+                  { id: 'about', name: 'About Me', icon: <InfoIcon /> },
+                  { id: 'contributions', name: 'My Contributions', icon: <StarIcon /> },
+                  { id: 'interests', name: 'Interests', icon: <UsersIcon /> }
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`flex items-center space-x-2 pb-4 px-1 border-b-2 transition-colors duration-200 ${
+                      activeTab === tab.id
+                        ? 'border-primary text-primary'
+                        : 'border-transparent text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {tab.icon}
+                    <span className="font-medium">{tab.name}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="pt-6">
+                {activeTab === 'about' && (
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground mb-4">About Me</h3>
+                    <p className="text-foreground/80 leading-relaxed">
+                      {profileUser.aboutMe || "This user hasn't written about themselves yet."}
+                    </p>
+                  </div>
+                )}
+                {activeTab === 'contributions' && (
+                   <div>
+                    <h3 className="text-lg font-semibold text-foreground mb-4">My Contributions ({contributionsCount})</h3>
+                    {contributionsCount === 0 ? (
+                      <div className="text-center py-8">
+                        <StarIcon className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
+                        <p className="text-muted-foreground">No contributions made yet.</p>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {userPosts.map(post => <PostCard key={post.id} post={post} />)}
+                      </div>
+                    )}
+                  </div>
+                )}
+                {activeTab === 'interests' && (
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground mb-4">Interests & Expertise</h3>
+                    <div className="flex flex-wrap gap-3">
+                      {(profileUser.interests || []).map((interest, index) => (
+                        <Badge key={index} variant="secondary" className="text-base py-1 px-3">
+                          {interest}
+                        </Badge>
+                      ))}
+                      {isOwnProfile && (
+                        <Button variant="outline" size="sm" onClick={() => setIsEditDialogOpen(true)}>+ Add Interest</Button>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-1 space-y-6">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Quick Stats</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                    <div className="flex justify-between items-center text-sm">
+                        <span className="text-muted-foreground">Member Since</span>
+                        <span className="font-medium text-foreground">2024</span>
+                    </div>
+                     <div className="flex justify-between items-center text-sm">
+                        <span className="text-muted-foreground">Discussion Posts</span>
+                        <span className="font-medium text-foreground">0</span>
+                    </div>
+                    <div className="flex justify-between items-center text-sm">
+                        <span className="text-muted-foreground">Comments Made</span>
+                        <span className="font-medium text-foreground">0</span>
+                    </div>
+                </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
       
+      {/* Banner Picker Modal */}
+      {showBannerPicker && isOwnProfile && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-card rounded-2xl p-6 w-full max-w-2xl max-h-[80vh] overflow-y-auto">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-xl font-semibold text-foreground">Choose a Banner</h3>
+              <button onClick={() => setShowBannerPicker(false)} className="text-muted-foreground hover:text-foreground transition-colors duration-200">✕</button>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+              {defaultBanners.map((banner, index) => (
+                <div key={index} className="aspect-video rounded-lg overflow-hidden cursor-pointer group relative" onClick={() => handleBannerChange(banner)}>
+                  <img src={banner} alt={`Banner ${index + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center"><span className="text-white font-medium">Select</span></div>
+                </div>
+              ))}
+            </div>
+            <div className="border-t pt-6">
+              <Button onClick={triggerBannerFileInput} className="w-full">
+                <CameraIcon /><span>Upload Custom Banner</span>
+              </Button>
+              <input type="file" ref={fileInputRef} onChange={handleBannerUpload} accept="image/*" className="hidden" />
+              <p className="text-sm text-muted-foreground text-center mt-2">Recommended size: 1200×300 pixels</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Profile Dialog */}
       {isOwnProfile && (
         <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{t('profile.edit_dialog.title')}</DialogTitle>
-              <DialogDescription>{t('profile.edit_dialog.description')}</DialogDescription>
+              <DialogTitle>Edit Profile</DialogTitle>
+              <DialogDescription>Update your display name, about section, and profile picture.</DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid gap-2">
-                <Label htmlFor="real-name">{t('profile.edit_dialog.real_name_label')}</Label>
-                <Input id="real-name" value={profileUser.name} disabled />
-                <p className="text-xs text-muted-foreground">{t('profile.edit_dialog.real_name_description')}</p>
-              </div>
-               <div className="grid gap-2">
-                <Label htmlFor="school-name">School</Label>
-                <Input id="school-name" value={profileUser.school} disabled />
-                <p className="text-xs text-muted-foreground">Your school cannot be changed.</p>
+                <Label htmlFor="display-name">Display Name</Label>
+                <Input id="display-name" value={editDisplayName} onChange={(e) => setEditDisplayName(e.target.value)} />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="display-name">{t('profile.edit_dialog.display_name_label')}</Label>
-                <Input
-                  id="display-name"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                />
+                <Label htmlFor="about-me">About Me</Label>
+                <Textarea id="about-me" value={editAboutMe} onChange={(e) => setEditAboutMe(e.target.value)} placeholder="Tell us a little about yourself..." />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="about-me">{t('profile.about_me_title')}</Label>
-                <Textarea
-                  id="about-me"
-                  value={aboutMe}
-                  onChange={(e) => setAboutMe(e.target.value)}
-                  placeholder={t('profile.edit_dialog.about_me_placeholder')}
-                />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="avatar">{t('profile.edit_dialog.avatar_label')}</Label>
+                <Label htmlFor="avatar">Profile Picture</Label>
                 <div className="flex items-center gap-4">
-                  <Avatar className="h-16 w-16">
-                      <AvatarImage src={avatarUrl} />
-                      <AvatarFallback>{displayName.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <Input id="avatar" type="file" onChange={handleFileChange} className="max-w-xs" accept="image/*" />
+                  <Avatar className="h-16 w-16"><AvatarImage src={editAvatarUrl} /><AvatarFallback>{editDisplayName.charAt(0)}</AvatarFallback></Avatar>
+                  <Input id="avatar" type="file" onChange={handleAvatarUpload} className="max-w-xs" accept="image/*" />
                 </div>
               </div>
             </div>
             <DialogFooter>
-              <DialogClose asChild>
-                <Button type="button" variant="secondary">{t('profile.edit_dialog.cancel_button')}</Button>
-              </DialogClose>
-              <Button onClick={handleSave}>{t('profile.edit_dialog.save_button')}</Button>
+              <DialogClose asChild><Button type="button" variant="secondary">Cancel</Button></DialogClose>
+              <Button onClick={handleEditSave}>Save Changes</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
