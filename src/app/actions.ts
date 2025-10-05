@@ -36,7 +36,7 @@ export async function submitPost(values: z.infer<typeof postSchema>) {
     type: values.type,
     authorId: author.id,
     author: author,
-    imageUrl: values.image, // Will be undefined if not provided
+    imageUrl: values.image, // undefined if not provided
     imageHint: values.image ? `${values.subject} ${values.type}`.toLowerCase() : undefined,
   };
 
