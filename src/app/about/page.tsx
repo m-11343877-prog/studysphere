@@ -80,6 +80,7 @@ export default function AboutPage() {
                 <h3 className="text-2xl font-semibold font-headline text-foreground">
                     Sekolah Sains Sultan Haji Ahmad Shah
                 </h3>
+                <p className="text-muted-foreground mt-2">An aspiring project by the students of SHAH Pekan</p>
             </div>
         </div>
       </section>
