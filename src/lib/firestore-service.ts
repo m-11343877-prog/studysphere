@@ -122,31 +122,6 @@ export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments
   return docRef.id;
 }
 
-
-// Comment Functions
-export async function addCommentToPost(data: { postId: string; text: string; author: User; }): Promise<void> {
-    const batch = writeBatch(db);
-    const postRef = doc(db, 'posts', data.postId);
-
-    // 1. Add new comment to the comments subcollection
-    const commentRef = doc(collection(postRef, 'comments'));
-    batch.set(commentRef, {
-        author: data.author,
-        authorId: data.author.id,
-        text: data.text,
-        createdAt: serverTimestamp(),
-    });
-
-    // 2. Award points to the user for commenting
-    const userRef = doc(db, 'users', data.author.id);
-    batch.update(userRef, {
-        points: increment(1) // Award 1 point for a comment
-    });
-
-    await batch.commit();
-}
-
-
 // Discussion Functions
 export async function getDiscussions(): Promise<Discussion[]> {
     const discussionsCol = collection(db, 'discussions');
