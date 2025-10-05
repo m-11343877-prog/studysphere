@@ -93,7 +93,7 @@ const ArrowDownIcon = () => (
   </svg>
 );
 
-export default function CommunityDiscussions() {
+function CommunityDiscussions() {
   const [darkMode, setDarkMode] = useState(false);
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
   const [user, setUser] = useState<UserProfile | null>(null);
@@ -372,4 +372,6 @@ export default function CommunityDiscussions() {
   );
 }
 
-    
+export default function Home() {
+    return <CommunityDiscussions />;
+}
