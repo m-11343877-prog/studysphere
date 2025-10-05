@@ -20,6 +20,7 @@ import {
   arrayUnion,
   arrayRemove,
   deleteDoc,
+  runTransaction,
 } from 'firebase/firestore';
 import type { Post, User, Discussion, DiscussionMessage, Comment, TeacherApplication } from './types';
 import { notFound } from 'next/navigation';
@@ -63,7 +64,7 @@ export async function getUser(uid: string): Promise<User | null> {
   const docRef = doc(db, 'users', uid);
   const docSnap = await getDoc(docRef);
   if (docSnap.exists()) {
-    const userData = docSnap.data() as User;
+    const userData = { id: docSnap.id, ...docSnap.data() } as User;
     return formatTimestamps(userData);
   }
   return null;
@@ -73,7 +74,7 @@ export async function getUsers(): Promise<User[]> {
     const usersCol = collection(db, 'users');
     const q = query(usersCol, orderBy('points', 'desc'));
     const snapshot = await getDocs(q);
-    const users = snapshot.docs.map(doc => doc.data() as User);
+    const users = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as User));
     return formatTimestamps(users);
 }
 
@@ -369,4 +370,41 @@ export async function createTeacherApplication(application: Omit<TeacherApplicat
     };
     const docRef = await addDoc(applicationsCol, newApplicationData);
     return docRef.id;
+}
+
+
+// Shop Functions
+export async function purchaseItem(userId: string, itemId: string, itemPrice: number): Promise<void> {
+    const userRef = doc(db, 'users', userId);
+    
+    try {
+        await runTransaction(db, async (transaction) => {
+            const userDoc = await transaction.get(userRef);
+            if (!userDoc.exists()) {
+                throw new Error("User not found.");
+            }
+
+            const userData = userDoc.data();
+            const currentPoints = userData.points || 0;
+            const costInPoints = itemPrice * 10;
+
+            if (currentPoints < costInPoints) {
+                throw new Error("Not enough points to purchase this item.");
+            }
+            
+            const inventory = userData.inventory || [];
+            if (inventory.includes(itemId)) {
+                throw new Error("You already own this item.");
+            }
+
+            transaction.update(userRef, {
+                points: increment(-costInPoints),
+                inventory: arrayUnion(itemId)
+            });
+        });
+    } catch (e: any) {
+        console.error("Purchase transaction failed: ", e);
+        // Re-throw the specific error message to be displayed to the user
+        throw e;
+    }
 }

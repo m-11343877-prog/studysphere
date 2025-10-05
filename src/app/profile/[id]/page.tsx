@@ -1,4 +1,3 @@
-
 // src/app/profile/[id]/page.tsx
 "use client";
 
@@ -15,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, FileText } from "lucide-react";
+import { Loader2, FileText, Gem } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -38,6 +37,7 @@ import { useSettings } from "@/contexts/settings-context";
 import { cn } from "@/lib/utils";
 import { format } from 'date-fns';
 import { useToast } from "@/hooks/use-toast";
+import { shopItems } from "@/lib/shop-items";
 
 // SVG Icons
 const CameraIcon = () => (
@@ -91,6 +91,7 @@ export default function ProfilePage() {
   const [pageLoading, setPageLoading] = useState(true);
   
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [isInventoryOpen, setIsInventoryOpen] = useState(false);
   const [showBannerPicker, setShowBannerPicker] = useState(false);
   const [activeTab, setActiveTab] = useState('about');
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -227,6 +228,18 @@ export default function ProfilePage() {
       reader.readAsDataURL(file);
     }
   };
+  
+  const handleEquipItem = async (itemId: string | null) => {
+    if (!profileUser) return;
+    const activeItemId = itemId === profileUser.activeProfileEffect ? null : itemId;
+    await updateAuthContextUser({ activeProfileEffect: activeItemId || undefined });
+    setProfileUser(prev => prev ? { ...prev, activeProfileEffect: activeItemId || undefined } : null);
+    toast({
+        title: activeItemId ? 'Item Equipped' : 'Item Unequipped',
+        description: activeItemId ? 'Your new profile effect is now active.' : 'Your profile effect has been removed.',
+    });
+  };
+
 
   const triggerBannerFileInput = () => {
     fileInputRef.current?.click();
@@ -243,6 +256,9 @@ export default function ProfilePage() {
   const isOwnProfile = currentUser?.id === profileUser.id;
   const contributionsCount = userPosts.length;
   const bannerUrl = profileUser.banner || 'https://images.unsplash.com/photo-1579546929662-711aa81148cf?w=1200&h=300&fit=crop';
+  
+  const activeEffect = shopItems.find(item => item.id === profileUser.activeProfileEffect);
+  const userInventoryItems = shopItems.filter(item => profileUser.inventory?.includes(item.id));
 
 
   return (
@@ -269,6 +285,11 @@ export default function ProfilePage() {
               <Avatar className="h-24 w-24 md:h-32 md:w-32 rounded-2xl border-4 border-card shadow-lg bg-card">
                   <AvatarImage src={profileUser.avatarUrl} alt={profileUser.displayName} />
                   <AvatarFallback>{profileUser.displayName.charAt(0)}</AvatarFallback>
+                  {activeEffect && (
+                      <div className="absolute inset-0 pointer-events-none">
+                          <Image src={activeEffect.imageUrl} alt={activeEffect.name} layout="fill" objectFit="contain" />
+                      </div>
+                  )}
               </Avatar>
               {isOwnProfile && (
                 <button 
@@ -300,11 +321,9 @@ export default function ProfilePage() {
                 </div>
                 <div className="flex items-center gap-2">
                     {isOwnProfile && (
-                        <Button asChild variant="outline">
-                            <Link href="/application/teacher">
-                                <FileText className="mr-2 h-4 w-4" />
-                                <span>Application</span>
-                            </Link>
+                        <Button variant="outline" onClick={() => setIsInventoryOpen(true)}>
+                            <Gem className="mr-2 h-4 w-4" />
+                            <span>My Items</span>
                         </Button>
                     )}
                     {isOwnProfile && (
@@ -462,6 +481,54 @@ export default function ProfilePage() {
               <Button onClick={handleEditSave}>Save Changes</Button>
             </DialogFooter>
           </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Inventory Dialog */}
+      {isOwnProfile && (
+        <Dialog open={isInventoryOpen} onOpenChange={setIsInventoryOpen}>
+            <DialogContent className="max-w-2xl">
+                <DialogHeader>
+                    <DialogTitle>My Items</DialogTitle>
+                    <DialogDescription>
+                        Equip or unequip the profile effects you've purchased from the shop.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 py-4 max-h-[60vh] overflow-y-auto">
+                    {userInventoryItems.length > 0 ? (
+                        userInventoryItems.map(item => (
+                            <Card key={item.id} className="overflow-hidden">
+                                <div className="bg-muted/50 aspect-square flex items-center justify-center p-4">
+                                    <Image src={item.imageUrl} alt={item.name} width={80} height={80} className="object-contain"/>
+                                </div>
+                                <div className="p-3 text-center">
+                                    <p className="text-sm font-medium truncate mb-2">{item.name}</p>
+                                    <Button 
+                                        size="sm" 
+                                        variant={profileUser.activeProfileEffect === item.id ? 'destructive' : 'default'}
+                                        onClick={() => handleEquipItem(item.id)}
+                                        className="w-full"
+                                    >
+                                        {profileUser.activeProfileEffect === item.id ? 'Unequip' : 'Equip'}
+                                    </Button>
+                                </div>
+                            </Card>
+                        ))
+                    ) : (
+                        <div className="col-span-full text-center py-10">
+                            <p className="text-muted-foreground mb-4">You don't own any items yet.</p>
+                            <Button asChild>
+                                <Link href="/shop" onClick={() => setIsInventoryOpen(false)}>Go to Shop</Link>
+                            </Button>
+                        </div>
+                    )}
+                </div>
+                <DialogFooter>
+                    <DialogClose asChild>
+                        <Button type="button" variant="secondary">Close</Button>
+                    </DialogClose>
+                </DialogFooter>
+            </DialogContent>
         </Dialog>
       )}
     </div>

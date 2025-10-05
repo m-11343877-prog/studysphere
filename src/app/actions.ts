@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost, deletePost, updatePostLike, createTeacherApplication } from '@/lib/firestore-service';
+import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost, deletePost, updatePostLike, createTeacherApplication, purchaseItem as purchaseItemFromDb } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -220,4 +220,26 @@ export async function submitTeacherApplicationAction(values: z.infer<typeof teac
 
     revalidatePath(`/profile/${values.userId}`);
     redirect(`/profile/${values.userId}`);
+}
+
+const purchaseItemSchema = z.object({
+    userId: z.string(),
+    itemId: z.string(),
+    itemPrice: z.number(),
+});
+
+export async function purchaseShopItemAction(values: z.infer<typeof purchaseItemSchema>) {
+    const validation = purchaseItemSchema.safeParse(values);
+    if (!validation.success) {
+        throw new Error('Invalid input for purchase.');
+    }
+
+    try {
+        await purchaseItemFromDb(values.userId, values.itemId, values.itemPrice);
+        revalidatePath('/shop');
+        revalidatePath(`/profile/${values.userId}`);
+    } catch (error: any) {
+        // The service function throws specific errors, so we can re-throw them
+        throw new Error(error.message);
+    }
 }

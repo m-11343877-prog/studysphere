@@ -1,3 +1,4 @@
+// src/lib/types.ts
 import { Timestamp } from 'firebase/firestore';
 
 export type User = {
@@ -14,6 +15,8 @@ export type User = {
   banner?: string;
   contributions?: number;
   createdAt?: string | Timestamp;
+  inventory?: string[]; // Array of shop item IDs
+  activeProfileEffect?: string; // ID of the active shop item
 };
 
 export type Comment = {
@@ -25,7 +28,7 @@ export type Comment = {
 };
 
 export type Post = {
-  id: string;
+  id:string;
   title: string;
   author: User; // Store author snapshot
   authorId: string; // Store author ID for querying
@@ -71,4 +74,11 @@ export type TeacherApplication = {
   yearsOfExperience: number;
   status: 'pending' | 'approved' | 'rejected';
   createdAt: string | Timestamp;
+};
+
+export type ShopItem = {
+    id: string;
+    name: string;
+    price: number; // Price in StudyBucks
+    imageUrl: string;
 };
