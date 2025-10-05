@@ -162,7 +162,7 @@ export default function PostDetailPage() {
           <article className="prose prose-lg dark:prose-invert max-w-none mb-8">
             <ReactMarkdown
                 components={{
-                    a: ({node, ...props}) => <a className="text-primary hover:underline" {...props} />,
+                    a: ({node, ...props}) => <a className="text-primary hover:underline" target="_blank" rel="noopener noreferrer" {...props} />,
                 }}
             >
                 {post.content}

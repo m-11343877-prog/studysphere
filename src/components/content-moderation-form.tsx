@@ -282,7 +282,7 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
                       />
                     </FormControl>
                      <FormDescription>
-                        You can use Markdown for formatting, like `[link text](url)`.
+                        Use Markdown for formatting. Links: `[text](url)`. Images: `![alt](url)`.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
