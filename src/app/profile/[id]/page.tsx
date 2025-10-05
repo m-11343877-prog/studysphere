@@ -4,6 +4,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Card,
   CardContent,
@@ -14,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { Loader2 } from "lucide-react";
+import { Loader2, FileText } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -246,12 +247,22 @@ export default function ProfilePage() {
                   </h1>
                   <p className="text-muted-foreground">{profileUser.name}</p>
                 </div>
-                {isOwnProfile && (
-                  <Button onClick={() => setIsEditDialogOpen(true)} variant="outline">
-                    <EditIcon />
-                    <span>Edit Profile</span>
-                  </Button>
-                )}
+                <div className="flex items-center gap-2">
+                    {isOwnProfile && (
+                        <Button asChild variant="outline">
+                            <Link href="/application/teacher">
+                                <FileText className="mr-2 h-4 w-4" />
+                                <span>Application</span>
+                            </Link>
+                        </Button>
+                    )}
+                    {isOwnProfile && (
+                    <Button onClick={() => setIsEditDialogOpen(true)} variant="outline">
+                        <EditIcon />
+                        <span>Edit Profile</span>
+                    </Button>
+                    )}
+                </div>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -427,5 +438,3 @@ export default function ProfilePage() {
     </div>
   );
 }
-
-    

@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost, deletePost, updatePostLike } from '@/lib/firestore-service';
+import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost, deletePost, updatePostLike, createTeacherApplication } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -191,4 +191,33 @@ export async function handlePostLikeAction(values: z.infer<typeof likePostSchema
     // Revalidate relevant pages
     revalidatePath('/posts');
     revalidatePath(`/posts/${values.postId}`);
+}
+
+const teacherApplicationSchema = z.object({
+  school: z.string().min(3, "School name must be at least 3 characters."),
+  yearsOfExperience: z.coerce.number().min(0, "Years of experience cannot be negative."),
+  userId: z.string(),
+});
+
+export async function submitTeacherApplicationAction(values: z.infer<typeof teacherApplicationSchema>) {
+    const user = await getUser(values.userId);
+    if (!user) {
+        throw new Error("User not found.");
+    }
+
+    const validation = teacherApplicationSchema.safeParse(values);
+    if (!validation.success) {
+        const errorMessages = validation.error.issues.map(issue => issue.message).join(', ');
+        throw new Error(`Invalid input: ${errorMessages}`);
+    }
+
+    await createTeacherApplication({
+        ...validation.data,
+        userName: user.name,
+        userEmail: user.email,
+        status: 'pending',
+    });
+
+    revalidatePath(`/profile/${values.userId}`);
+    redirect(`/profile/${values.userId}`);
 }

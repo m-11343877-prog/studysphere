@@ -60,3 +60,14 @@ export type Discussion = {
   messages: DiscussionMessage[]; // This will be a subcollection
   category: string;
 };
+
+export type TeacherApplication = {
+  id: string;
+  userId: string;
+  userName: string;
+  userEmail: string;
+  school: string;
+  yearsOfExperience: number;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: string | Timestamp;
+};

@@ -21,7 +21,7 @@ import {
   arrayRemove,
   deleteDoc,
 } from 'firebase/firestore';
-import type { Post, User, Discussion, DiscussionMessage, Comment } from './types';
+import type { Post, User, Discussion, DiscussionMessage, Comment, TeacherApplication } from './types';
 import { notFound } from 'next/navigation';
 
 // Helper to convert Firestore Timestamps to serializable ISO strings
@@ -353,4 +353,16 @@ export async function updateDiscussionVote(discussionId: string, userId: string,
     }
 
     await batch.commit();
+}
+
+
+// Teacher Application Functions
+export async function createTeacherApplication(application: Omit<TeacherApplication, 'id' | 'createdAt'>): Promise<string> {
+    const applicationsCol = collection(db, 'applications');
+    const newApplicationData = {
+        ...application,
+        createdAt: serverTimestamp(),
+    };
+    const docRef = await addDoc(applicationsCol, newApplicationData);
+    return docRef.id;
 }
