@@ -21,7 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Trophy, Award, Loader2, Gift } from "lucide-react";
+import { Trophy, Award, Loader2, Gift, Clock } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const LeaderboardTable = ({ users }: { users: User[] }) => {
@@ -101,6 +101,70 @@ const LeaderboardTable = ({ users }: { users: User[] }) => {
   );
 };
 
+const CountdownTimer = () => {
+    const [timeLeft, setTimeLeft] = useState({
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+    });
+
+    useEffect(() => {
+        const calculateTimeLeft = () => {
+            const now = new Date();
+            const nextMonday = new Date();
+            nextMonday.setDate(now.getDate() + ((1 + 7 - now.getDay()) % 7 || 7));
+            nextMonday.setHours(0, 0, 0, 0);
+
+            const difference = nextMonday.getTime() - now.getTime();
+
+            let timeLeft = {};
+
+            if (difference > 0) {
+                timeLeft = {
+                    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+                    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+                    minutes: Math.floor((difference / 1000 / 60) % 60),
+                    seconds: Math.floor((difference / 1000) % 60),
+                };
+            }
+            return timeLeft;
+        }
+
+        const timer = setInterval(() => {
+            setTimeLeft(calculateTimeLeft() as any);
+        }, 1000);
+
+        return () => clearInterval(timer);
+    }, []);
+
+    const timerComponents = Object.entries(timeLeft).map(([interval, value]) => {
+        if (value === undefined) return null;
+        return (
+            <div key={interval} className="flex flex-col items-center">
+                <span className="text-3xl font-bold text-primary">{String(value).padStart(2, '0')}</span>
+                <span className="text-xs uppercase text-muted-foreground">{interval}</span>
+            </div>
+        );
+    });
+
+    return (
+        <Card className="mb-8 bg-card/80 backdrop-blur-sm shadow-sm">
+            <CardHeader className="items-center text-center">
+                <CardTitle>Weekly Rewards Countdown</CardTitle>
+                <CardDescription>
+                    Rewards are distributed every Monday. Top 100 users win StudyBucks and top performers get an exclusive badge!
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="flex justify-center gap-4 sm:gap-8">
+                    {timerComponents.length ? timerComponents : <span>Time's up!</span>}
+                </div>
+            </CardContent>
+        </Card>
+    );
+};
+
 
 export default function LeaderboardPage() {
   const { t } = useTranslation();
@@ -136,6 +200,8 @@ export default function LeaderboardPage() {
           {t('leaderboard.description')}
         </p>
       </header>
+
+      <CountdownTimer />
 
       <Card>
         <CardHeader>
