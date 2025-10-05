@@ -1,9 +1,6 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next';
 import './globals.css';
-import ClientLayout from './client-layout';
-import { AuthProvider } from '@/contexts/auth-context';
-import { SettingsProvider } from '@/contexts/settings-context';
 
 export const metadata: Metadata = {
   title: 'EduNation Connect',
@@ -24,13 +21,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
       </head>
       <body>
-        <SettingsProvider>
-          <AuthProvider>
-              <ClientLayout>
-                  {children}
-              </ClientLayout>
-          </AuthProvider>
-        </SettingsProvider>
+        {children}
       </body>
     </html>
   );
