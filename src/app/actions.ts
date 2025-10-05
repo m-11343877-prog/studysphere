@@ -2,7 +2,7 @@
 'use server';
 
 import { z } from 'zod';
-import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote } from '@/lib/firestore-service';
+import { createPost, getUser, createDiscussion, addReplyToDiscussion, updateDiscussionVote, addCommentToPost } from '@/lib/firestore-service';
 import type { User } from '@/lib/types';
 import { revalidatePath } from 'next/cache';
 
@@ -123,4 +123,32 @@ export async function handleVoteAction(values: z.infer<typeof voteSchema>) {
     await updateDiscussionVote(values.discussionId, values.userId, values.voteType);
 
     revalidatePath('/discussions');
+}
+
+
+const commentSchema = z.object({
+    postId: z.string(),
+    text: z.string().min(1, "Comment cannot be empty."),
+    authorId: z.string(),
+});
+
+export async function createCommentAction(values: z.infer<typeof commentSchema>) {
+    const author = await getUser(values.authorId);
+    if (!author) {
+        throw new Error('User not found.');
+    }
+
+    const validation = commentSchema.safeParse(values);
+    if (!validation.success) {
+        throw new Error('Invalid input.');
+    }
+
+    await addCommentToPost({
+        postId: values.postId,
+        text: values.text,
+        author: author,
+    });
+    
+    // Revalidate the post page to show the new comment
+    revalidatePath(`/posts/${values.postId}`);
 }

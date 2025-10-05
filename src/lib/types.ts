@@ -17,7 +17,8 @@ export type User = {
 
 export type Comment = {
   id: string;
-  author: User; // This might be a reference string or a sub-collection in Firestore
+  author: User;
+  authorId: string;
   createdAt: string | Timestamp;
   text: string;
 };
@@ -53,6 +54,8 @@ export type Discussion = {
   lastActivity: string | Timestamp;
   messageCount: number;
   votes: number;
+  upvoters?: string[];
+  downvoters?: string[];
   messages: DiscussionMessage[]; // This will be a subcollection
   category: string;
 };

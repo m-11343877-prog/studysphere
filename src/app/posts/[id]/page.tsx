@@ -1,7 +1,7 @@
 // src/app/posts/[id]/page.tsx
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { Post } from '@/lib/types';
 import { getPost } from '@/lib/firestore-service';
 import { notFound, useParams } from 'next/navigation';
@@ -23,26 +23,27 @@ export default function PostDetailPage() {
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const fetchPost = useCallback(async () => {
+    setLoading(true);
+    try {
+      const fetchedPost = await getPost(id);
+      if (fetchedPost) {
+        setPost(fetchedPost);
+      } else {
+        notFound();
+      }
+    } catch (error) {
+      console.error("Failed to fetch post:", error);
+      notFound();
+    } finally {
+      setLoading(false);
+    }
+  }, [id]);
+
   useEffect(() => {
     if (!id) return;
-    const fetchPost = async () => {
-      setLoading(true);
-      try {
-        const fetchedPost = await getPost(id);
-        if (fetchedPost) {
-          setPost(fetchedPost);
-        } else {
-          notFound();
-        }
-      } catch (error) {
-        console.error("Failed to fetch post:", error);
-        notFound();
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchPost();
-  }, [id]);
+  }, [id, fetchPost]);
 
   if (loading) {
     return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
@@ -90,7 +91,11 @@ export default function PostDetailPage() {
           
           <Separator className="my-8" />
           
-          <CommentSection comments={post.comments || []} postId={post.id} />
+          <CommentSection 
+            comments={post.comments || []} 
+            postId={post.id}
+            onCommentPosted={fetchPost}
+          />
         </div>
       </div>
     </div>
