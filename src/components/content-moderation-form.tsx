@@ -1,7 +1,7 @@
 // src/components/content-moderation-form.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -62,6 +62,10 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [imageBase64, setImageBase64] = useState<string | null>(null);
   const { toast } = useToast();
+  
+  const contentImageInputRef = useRef<HTMLInputElement>(null);
+  const contentTextareaRef = useRef<HTMLTextAreaElement>(null);
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -145,6 +149,28 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
       setIsSubmitting(false);
     }
   };
+  
+  const handleContentImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (readEvent) => {
+        const dataUrl = readEvent.target?.result as string;
+        const markdownImage = `![Uploaded Image](${dataUrl})`;
+        const textarea = contentTextareaRef.current;
+        if (textarea) {
+            const currentContent = form.getValues('content');
+            const cursorPos = textarea.selectionStart;
+            const newContent = `${currentContent.slice(0, cursorPos)}\n${markdownImage}\n${currentContent.slice(cursorPos)}`;
+            form.setValue('content', newContent, { shouldValidate: true });
+        }
+    };
+    reader.readAsDataURL(file);
+    // Reset file input value to allow uploading the same file again
+    e.target.value = '';
+  };
+
 
   return (
     <Card>
@@ -256,7 +282,7 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
                                 />
                             </FormControl>
                             <FormDescription>
-                                Add an optional cover image for your post.
+                                Add an optional cover image for your post. This appears at the top.
                             </FormDescription>
                             <FormMessage />
                             {imageBase64 && (
@@ -273,21 +299,41 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
                 name="content"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('share_form.content_label')}</FormLabel>
+                    <div className="flex items-center justify-between">
+                        <FormLabel>{t('share_form.content_label')}</FormLabel>
+                        <Button 
+                            type="button" 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => contentImageInputRef.current?.click()}
+                        >
+                            <FileImage className="mr-2 h-4 w-4" />
+                            Add Image
+                        </Button>
+                    </div>
                     <FormControl>
                       <Textarea
                         placeholder={t('share_form.content_placeholder')}
                         className="min-h-[200px]"
                         {...field}
+                        ref={contentTextareaRef}
                       />
                     </FormControl>
                      <FormDescription>
-                        Use Markdown for formatting. Links: `[text](url)`. Images: `![alt](url)`.
+                        Use Markdown for formatting. Links: `[text](url)`.
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+              <input 
+                type="file" 
+                ref={contentImageInputRef} 
+                className="hidden" 
+                accept="image/png, image/jpeg, image/gif" 
+                onChange={handleContentImageUpload}
+              />
+
 
               {moderationResult && (
                 <Alert variant={moderationResult.isSensitive || moderationResult.isIncorrect ? "destructive" : "default"}>

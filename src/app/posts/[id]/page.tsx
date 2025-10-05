@@ -163,6 +163,7 @@ export default function PostDetailPage() {
             <ReactMarkdown
                 components={{
                     a: ({node, ...props}) => <a className="text-primary hover:underline" target="_blank" rel="noopener noreferrer" {...props} />,
+                    img: ({node, ...props}) => <img className="rounded-md" {...props} />,
                 }}
             >
                 {post.content}
