@@ -11,26 +11,22 @@ import { Button } from "@/components/ui/button";
 const creators = [
   {
     name: "ADAM SALIHIN",
-    roleKey: "creator_one.role",
-    descriptionKey: "creator_one.description",
+    role: "Web Developer",
     instagram: "#",
   },
   {
     name: "IDLAN HARIEZ",
-    roleKey: "creator_two.role",
-    descriptionKey: "creator_two.description",
+    role: "Web Developer and Tester",
     instagram: "#",
   },
   {
     name: "AQILAH AYUNI",
-    roleKey: "creator_three.role",
-    descriptionKey: "creator_three.description",
+    role: "Web Developer and Creativity",
     instagram: "#",
   },
   {
     name: "SYAZWINA BALQIS",
-    roleKey: "creator_four.role",
-    descriptionKey: "creator_four.description",
+    role: "Creativity and Tester",
     instagram: "#",
   },
 ];
@@ -79,10 +75,9 @@ export default function AboutPage() {
               <Card key={creator.name} className="bg-card rounded-2xl shadow-md overflow-hidden text-center group">
                 <CardHeader className="p-6">
                     <h3 className="font-headline text-xl font-semibold">{creator.name}</h3>
-                    <p className="text-sm font-medium text-primary">{t(`about.creators.${creator.roleKey}`)}</p>
+                    <p className="text-sm font-medium text-primary">{creator.role}</p>
                 </CardHeader>
                 <CardContent className="px-6 pb-6 text-center">
-                    <p className="text-muted-foreground text-sm mb-4">{t(`about.creators.${creator.descriptionKey}`)}</p>
                     <div className="flex justify-center gap-4">
                         <Link href={creator.instagram} target="_blank" rel="noopener noreferrer">
                             <Button variant="outline" size="icon" className="rounded-full">
