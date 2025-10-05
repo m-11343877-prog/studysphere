@@ -15,7 +15,8 @@ import {
   Info,
   Trophy,
   Users,
-  GraduationCap
+  GraduationCap,
+  CircleDollarSign,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -144,7 +145,12 @@ export default function Header() {
           {/* This part is empty because the sidebar has the logo and main nav */}
       </div>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-4">
+        <div className="flex items-center gap-2 rounded-full bg-muted/50 px-3 py-1.5 text-sm font-medium">
+            <CircleDollarSign className="h-5 w-5 text-yellow-500" />
+            <span className="font-semibold">{user?.points ?? 0}</span>
+            <span className="text-muted-foreground">StudyBucks</span>
+        </div>
         <Button variant="outline" size="sm" asChild>
             <Link href="/posts">
                 <PlusCircle className="mr-2 h-4 w-4" />
