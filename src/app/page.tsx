@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useTheme } from '@/contexts/theme-context';
 
 // Types
 interface Discussion {
@@ -94,7 +95,7 @@ const ArrowDownIcon = () => (
 );
 
 function CommunityDiscussions() {
-  const [darkMode, setDarkMode] = useState(false);
+  const { darkMode, toggleDarkMode } = useTheme();
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
   const [user, setUser] = useState<UserProfile | null>(null);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -118,27 +119,7 @@ function CommunityDiscussions() {
       setUser(mockUser);
       localStorage.setItem('user', JSON.stringify(mockUser));
     }
-
-    // Load theme preference
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-      setDarkMode(true);
-      document.documentElement.classList.add('dark');
-    }
   }, []);
-
-  // Toggle dark mode
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    if (!darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  };
 
   // Vote system
   const handleVote = (discussionId: string, type: 'like' | 'dislike') => {
