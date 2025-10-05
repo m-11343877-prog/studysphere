@@ -4,7 +4,6 @@
         "home": "Laman Utama",
         "discussions": "Perbincangan",
         "share": "Sumbang",
-        "dashboard": "Papan Pemuka",
         "about": "Tentang",
         "people": "Ahli",
         "leaderboard": "Papan Pendahulu",
@@ -230,32 +229,6 @@
                 "dark": "Gelap",
                 "system": "Sistem"
             }
-        }
-    },
-    "dashboard": {
-        "title": "Statistik Pengguna",
-        "description": "Gambaran keseluruhan penglibatan dan pertumbuhan pengguna.",
-        "cards": {
-            "total_users": {
-                "title": "Jumlah Pengguna",
-                "description": "+20.1% dari bulan lepas"
-            },
-            "new_users_month": {
-                "title": "Pengguna Baharu (Bulan)",
-                "description": "+15% dari bulan lepas"
-            },
-            "total_contributions": {
-                "title": "Jumlah Sumbangan",
-                "description": "Merentasi semua pengguna"
-            },
-            "active_now": {
-                "title": "Aktif Sekarang",
-                "description": "+2 sejak jam lepas"
-            }
-        },
-        "chart": {
-            "title": "Pertumbuhan Pengguna Baharu",
-            "description": "Pengguna baharu bulanan sepanjang 6 bulan yang lalu."
         }
     },
     "about": {

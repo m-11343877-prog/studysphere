@@ -65,7 +65,7 @@ export default function Header() {
       return (
         <header className="sticky top-0 z-40 w-full border-b bg-card/80 px-4 backdrop-blur-sm sm:px-6 h-[60px] flex items-center shadow-sm">
             <div className="flex items-center gap-6 text-sm font-medium">
-                <Link href="/" className="flex items-center gap-2">
+                <Link href="/about" className="flex items-center gap-2">
                     <GraduationCap className="h-7 w-7 text-primary" />
                     <span className="text-xl font-bold">StudySphere</span>
                 </Link>
@@ -86,7 +86,7 @@ export default function Header() {
   if (loading || !isLoggedIn) {
       return (
         <header className="sticky top-0 z-40 w-full border-b bg-card/80 px-4 backdrop-blur-sm sm:px-6 h-[60px] flex items-center shadow-sm">
-             <Link href="/" className="flex items-center gap-2">
+             <Link href="/about" className="flex items-center gap-2">
                 <GraduationCap className="h-7 w-7 text-primary" />
                 <span className="text-xl font-bold">StudySphere</span>
             </Link>
@@ -96,7 +96,6 @@ export default function Header() {
 
   
   const navLinks = [
-    { href: "/dashboard", label: t('header.dashboard'), icon: LayoutGrid },
     { href: "/discussions", label: t('header.discussions'), icon: MessageSquare },
     { href: "/leaderboard", label: t('header.leaderboard'), icon: Trophy },
     { href: "/people", label: t('header.people'), icon: Users },
@@ -120,7 +119,7 @@ export default function Header() {
                 <SheetDescription className="sr-only">
                     A list of links to navigate the application.
                 </SheetDescription>
-                <Link href="/" className="flex items-center gap-2">
+                <Link href="/about" className="flex items-center gap-2">
                     <Logo />
                     <span className="text-lg font-bold">StudySphere</span>
                 </Link>

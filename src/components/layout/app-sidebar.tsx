@@ -21,7 +21,6 @@ const AppSidebar = () => {
     const { logout } = useAuth();
     
     const menuItems = [
-        { href: "/dashboard", label: t('header.dashboard'), icon: LayoutGrid },
         { href: "/discussions", label: t('header.discussions'), icon: MessageSquare },
         { href: "/posts", label: t('header.share'), icon: PlusCircle },
         { href: "/leaderboard", label: t('header.leaderboard'), icon: Trophy },
@@ -38,7 +37,7 @@ const AppSidebar = () => {
     return (
         <aside className="w-64 flex-col h-screen sticky top-0 bg-gradient-to-b from-primary to-secondary text-primary-foreground p-4 hidden md:flex">
           <div className="p-4 mb-4 border-b border-primary-foreground/20">
-             <Link href="/" className="flex items-center gap-3">
+             <Link href="/about" className="flex items-center gap-3">
                 <div className="bg-primary-foreground/90 p-2 rounded-lg">
                     <BookHeart className="text-primary" />
                 </div>
