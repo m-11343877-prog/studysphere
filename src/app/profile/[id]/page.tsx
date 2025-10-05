@@ -218,7 +218,7 @@ export default function ProfilePage() {
               </button>
             </div>
           )}
-          <div className="absolute -bottom-6 right-8">
+          <div className="absolute -bottom-2 right-8">
             <div className="relative group/avatar">
               <Avatar className="h-24 w-24 md:h-32 md:w-32 rounded-2xl border-4 border-card shadow-lg bg-card">
                   <AvatarImage src={profileUser.avatarUrl} alt={profileUser.displayName} />
@@ -427,3 +427,5 @@ export default function ProfilePage() {
     </div>
   );
 }
+
+    
