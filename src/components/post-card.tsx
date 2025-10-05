@@ -30,25 +30,41 @@ export default function PostCard({ post }: PostCardProps) {
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all duration-300 shadow-sm hover:shadow-lg rounded-lg border group hover:-translate-y-1">
-      <CardHeader className="p-0 relative">
-        <Link href={`/posts/${post.id}`}>
-            <div className="relative h-36 w-full">
-               <div className="w-full h-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                 <Icon className="h-12 w-12 text-primary-foreground/50"/>
-               </div>
+      {post.imageUrl ? (
+        <CardHeader className="p-0 relative">
+            <Link href={`/posts/${post.id}`}>
+                <div className="relative h-36 w-full">
+                    <Image
+                        src={post.imageUrl}
+                        alt={post.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform"
+                        data-ai-hint={post.imageHint || 'abstract background'}
+                    />
+                </div>
+            </Link>
+        </CardHeader>
+      ) : (
+        // Optional: you can add a placeholder header for posts without images if you want
+        // For now, we will render nothing, making the card content come first.
+        <CardHeader className="p-2"> 
+            <div className="flex flex-wrap gap-1">
+                <Badge variant="outline" className="text-xs">{post.subject}</Badge>
+                <Badge variant="outline" className="text-xs">{post.gradeLevel}</Badge>
             </div>
-        </Link>
-      </CardHeader>
+        </CardHeader>
+      )}
       
       <CardContent className="p-4 flex flex-col flex-grow">
-        <div className="flex flex-wrap gap-1 mb-2">
-            <Badge variant="outline" className="text-xs">{post.subject}</Badge>
-            <Badge variant="outline" className="text-xs">{post.gradeLevel}</Badge>
-        </div>
+        {!post.imageUrl && (
+            <div className="flex-grow"></div>
+        )}
         <CardTitle className="font-semibold text-base leading-tight line-clamp-2 mb-2 group-hover:text-primary transition-colors">
             <Link href={`/posts/${post.id}`}>{post.title}</Link>
         </CardTitle>
-        <p className="text-xs text-muted-foreground line-clamp-2 flex-grow">{post.content}</p>
+        {post.imageUrl && (
+            <p className="text-xs text-muted-foreground line-clamp-2 flex-grow">{post.content}</p>
+        )}
       </CardContent>
 
       <CardFooter className="p-3 pt-0 flex justify-between items-center bg-muted/50">

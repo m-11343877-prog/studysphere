@@ -59,15 +59,17 @@ export default function PostDetailPage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
       <div className="bg-card rounded-2xl shadow-sm border overflow-hidden">
-        <div className="relative h-64 w-full bg-muted">
-            <Image
-                src={post.imageUrl || `https://picsum.photos/seed/${post.id}/1200/400`}
-                alt={post.title}
-                fill
-                className="object-cover"
-                data-ai-hint={post.imageHint}
-            />
-        </div>
+        {post.imageUrl && (
+            <div className="relative h-64 w-full bg-muted">
+                <Image
+                    src={post.imageUrl}
+                    alt={post.title}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={post.imageHint}
+                />
+            </div>
+        )}
         <div className="p-6 md:p-8">
           <header className="mb-6">
             <div className="flex flex-wrap gap-2 mb-4">
