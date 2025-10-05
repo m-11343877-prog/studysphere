@@ -113,8 +113,17 @@ const CountdownTimer = () => {
         const calculateTimeLeft = () => {
             const now = new Date();
             const nextMonday = new Date();
-            nextMonday.setDate(now.getDate() + (1 + 7 - now.getDay()) % 7 || 7);
             nextMonday.setHours(0, 0, 0, 0);
+
+            // Calculate days to next Monday
+            const dayOfWeek = now.getDay(); // Sunday is 0, Monday is 1, etc.
+            const daysUntilMonday = (1 - dayOfWeek + 7) % 7;
+            
+            if (daysUntilMonday === 0 && now.getHours() >= 0) { // If it's Monday but after midnight
+                 nextMonday.setDate(now.getDate() + 7);
+            } else {
+                nextMonday.setDate(now.getDate() + daysUntilMonday);
+            }
 
             const difference = nextMonday.getTime() - now.getTime();
 
@@ -156,7 +165,7 @@ const CountdownTimer = () => {
             <CardHeader className="items-center text-center">
                 <CardTitle>Weekly Rewards Countdown</CardTitle>
                 <CardDescription>
-                    Rewards are distributed every Monday. Top 100 users win StudyBucks and top performers get an exclusive badge!
+                    Rewards are distributed every Monday. Top 3 users win StudyBucks and top performers get an exclusive badge!
                 </CardDescription>
             </CardHeader>
             <CardContent>
