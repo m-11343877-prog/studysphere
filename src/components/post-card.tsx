@@ -95,8 +95,9 @@ export default function PostCard({ post }: PostCardProps) {
             <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
             <AvatarFallback className="text-xs">{post.author.name.charAt(0)}</AvatarFallback>
           </Avatar>
-          <div>
+          <div className='flex items-center gap-1.5'>
             <p className="text-xs font-semibold text-foreground">{post.author.name}</p>
+            <Badge variant="outline" className="text-[10px] capitalize px-1.5 py-0">{post.author.role}</Badge>
           </div>
         </Link>
          <div className="flex items-center gap-3 text-muted-foreground">

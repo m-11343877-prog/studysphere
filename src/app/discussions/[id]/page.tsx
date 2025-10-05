@@ -116,6 +116,7 @@ export default function DiscussionDetailPage() {
                 </Avatar>
                 <span className="font-medium text-foreground">{discussion.author.name}</span>
             </Link>
+             <Badge variant="outline" className="text-xs capitalize">{discussion.author.role}</Badge>
             <span>{t('discussion_detail.on')} {formatDate(discussion.createdAt as string)}</span>
           </div>
         </header>
@@ -133,6 +134,7 @@ export default function DiscussionDetailPage() {
                         <div className="flex-1">
                             <div className="flex items-baseline gap-2">
                             <Link href={`/profile/${originalPost.author.id}`} className="font-semibold hover:underline">{originalPost.author.name}</Link>
+                            <Badge variant="outline" className="text-xs capitalize">{originalPost.author.role}</Badge>
                             <p className="text-xs text-muted-foreground">{formatDate(originalPost.createdAt as string)}</p>
                             </div>
                             <div className="prose prose-sm max-w-none text-foreground/90 mt-2">
@@ -161,6 +163,7 @@ export default function DiscussionDetailPage() {
               <div className="flex-1">
                 <div className="flex items-baseline gap-2">
                    <Link href={`/profile/${message.author.id}`} className="font-semibold hover:underline">{message.author.name}</Link>
+                   <Badge variant="outline" className="text-xs capitalize">{message.author.role}</Badge>
                   <p className="text-xs text-muted-foreground">{formatDate(message.createdAt as string)}</p>
                 </div>
                 <div className="prose prose-sm max-w-none text-foreground/90 mt-1">

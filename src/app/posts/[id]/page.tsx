@@ -153,6 +153,7 @@ export default function PostDetailPage() {
                 </Avatar>
                 <span className="font-medium text-foreground">{post.author.name}</span>
               </Link>
+              <Badge variant="outline" className="text-xs capitalize">{post.author.role}</Badge>
               <span>•</span>
               <time dateTime={post.createdAt as string}>
                 {format(new Date(post.createdAt as string), 'MMMM d, yyyy')}

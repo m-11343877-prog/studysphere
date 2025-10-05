@@ -242,9 +242,12 @@ export default function ProfilePage() {
             <div className="bg-card rounded-2xl p-6 shadow-sm border">
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h1 className="text-2xl font-bold text-foreground mb-1">
-                    {profileUser.displayName}
-                  </h1>
+                    <div className="flex items-center gap-3 mb-1">
+                        <h1 className="text-2xl font-bold text-foreground">
+                            {profileUser.displayName}
+                        </h1>
+                        <Badge variant="outline" className="text-sm capitalize">{profileUser.role}</Badge>
+                    </div>
                   <p className="text-muted-foreground">{profileUser.name}</p>
                 </div>
                 <div className="flex items-center gap-2">

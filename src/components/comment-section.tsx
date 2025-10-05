@@ -13,6 +13,7 @@ import { useAuth } from '@/contexts/auth-context';
 import { addCommentAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { Badge } from './ui/badge';
 
 type CommentSectionProps = {
     comments: Comment[];
@@ -81,6 +82,7 @@ export default function CommentSection({ comments, postId, onCommentPosted }: Co
             <div className="flex-1">
               <div className="flex items-baseline gap-2">
                 <Link href={`/profile/${comment.author.id}`} className="font-semibold hover:underline">{comment.author.name}</Link>
+                <Badge variant="outline" className="text-xs capitalize">{comment.author.role}</Badge>
                 <p className="text-xs text-muted-foreground">{formatDate(comment.createdAt as string)}</p>
               </div>
               <p className="text-foreground/90">{comment.text}</p>
