@@ -174,6 +174,7 @@ export default function PostDetailPage() {
                             alt={props.alt || ''}
                             fill
                             className="rounded-md object-contain"
+                            unoptimized={isDataUri}
                           />
                         </span>
                       );
