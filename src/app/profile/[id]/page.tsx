@@ -51,7 +51,7 @@ const EditIcon = () => (
 );
 
 const InfoIcon = () => (
-  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0-0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
   </svg>
 );
@@ -218,7 +218,7 @@ export default function ProfilePage() {
               </button>
             </div>
           )}
-          <div className="absolute -bottom-8 left-8">
+          <div className="absolute -bottom-6 right-8">
             <div className="relative group/avatar">
               <Avatar className="h-24 w-24 md:h-32 md:w-32 rounded-2xl border-4 border-card shadow-lg bg-card">
                   <AvatarImage src={profileUser.avatarUrl} alt={profileUser.displayName} />
