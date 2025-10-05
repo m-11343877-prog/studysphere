@@ -17,7 +17,6 @@ import {
   Timestamp,
   writeBatch,
   increment,
-  runTransaction,
 } from 'firebase/firestore';
 import type { Post, User, Discussion, DiscussionMessage, Comment } from './types';
 import { notFound } from 'next/navigation';
@@ -39,18 +38,14 @@ const formatTimestamps = (obj: any) => {
 
 // User Functions
 export async function createUser(user: User): Promise<void> {
-  await setDoc(doc(db, 'users', user.id), {
-      ...user,
-      interests: [],
-      createdAt: serverTimestamp(),
-  });
+  await setDoc(doc(db, 'users', user.id), user);
 }
 
 export async function getUser(uid: string): Promise<User | null> {
   const docRef = doc(db, 'users', uid);
   const docSnap = await getDoc(docRef);
   if (docSnap.exists()) {
-    return formatTimestamps(docSnap.data()) as User;
+    return docSnap.data() as User;
   }
   return null;
 }
@@ -59,7 +54,7 @@ export async function getUsers(): Promise<User[]> {
     const usersCol = collection(db, 'users');
     const q = query(usersCol, orderBy('points', 'desc'));
     const snapshot = await getDocs(q);
-    return snapshot.docs.map(doc => formatTimestamps(doc.data()) as User);
+    return snapshot.docs.map(doc => doc.data() as User);
 }
 
 export async function updateUser(uid: string, data: Partial<User>): Promise<void> {
@@ -151,9 +146,7 @@ export async function createDiscussion(data: { title: string; category: string; 
         createdAt: serverTimestamp(),
         lastActivity: serverTimestamp(),
         messageCount: 1,
-        votes: 1,
-        upvoters: [data.author.id], // Start with the author's upvote
-        downvoters: [],
+        votes: 0,
     });
 
     // 2. Create the first message in the messages subcollection
@@ -203,62 +196,10 @@ export async function addReplyToDiscussion(data: { discussionId: string; text: s
 }
 
 
-export async function updateDiscussionVote(discussionId: string, userId: string, voteType: 'upvote' | 'downvote') {
+export async function updateDiscussionVote(discussionId: string, voteType: 'upvote' | 'downvote') {
     const discussionRef = doc(db, 'discussions', discussionId);
-
-    await runTransaction(db, async (transaction) => {
-        const discussionDoc = await transaction.get(discussionRef);
-        if (!discussionDoc.exists()) {
-            throw "Discussion does not exist!";
-        }
-
-        const data = discussionDoc.data() as Discussion;
-        const upvoters = data.upvoters || [];
-        const downvoters = data.downvoters || [];
-
-        const hasUpvoted = upvoters.includes(userId);
-        const hasDownvoted = downvoters.includes(userId);
-
-        let voteChange = 0;
-        let newUpvoters = [...upvoters];
-        let newDownvoters = [...downvoters];
-
-        if (voteType === 'upvote') {
-            if (hasUpvoted) {
-                // User is removing their upvote
-                voteChange = -1;
-                newUpvoters = newUpvoters.filter(id => id !== userId);
-            } else {
-                // User is adding an upvote
-                voteChange = 1;
-                newUpvoters.push(userId);
-                if (hasDownvoted) {
-                    // User is switching from downvote to upvote
-                    voteChange += 1;
-                    newDownvoters = newDownvoters.filter(id => id !== userId);
-                }
-            }
-        } else if (voteType === 'downvote') {
-            if (hasDownvoted) {
-                // User is removing their downvote
-                voteChange = 1;
-                newDownvoters = newDownvoters.filter(id => id !== userId);
-            } else {
-                // User is adding a downvote
-                voteChange = -1;
-                newDownvoters.push(userId);
-                if (hasUpvoted) {
-                    // User is switching from upvote to downvote
-                    voteChange -= 1;
-                    newUpvoters = newUpvoters.filter(id => id !== userId);
-                }
-            }
-        }
-
-        transaction.update(discussionRef, {
-            votes: increment(voteChange),
-            upvoters: newUpvoters,
-            downvoters: newDownvoters,
-        });
+    const amount = voteType === 'upvote' ? 1 : -1;
+    await updateDoc(discussionRef, {
+        votes: increment(amount)
     });
 }

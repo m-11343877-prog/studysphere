@@ -53,6 +53,4 @@ export type Discussion = {
   votes: number;
   messages: DiscussionMessage[]; // This will be a subcollection
   category: string;
-  upvoters?: string[];
-  downvoters?: string[];
 };
