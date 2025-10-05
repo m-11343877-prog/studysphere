@@ -145,11 +145,11 @@ export default function Header() {
       </div>
 
       <div className="ml-auto flex items-center gap-4">
-        <div className="flex items-center gap-2 rounded-full bg-muted/50 px-3 py-1.5 text-sm font-medium">
+        <Link href="/shop" className="flex items-center gap-2 rounded-full bg-muted/50 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
             <CircleDollarSign className="h-5 w-5 text-yellow-500" />
             <span className="font-semibold">{Math.floor((user?.points ?? 0) / 10)}</span>
             <span className="text-muted-foreground">StudyBucks</span>
-        </div>
+        </Link>
         <Button variant="outline" size="sm" asChild>
             <Link href="/posts">
                 <PlusCircle className="mr-2 h-4 w-4" />
