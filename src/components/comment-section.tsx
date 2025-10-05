@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { type Comment } from "@/lib/types";
 import { useTranslation } from "@/hooks/use-translation";
+import { formatDistanceToNow } from 'date-fns';
+
 
 type CommentSectionProps = {
     comments: Comment[];
@@ -15,6 +17,11 @@ type CommentSectionProps = {
 
 export default function CommentSection({ comments, postId }: CommentSectionProps) {
   const { t } = useTranslation();
+
+  const formatDate = (dateString: string | undefined) => {
+    if (!dateString) return '';
+    return formatDistanceToNow(new Date(dateString), { addSuffix: true });
+  }
 
   return (
     <section className="space-y-6">
@@ -33,7 +40,7 @@ export default function CommentSection({ comments, postId }: CommentSectionProps
             <div className="flex-1">
               <div className="flex items-baseline gap-2">
                 <Link href={`/profile/${comment.author.id}`} className="font-semibold hover:underline">{comment.author.name}</Link>
-                <p className="text-xs text-muted-foreground">{comment.createdAt as string}</p>
+                <p className="text-xs text-muted-foreground">{formatDate(comment.createdAt as string)}</p>
               </div>
               <p className="text-foreground/90">{comment.text}</p>
             </div>

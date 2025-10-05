@@ -13,6 +13,7 @@ import CommentSection from '@/components/comment-section';
 import { Separator } from '@/components/ui/separator';
 import { useTranslation } from '@/hooks/use-translation';
 import type { Post } from '@/lib/types';
+import { formatDistanceToNow } from 'date-fns';
 
 
 // Helper function to render content with special formatting for headings
@@ -62,13 +63,18 @@ export default function PostDetailPage() {
     fetchPost();
   }, [id]);
 
+  const formatDate = (dateString: string | undefined) => {
+    if (!dateString) return '';
+    return formatDistanceToNow(new Date(dateString), { addSuffix: true });
+  }
+
   if (loading || !post) {
     return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
 
   const Icon = post.type === 'method' ? BookOpen : BrainCircuit;
   const postType = post.type === 'method' ? t('post.type_method') : t('post.type_knowledge');
-
+  
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
       <div className="space-y-6">
@@ -90,7 +96,7 @@ export default function PostDetailPage() {
               </Avatar>
               <div>
                 <p className="font-semibold text-foreground">{post.author.name}</p>
-                <p className="text-sm">{post.createdAt as string}</p>
+                <p className="text-sm">{formatDate(post.createdAt as string)}</p>
               </div>
             </Link>
             <div className="flex gap-2">

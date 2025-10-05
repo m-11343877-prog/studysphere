@@ -17,6 +17,7 @@ import { useAuth } from '@/contexts/auth-context';
 import { useToast } from '@/hooks/use-toast';
 import { createReplyAction } from '@/app/actions';
 import { Card, CardContent } from '@/components/ui/card';
+import { formatDistanceToNow } from 'date-fns';
 
 export default function DiscussionDetailPage() {
   const { t } = useTranslation();
@@ -76,6 +77,11 @@ export default function DiscussionDetailPage() {
     }
   };
 
+  const formatDate = (dateString: string | undefined) => {
+    if (!dateString) return '';
+    return formatDistanceToNow(new Date(dateString), { addSuffix: true });
+  }
+
   if (loading || !discussion) {
     return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
   }
@@ -110,7 +116,7 @@ export default function DiscussionDetailPage() {
                 </Avatar>
                 <span className="font-medium text-foreground">{discussion.author.name}</span>
             </Link>
-            <span>{t('discussion_detail.on')} {discussion.createdAt as string}</span>
+            <span>{t('discussion_detail.on')} {formatDate(discussion.createdAt as string)}</span>
           </div>
         </header>
         
@@ -127,7 +133,7 @@ export default function DiscussionDetailPage() {
                         <div className="flex-1">
                             <div className="flex items-baseline gap-2">
                             <Link href={`/profile/${originalPost.author.id}`} className="font-semibold hover:underline">{originalPost.author.name}</Link>
-                            <p className="text-xs text-muted-foreground">{originalPost.createdAt as string}</p>
+                            <p className="text-xs text-muted-foreground">{formatDate(originalPost.createdAt as string)}</p>
                             </div>
                             <div className="prose prose-sm max-w-none text-foreground/90 mt-2">
                                 <p>{originalPost.text}</p>
@@ -155,7 +161,7 @@ export default function DiscussionDetailPage() {
               <div className="flex-1">
                 <div className="flex items-baseline gap-2">
                    <Link href={`/profile/${message.author.id}`} className="font-semibold hover:underline">{message.author.name}</Link>
-                  <p className="text-xs text-muted-foreground">{message.createdAt as string}</p>
+                  <p className="text-xs text-muted-foreground">{formatDate(message.createdAt as string)}</p>
                 </div>
                 <div className="prose prose-sm max-w-none text-foreground/90 mt-1">
                     <p>{message.text}</p>
