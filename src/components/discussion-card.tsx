@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { type Discussion } from "@/lib/types";
-import { MessageSquare, ArrowUp, ArrowDown, Share } from "lucide-react";
+import { MessageSquare, ArrowUp, ArrowDown, Share, Clock } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -75,21 +75,18 @@ export default function DiscussionCard({ discussion: initialDiscussion }: Discus
             <Link href={`/discussions/${discussion.id}`}>{discussion.title}</Link>
           </h3>
           <div className="flex items-center space-x-4 text-sm text-muted-foreground">
-            <span className="font-medium">{discussion.author.name}</span>
-            <span>{discussion.messageCount} replies</span>
-            <span>{discussion.createdAt as string}</span>
+             <div className="flex items-center gap-2">
+                <Avatar className="h-6 w-6">
+                    <AvatarImage src={discussion.author.avatarUrl} alt={discussion.author.name} />
+                    <AvatarFallback className="text-xs">{discussion.author.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span className="font-medium">{discussion.author.name}</span>
+            </div>
+            <span className="flex items-center gap-1.5"><MessageSquare className="h-4 w-4"/>{discussion.messageCount} replies</span>
+            <span className="flex items-center gap-1.5"><Clock className="h-4 w-4"/>{discussion.createdAt as string}</span>
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center space-x-2">
-          <button className="p-2 text-muted-foreground hover:text-primary hover:bg-accent/50 rounded-lg transition-colors duration-200">
-            <MessageCircle className="h-5 w-5" />
-          </button>
-          <button className="p-2 text-muted-foreground hover:text-green-500 hover:bg-green-100/50 rounded-lg transition-colors duration-200">
-            <Share className="h-5 w-5" />
-          </button>
-        </div>
       </div>
     </div>
   );

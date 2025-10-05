@@ -1,2 +1,457 @@
+
 @tailwind base;
+@tailwind components;
 @tailwind utilities;
+
+body {
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-headline), sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 204 25% 96%; /* f3f6f6 derived from eff6f6 */
+    --foreground: 240 10% 10%; /* almost black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 345 52% 61%; /* c08497 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 13 82% 76%; /* f7af9d */
+    --secondary-foreground: 13 82% 10%;
+
+    --muted: 189 25% 90%; /* e0eced */
+    --muted-foreground: 189 25% 40%;
+
+    --accent: 189 29% 70%; /* b0d0d3 */
+    --accent-foreground: 189 29% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 189 25% 85%;
+    --input: 189 25% 97%;
+    --ring: 345 52% 61%;
+
+    --radius: 0.8rem;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .dark {
+    --background: 348 31% 10%; /* almost black from #2b161d */
+    --foreground: 0 0% 100%;
+
+    --card: 348 31% 15%; /* darker shade of #2b161d */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 348 31% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 345 52% 61%; /* c08497 */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 13 82% 76%; /* f7af9d */
+    --secondary-foreground: 13 82% 10%;
+
+    --muted: 348 31% 25%;
+    --muted-foreground: 345 10% 80%;
+
+    --accent: 13 90% 80%; /* #f7af9d */
+    --accent-foreground: 13 82% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 348 31% 25%;
+    --input: 348 31% 20%;
+    --ring: 13 82% 76%;
+
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    background: linear-gradient(135deg, hsl(var(--secondary) / 0.2), hsl(var(--accent) / 0.2));
+    @apply text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: var(--transition);
+  }
+  .dark body {
+      background: linear-gradient(135deg, hsl(348 31% 10%), hsl(185 30% 15%));
+  }
+}
+
+/* Login Page Styles */
+.body-bg {
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
+}
+
+.container-auth {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.8s ease-out;
+}
+
+.welcome-section {
+    flex: 1;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+    background-size: cover;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo i {
+    font-size: 2.5rem;
+    color: hsl(var(--primary-foreground) / 0.8);
+}
+
+.logo h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.welcome-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.welcome-content p {
+    margin-bottom: 30px;
+    opacity: 0.9;
+    max-width: 90%;
+}
+
+.features {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.features li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.features i {
+    color: hsl(var(--primary-foreground) / 0.8);
+    font-size: 1.2rem;
+}
+
+.form-section {
+    flex: 1;
+    background-color: hsl(var(--card));
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.form-title {
+    font-size: 1.8rem;
+    color: hsl(var(--card-foreground));
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.form-subtitle {
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 30px;
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 1px solid hsl(var(--border));
+}
+
+.tab {
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: hsl(var(--muted-foreground));
+    transition: var(--transition);
+    position: relative;
+}
+
+.tab.active {
+    color: hsl(var(--primary));
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: hsl(var(--primary));
+    border-radius: 3px 3px 0 0;
+}
+
+.form {
+    display: none;
+}
+
+.form.active {
+    display: block;
+    animation: slideIn 0.5s ease-out;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: hsl(var(--muted-foreground));
+    transition: var(--transition);
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: var(--transition);
+    @apply border bg-input text-foreground;
+}
+
+.input-group input:focus, .input-group select:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+    background-color: hsl(var(--background));
+}
+
+.input-group input:focus + i, .input-group select:focus + i {
+    color: hsl(var(--primary));
+}
+
+.permanent-notice {
+    background-color: hsl(var(--muted) / 0.5);
+    border-left: 4px solid hsl(var(--accent));
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: hsl(var(--accent-foreground));
+}
+
+.permanent-notice i {
+    color: hsl(var(--accent));
+    margin-right: 8px;
+}
+
+.profile-preview {
+    background: linear-gradient(135deg, hsl(var(--secondary) / 0.1), hsl(var(--accent) / 0.1));
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid hsl(var(--border));
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.profile-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+    margin-bottom: 5px;
+}
+
+.profile-school {
+    font-size: 0.9rem;
+    color: hsl(var(--muted-foreground));
+    background-color: hsl(var(--accent) / 0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember input {
+    accent-color: hsl(var(--primary));
+}
+
+.forgot {
+    color: hsl(var(--primary));
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    color: white;
+    box-shadow: 0 4px 10px hsl(var(--primary) / 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px hsl(var(--primary) / 0.4);
+}
+
+.btn-google {
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border: 1px solid hsl(var(--border));
+    margin-top: 15px;
+}
+
+.btn-google:hover {
+    background-color: hsl(var(--muted));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.divider {
+    text-align: center;
+    margin: 25px 0;
+    position: relative;
+    color: hsl(var(--muted-foreground));
+}
+
+.divider::before, .divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background-color: hsl(var(--border));
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.floating {
+    animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+@media (max-width: 768px) {
+    .container-auth {
+        flex-direction: column;
+        max-width: 500px;
+        min-height: 0;
+    }
+}

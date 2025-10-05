@@ -1,6 +1,7 @@
 // src/app/client-layout.tsx
 "use client";
 
+import { useSettings } from "@/contexts/settings-context";
 import { cn } from "@/lib/utils";
 import Header from "@/components/layout/header";
 import { Toaster } from "@/components/ui/toaster";
@@ -11,6 +12,7 @@ export default function ClientLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const { theme, language } = useSettings();
   const pathname = usePathname();
   
   const authPages = ['/login', '/signup', '/interests'];
@@ -21,6 +23,8 @@ export default function ClientLayout({
         className={cn(
           'min-h-screen bg-background font-body antialiased'
         )}
+        data-theme={theme}
+        key={`${theme}-${language}`}
       >
         <Header />
         <main className="flex-1 w-full">{children}</main>
