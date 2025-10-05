@@ -52,7 +52,11 @@ const formatTimestamps = (obj: any): any => {
 
 // User Functions
 export async function createUser(user: User): Promise<void> {
-  await setDoc(doc(db, 'users', user.id), user);
+  const userData = {
+    ...user,
+    createdAt: serverTimestamp(),
+  };
+  await setDoc(doc(db, 'users', user.id), userData);
 }
 
 export async function getUser(uid: string): Promise<User | null> {

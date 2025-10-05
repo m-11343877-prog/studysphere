@@ -14,6 +14,7 @@ import type { User } from '@/lib/types';
 import { getUser, createUser, updateUser as updateFirestoreUser } from '@/lib/firestore-service';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
+import { serverTimestamp } from 'firebase/firestore';
 
 type UserSignupData = {
     name: string;
@@ -47,6 +48,7 @@ const createNewUserFromFirebaseAuth = async (fbUser: FirebaseUser): Promise<User
         school: "Not Set",
         aboutMe: "",
         interests: [],
+        createdAt: serverTimestamp(),
     };
     await createUser(newUser);
     return newUser;
@@ -110,6 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         school: data.school,
         aboutMe: "",
         interests: [],
+        createdAt: serverTimestamp(),
       };
       
       await createUser(newUser);

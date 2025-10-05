@@ -36,6 +36,7 @@ import type { Post, User } from "@/lib/types";
 import { notFound, useParams } from "next/navigation";
 import { useSettings } from "@/contexts/settings-context";
 import { cn } from "@/lib/utils";
+import { format } from 'date-fns';
 
 // SVG Icons
 const CameraIcon = () => (
@@ -249,6 +250,9 @@ export default function ProfilePage() {
                         <Badge variant="outline" className="text-sm capitalize">{profileUser.role}</Badge>
                     </div>
                   <p className="text-muted-foreground">{profileUser.name}</p>
+                   <p className="text-sm text-muted-foreground mt-1">
+                        Member since {profileUser.createdAt ? format(new Date(profileUser.createdAt as string), 'MMMM yyyy') : '2024'}
+                    </p>
                 </div>
                 <div className="flex items-center gap-2">
                     {isOwnProfile && (
@@ -353,28 +357,6 @@ export default function ProfilePage() {
                 )}
               </div>
             </div>
-          </div>
-
-          <div className="lg:col-span-1 space-y-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Quick Stats</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                    <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">Member Since</span>
-                        <span className="font-medium text-foreground">2024</span>
-                    </div>
-                     <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">Discussion Posts</span>
-                        <span className="font-medium text-foreground">0</span>
-                    </div>
-                    <div className="flex justify-between items-center text-sm">
-                        <span className="text-muted-foreground">Comments Made</span>
-                        <span className="font-medium text-foreground">0</span>
-                    </div>
-                </CardContent>
-            </Card>
           </div>
         </div>
       </div>

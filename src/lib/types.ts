@@ -13,6 +13,7 @@ export type User = {
   interests?: string[];
   banner?: string;
   contributions?: number;
+  createdAt?: string | Timestamp;
 };
 
 export type Comment = {
