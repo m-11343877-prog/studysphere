@@ -110,6 +110,7 @@ export async function createReplyAction(values: z.infer<typeof replySchema>) {
 
 const voteSchema = z.object({
     discussionId: z.string(),
+    userId: z.string(),
     voteType: z.enum(['upvote', 'downvote']),
 });
 
@@ -119,7 +120,7 @@ export async function handleVoteAction(values: z.infer<typeof voteSchema>) {
         throw new Error('Invalid input.');
     }
 
-    await updateDiscussionVote(values.discussionId, values.voteType);
+    await updateDiscussionVote(values.discussionId, values.userId, values.voteType);
 
     revalidatePath('/discussions');
 }
