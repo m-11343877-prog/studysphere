@@ -17,6 +17,7 @@ export type User = {
   createdAt?: string | Timestamp;
   inventory?: string[]; // Array of shop item IDs
   activeProfileEffect?: string; // ID of the active shop item
+  awards?: string[]; // Array of award IDs
 };
 
 export type Comment = {

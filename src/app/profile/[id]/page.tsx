@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, FileText, Gem } from "lucide-react";
+import { Loader2, FileText, Gem, Award } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -92,6 +92,7 @@ export default function ProfilePage() {
   
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isInventoryOpen, setIsInventoryOpen] = useState(false);
+  const [isAwardsOpen, setIsAwardsOpen] = useState(false);
   const [showBannerPicker, setShowBannerPicker] = useState(false);
   const [activeTab, setActiveTab] = useState('about');
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -102,6 +103,15 @@ export default function ProfilePage() {
   const [editAvatarUrl, setEditAvatarUrl] = useState('');
   
   const [userPosts, setUserPosts] = useState<Post[]>([]);
+  
+  // Dummy awards data for now
+  const awardsMap: { [key: string]: { name: string, description: string } } = {
+    'top_contributor_s1_2024': {
+      name: 'Top Contributor (S1 2024)',
+      description: 'Awarded for being the #1 contributor in the first semester of 2024.'
+    }
+  };
+
 
   useEffect(() => {
     if (!userId) return;
@@ -259,6 +269,7 @@ export default function ProfilePage() {
   
   const activeEffect = shopItems.find(item => item.id === profileUser.activeProfileEffect);
   const userInventoryItems = shopItems.filter(item => profileUser.inventory?.includes(item.id));
+  const userAwards = (profileUser.awards || []).map(id => awardsMap[id]).filter(Boolean);
 
 
   return (
@@ -312,6 +323,12 @@ export default function ProfilePage() {
                         <h1 className="text-2xl font-bold text-foreground">
                             {profileUser.displayName}
                         </h1>
+                         {userAwards.length > 0 && (
+                            <Badge variant="default" className="bg-yellow-500 text-white gap-1.5">
+                                <Award className="h-4 w-4" />
+                                {userAwards[0].name}
+                            </Badge>
+                        )}
                         <Badge variant="outline" className="text-sm capitalize">{profileUser.role}</Badge>
                     </div>
                   <p className="text-muted-foreground">{profileUser.name}</p>
@@ -320,6 +337,10 @@ export default function ProfilePage() {
                     </p>
                 </div>
                 <div className="flex items-center gap-2">
+                    <Button variant="outline" onClick={() => setIsAwardsOpen(true)}>
+                        <Award className="mr-2 h-4 w-4" />
+                        <span>Awards</span>
+                    </Button>
                     {isOwnProfile && (
                         <Button variant="outline" onClick={() => setIsInventoryOpen(true)}>
                             <Gem className="mr-2 h-4 w-4" />
@@ -531,6 +552,42 @@ export default function ProfilePage() {
             </DialogContent>
         </Dialog>
       )}
+
+      {/* Awards Dialog */}
+        <Dialog open={isAwardsOpen} onOpenChange={setIsAwardsOpen}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Awards & Achievements</DialogTitle>
+                    <DialogDescription>
+                        A collection of all awards earned by {profileUser.displayName}.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="py-4">
+                    {userAwards.length > 0 ? (
+                        <div className="space-y-4">
+                            {userAwards.map((award, index) => (
+                                <div key={index} className="flex items-center gap-4 p-4 rounded-lg bg-muted/50">
+                                    <Award className="h-8 w-8 text-yellow-500" />
+                                    <div>
+                                        <h4 className="font-semibold">{award.name}</h4>
+                                        <p className="text-sm text-muted-foreground">{award.description}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                         <div className="text-center py-10">
+                            <p className="text-muted-foreground">This user hasnt won any StudySphere awards</p>
+                        </div>
+                    )}
+                </div>
+                <DialogFooter>
+                    <DialogClose asChild>
+                        <Button type="button" variant="secondary">Close</Button>
+                    </DialogClose>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
     </div>
   );
 }
