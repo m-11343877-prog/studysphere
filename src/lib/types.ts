@@ -11,6 +11,8 @@ export type User = {
   school?: string;
   aboutMe?: string;
   interests?: string[];
+  banner?: string;
+  contributions?: number;
 };
 
 export type Comment = {
