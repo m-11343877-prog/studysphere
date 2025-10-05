@@ -163,7 +163,21 @@ export default function PostDetailPage() {
             <ReactMarkdown
                 components={{
                     a: ({node, ...props}) => <a className="text-primary hover:underline" target="_blank" rel="noopener noreferrer" {...props} />,
-                    img: ({node, ...props}) => <img className="rounded-md" {...props} />,
+                    img: ({node, ...props}) => {
+                      if (!props.src) return null;
+                      // Data URIs can be very long, so we check if it's a data URI before assuming width/height
+                      const isDataUri = props.src.startsWith('data:');
+                      return (
+                        <span className="block relative my-4 aspect-video">
+                          <Image 
+                            src={props.src}
+                            alt={props.alt || ''}
+                            fill
+                            className="rounded-md object-contain"
+                          />
+                        </span>
+                      );
+                    },
                 }}
             >
                 {post.content}
