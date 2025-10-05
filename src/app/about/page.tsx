@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { useTranslation } from "@/hooks/use-translation";
-import { Github, Instagram, BrainCircuit, Database, Wind } from "lucide-react";
+import { Instagram, BrainCircuit, Database, Wind } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -15,7 +15,6 @@ const creators = [
     roleKey: "creator_one.role",
     avatarUrl: "https://picsum.photos/seed/creator-adam-new/200/200",
     descriptionKey: "creator_one.description",
-    github: "#",
     instagram: "#",
   },
   {
@@ -23,7 +22,6 @@ const creators = [
     roleKey: "creator_two.role",
     avatarUrl: "https://picsum.photos/seed/creator-idlan-new/200/200",
     descriptionKey: "creator_two.description",
-    github: "#",
     instagram: "#",
   },
   {
@@ -31,7 +29,6 @@ const creators = [
     roleKey: "creator_three.role",
     avatarUrl: "https://picsum.photos/seed/creator-aqilah-new/200/200",
     descriptionKey: "creator_three.description",
-    github: "#",
     instagram: "#",
   },
   {
@@ -39,7 +36,6 @@ const creators = [
     roleKey: "creator_four.role",
     avatarUrl: "/images/syazwina.png",
     descriptionKey: "creator_four.description",
-    github: "#",
     instagram: "#",
   },
 ];
@@ -108,11 +104,6 @@ export default function AboutPage() {
                     <p className="text-sm font-medium text-primary mb-3">{t(`about.creators.${creator.roleKey}`)}</p>
                     <p className="text-muted-foreground text-sm mb-4">{t(`about.creators.${creator.descriptionKey}`)}</p>
                     <div className="flex justify-center gap-4">
-                        <Link href={creator.github} target="_blank" rel="noopener noreferrer">
-                            <Button variant="outline" size="icon" className="rounded-full">
-                                <Github className="h-5 w-5" />
-                            </Button>
-                        </Link>
                         <Link href={creator.instagram} target="_blank" rel="noopener noreferrer">
                             <Button variant="outline" size="icon" className="rounded-full">
                                 <Instagram className="h-5 w-5" />
