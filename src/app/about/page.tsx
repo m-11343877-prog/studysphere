@@ -65,6 +65,24 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* School Section */}
+      <section className="py-16 bg-muted/20">
+        <div className="container mx-auto text-center">
+            <div className="flex flex-col items-center gap-4 animate-fade-in-up">
+                <Image 
+                    src="/shahs-logo.png" 
+                    alt="Sekolah Sains Sultan Haji Ahmad Shah Logo" 
+                    width={150} 
+                    height={150} 
+                    className="transition-transform duration-500 hover:scale-110"
+                />
+                <h3 className="text-2xl font-semibold font-headline text-foreground">
+                    Sekolah Sains Sultan Haji Ahmad Shah
+                </h3>
+            </div>
+        </div>
+      </section>
       
       {/* Meet the Creators Section */}
       <section className="py-16 bg-muted/50">
