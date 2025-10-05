@@ -148,7 +148,7 @@ export default function Header() {
       <div className="ml-auto flex items-center gap-4">
         <div className="flex items-center gap-2 rounded-full bg-muted/50 px-3 py-1.5 text-sm font-medium">
             <CircleDollarSign className="h-5 w-5 text-yellow-500" />
-            <span className="font-semibold">{user?.points ?? 0}</span>
+            <span className="font-semibold">{Math.floor((user?.points ?? 0) / 10)}</span>
             <span className="text-muted-foreground">StudyBucks</span>
         </div>
         <Button variant="outline" size="sm" asChild>
