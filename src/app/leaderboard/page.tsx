@@ -21,7 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Trophy, Award, Loader2 } from "lucide-react";
+import { Trophy, Award, Loader2, Gift } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const LeaderboardTable = ({ users }: { users: User[] }) => {
@@ -33,47 +33,69 @@ const LeaderboardTable = ({ users }: { users: User[] }) => {
   };
   const { t } = useTranslation();
 
+  const getReward = (rank: number) => {
+    if (rank === 1) return "100 StudyBucks";
+    if (rank === 2) return "50 StudyBucks";
+    if (rank === 3) return "25 StudyBucks";
+    return null;
+  }
+
   return (
     <Table>
       <TableHeader>
         <TableRow>
           <TableHead className="w-[80px] text-center">{t('leaderboard.columns.rank')}</TableHead>
           <TableHead>{t('leaderboard.columns.user')}</TableHead>
-          <TableHead className="text-right">{t('leaderboard.columns.points')}</TableHead>
+          <TableHead className="text-center">{t('leaderboard.columns.points')}</TableHead>
+          <TableHead className="text-right">Weekly Reward</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {users.map((user, index) => (
-          <TableRow key={user.id}>
-            <TableCell className="text-center">
-              <div className="flex justify-center items-center">
-                {index < 3 ? (
-                  <Trophy className={`h-6 w-6 ${getRankColor(index + 1)}`} />
-                ) : (
-                  <span className="font-bold text-lg">{index + 1}</span>
-                )}
-              </div>
-            </TableCell>
-            <TableCell>
-              <div className="flex items-center gap-3">
-                <Avatar>
-                  <AvatarImage src={user.avatarUrl} alt={user.displayName} />
-                  <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <div>
-                  <p className="font-medium">{user.displayName}</p>
-                  <p className="text-sm text-muted-foreground">{user.name}</p>
+        {users.map((user, index) => {
+          const rank = index + 1;
+          const reward = getReward(rank);
+          return (
+            <TableRow key={user.id}>
+              <TableCell className="text-center">
+                <div className="flex justify-center items-center">
+                  {rank <= 3 ? (
+                    <Trophy className={`h-6 w-6 ${getRankColor(rank)}`} />
+                  ) : (
+                    <span className="font-bold text-lg">{rank}</span>
+                  )}
                 </div>
-              </div>
-            </TableCell>
-            <TableCell className="text-right">
-              <div className="flex items-center justify-end gap-2">
-                <Award className="h-5 w-5 text-yellow-500" />
-                <span className="font-bold text-lg">{user.points.toLocaleString()}</span>
-              </div>
-            </TableCell>
-          </TableRow>
-        ))}
+              </TableCell>
+              <TableCell>
+                <div className="flex items-center gap-3">
+                  <Avatar>
+                    <AvatarImage src={user.avatarUrl} alt={user.displayName} />
+                    <AvatarFallback>{user.displayName.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-medium">{user.displayName}</p>
+                    <p className="text-sm text-muted-foreground">{user.name}</p>
+                  </div>
+                </div>
+              </TableCell>
+              <TableCell className="text-center">
+                <div className="flex items-center justify-center gap-2">
+                  <Award className="h-5 w-5 text-yellow-500" />
+                  <span className="font-bold text-lg">{user.points.toLocaleString()}</span>
+                </div>
+              </TableCell>
+              <TableCell className="text-right">
+                {reward ? (
+                    <div className="flex items-center justify-end gap-2 text-primary">
+                        <Gift className="h-5 w-5" />
+                        <span className="font-semibold">{reward}</span>
+                    </div>
+                ) : (
+                    <span className="text-muted-foreground">-</span>
+                )}
+              </TableCell>
+            </TableRow>
+          );
+        })}
       </TableBody>
     </Table>
   );
