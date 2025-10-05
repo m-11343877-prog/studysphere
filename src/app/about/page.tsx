@@ -12,22 +12,22 @@ const creators = [
   {
     name: "ADAM SALIHIN",
     role: "Web Developer",
-    instagram: "#",
+    instagram: "https://www.instagram.com/nurrds_?igsh=czB2YnQ1NDN3ZG9o",
   },
   {
     name: "IDLAN HARIEZ",
     role: "Web Developer and Tester",
-    instagram: "#",
+    instagram: "https://www.instagram.com/idhrz.__?igsh=YjhqdjFpZzNyNXhj",
   },
   {
     name: "AQILAH AYUNI",
     role: "Web Developer and Creativity",
-    instagram: "#",
+    instagram: "https://www.instagram.com/qlhfzyn?igsh=MXZ2NXJwenJmcXQ3dw==",
   },
   {
     name: "SYAZWINA BALQIS",
     role: "Creativity and Tester",
-    instagram: "#",
+    instagram: "https://www.instagram.com/syzwnablqis?igsh=MWc4Z3lweTl4ZTlpYw==",
   },
 ];
 
