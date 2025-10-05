@@ -34,7 +34,6 @@ const creators = [
 const techStack = [
     { name: "Next.js", icon: <Wind /> },
     { name: "Firebase", icon: <Database /> },
-    { name: "Genkit AI", icon: <BrainCircuit /> },
 ]
 
 export default function AboutPage() {
