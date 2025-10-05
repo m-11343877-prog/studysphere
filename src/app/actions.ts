@@ -13,6 +13,7 @@ const postSchema = z.object({
   type: z.enum(["method", "knowledge"]),
   content: z.string(),
   authorId: z.string(),
+  image: z.string().optional(), // Now a base64 string
 });
 
 export async function submitPost(values: z.infer<typeof postSchema>) {
@@ -35,7 +36,7 @@ export async function submitPost(values: z.infer<typeof postSchema>) {
     type: values.type,
     authorId: author.id,
     author: author,
-    imageUrl: `https://picsum.photos/seed/new-${Date.now()}/600/400`,
+    imageUrl: values.image || `https://picsum.photos/seed/new-${Date.now()}/600/400`,
     imageHint: `${values.subject} ${values.type}`.toLowerCase(),
   };
 

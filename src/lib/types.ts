@@ -35,8 +35,8 @@ export type Post = {
   type: 'method' | 'knowledge';
   comments: Comment[]; // This would likely be a sub-collection
   likesCount: number;
-  imageUrl: string;
-  imageHint: string;
+  imageUrl?: string;
+  imageHint?: string;
 };
 
 export type DiscussionMessage = {

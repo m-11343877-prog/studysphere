@@ -14,6 +14,7 @@ import { Loader2, BookOpen, BrainCircuit } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import Link from 'next/link';
 import { format } from 'date-fns';
+import ReactMarkdown from 'react-markdown';
 
 export default function PostDetailPage() {
   const { t } = useTranslation();
@@ -58,8 +59,14 @@ export default function PostDetailPage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
       <div className="bg-card rounded-2xl shadow-sm border overflow-hidden">
-        <div className="relative h-64 w-full bg-gradient-to-br from-primary/80 to-secondary/80 flex items-center justify-center">
-            <Icon className="h-24 w-24 text-primary-foreground/50"/>
+        <div className="relative h-64 w-full bg-muted">
+            <Image
+                src={post.imageUrl || `https://picsum.photos/seed/${post.id}/1200/400`}
+                alt={post.title}
+                fill
+                className="object-cover"
+                data-ai-hint={post.imageHint}
+            />
         </div>
         <div className="p-6 md:p-8">
           <header className="mb-6">
@@ -86,7 +93,13 @@ export default function PostDetailPage() {
             </div>
           </header>
           <article className="prose prose-lg dark:prose-invert max-w-none mb-8">
-            {post.content}
+            <ReactMarkdown
+                components={{
+                    a: ({node, ...props}) => <a className="text-primary hover:underline" {...props} />,
+                }}
+            >
+                {post.content}
+            </ReactMarkdown>
           </article>
           
           <Separator className="my-8" />

@@ -1,17 +1,19 @@
 // src/components/content-moderation-form.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Loader2, Sparkles, AlertTriangle } from "lucide-react";
+import { Loader2, Sparkles, AlertTriangle, FileImage } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Image from 'next/image';
 
 import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -43,6 +45,7 @@ const formSchema = z.object({
   gradeLevel: z.string().min(1, "Please select a grade level."),
   type: z.enum(["method", "knowledge"]),
   content: z.string().min(50, "Content must be at least 50 characters."),
+  image: z.instanceof(File).optional(),
 });
 
 type ContentModerationFormProps = {
@@ -57,6 +60,7 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
     useState<ModerateContentOutput | null>(null);
   const [isChecking, setIsChecking] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [imageBase64, setImageBase64] = useState<string | null>(null);
   const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -69,6 +73,21 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
       content: "",
     },
   });
+
+  const imageFile = form.watch("image");
+
+  useEffect(() => {
+    if (imageFile) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            setImageBase64(reader.result as string);
+        };
+        reader.readAsDataURL(imageFile);
+    } else {
+        setImageBase64(null);
+    }
+  }, [imageFile]);
+
 
   const handleCheckContent = async () => {
     const content = form.getValues("content");
@@ -103,18 +122,19 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
     
     setIsSubmitting(true);
     try {
-      const { newPostId } = await submitPost({ ...values, authorId: user.id });
+      const postData = { ...values, authorId: user.id, image: imageBase64 || undefined };
+      const { newPostId } = await submitPost(postData);
+
       toast({
         title: t('share_form.toast.success.title'),
         description: t('share_form.toast.success.description'),
       });
       form.reset();
+      setImageBase64(null);
       setModerationResult(null);
       if (onPostCreated) {
         onPostCreated();
       }
-      // Optional: redirect to the new post after a delay
-      // setTimeout(() => router.push(`/posts/${newPostId}`), 1000);
     } catch (error) {
        toast({
         title: t('share_form.toast.submit_error.title'),
@@ -220,6 +240,34 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
                   )}
                 />
               </div>
+
+                <FormField
+                    control={form.control}
+                    name="image"
+                    render={({ field: { onChange, value, ...rest } }) => (
+                        <FormItem>
+                            <FormLabel>Cover Image (Optional)</FormLabel>
+                            <FormControl>
+                                <Input 
+                                    type="file" 
+                                    accept="image/png, image/jpeg, image/gif"
+                                    onChange={(e) => onChange(e.target.files ? e.target.files[0] : null)}
+                                    {...rest}
+                                />
+                            </FormControl>
+                            <FormDescription>
+                                Add an optional cover image for your post.
+                            </FormDescription>
+                            <FormMessage />
+                            {imageBase64 && (
+                                <div className="mt-4 relative w-full h-48 rounded-lg overflow-hidden border">
+                                    <Image src={imageBase64} alt="Image preview" layout="fill" objectFit="cover" />
+                                </div>
+                            )}
+                        </FormItem>
+                    )}
+                />
+
               <FormField
                 control={form.control}
                 name="content"
@@ -233,6 +281,9 @@ export default function ContentModerationForm({ onPostCreated }: ContentModerati
                         {...field}
                       />
                     </FormControl>
+                     <FormDescription>
+                        You can use Markdown for formatting, like `[link text](url)`.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
