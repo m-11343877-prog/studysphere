@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, FileText, Gem, Award, Shield, UserX, Trash2 } from "lucide-react";
+import { Loader2, FileText, Gem, Award, Shield, UserX, Trash2, CircleDollarSign } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -280,6 +280,8 @@ export default function ProfilePage() {
   const userPoints = profileUser.points ?? 0;
   const userExp = profileUser.exp ?? 0;
   const levelProgress = getLevelProgress(userExp);
+  const nextLevel = (profileUser.level ?? 1) + 1;
+  const nextLevelReward = nextLevel * 5;
 
   return (
     <div className={cn("min-h-screen", theme === 'dark' ? 'dark' : '')}>
@@ -379,7 +381,13 @@ export default function ProfilePage() {
                 <div className="flex justify-between text-sm font-medium text-muted-foreground">
                     <span>Level {profileUser.level}</span>
                     <span>{levelProgress.currentLevelExp.toLocaleString()} / {levelProgress.expForNext.toLocaleString()} EXP</span>
-                    <span>Level {profileUser.level + 1}</span>
+                    <div className="flex items-center gap-1">
+                        <span>Level {nextLevel}</span>
+                        <Badge variant="secondary" className="gap-1">
+                            <CircleDollarSign className="h-3 w-3 text-yellow-500" />
+                            +{nextLevelReward}
+                        </Badge>
+                    </div>
                 </div>
                 <Progress value={levelProgress.progressPercentage} />
               </div>
