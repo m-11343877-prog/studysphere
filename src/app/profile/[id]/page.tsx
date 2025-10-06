@@ -1,3 +1,4 @@
+
 // src/app/profile/[id]/page.tsx
 "use client";
 
@@ -275,7 +276,8 @@ export default function ProfilePage() {
   const userAwards = (profileUser.awards || []).map(id => awardsMap[id]).filter(Boolean);
 
   const displayRole = profileUser.role === 'admin' ? profileUser.baseRole : profileUser.role;
-  const levelProgress = getLevelProgress(profileUser.exp);
+  const userExp = profileUser.exp ?? 0;
+  const levelProgress = getLevelProgress(userExp);
 
   return (
     <div className={cn("min-h-screen", theme === 'dark' ? 'dark' : '')}>
@@ -383,7 +385,7 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-muted/50 rounded-xl p-4 text-center">
                   <div className="text-2xl font-bold text-primary mb-1">
-                    {profileUser.exp.toLocaleString()}
+                    {userExp.toLocaleString()}
                   </div>
                   <div className="text-sm text-muted-foreground">EXP</div>
                 </div>
@@ -615,3 +617,4 @@ export default function ProfilePage() {
     </div>
   );
 }
+
