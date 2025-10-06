@@ -114,10 +114,15 @@ export async function getPost(id: string): Promise<Post | null> {
 
 export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments' | 'likesCount' | 'likers'>): Promise<string> {
   const userRef = doc(db, 'users', post.authorId);
+  const userSnap = await getDoc(userRef);
+  if (!userSnap.exists()) {
+    throw new Error("Author not found");
+  }
+  const authorData = userSnap.data() as User;
 
-  const newExp = (post.author.exp || 0) + 100;
-  const newLevel = calculateLevel(newExp);
+  const batch = writeBatch(db);
 
+  // 1. Create the new post document
   const postsCol = collection(db, 'posts');
   const newPostData = {
     ...post,
@@ -125,16 +130,21 @@ export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments
     likesCount: 0,
     likers: [],
   };
-  const docRef = await addDoc(postsCol, newPostData);
-  
-  await updateDoc(userRef, {
+  const postRef = doc(postsCol);
+  batch.set(postRef, newPostData);
+
+  // 2. Award EXP and Points to the author for creating a post
+  const newExp = (authorData.exp || 0) + 100;
+  const newLevel = calculateLevel(newExp);
+  batch.update(userRef, {
     exp: increment(100),
-    points: increment(100),
+    points: increment(100), // Also increment points
     level: newLevel,
-    studyBucks: increment(10) // Award 10 studyBucks for a new post
   });
 
-  return docRef.id;
+  await batch.commit();
+
+  return postRef.id;
 }
 
 
@@ -151,7 +161,7 @@ export async function addCommentToPost(data: { postId: string, text: string, aut
         createdAt: serverTimestamp(),
     });
 
-    // 2. Award EXP to the user for commenting
+    // 2. Award EXP and Points to the user for commenting
     const userRef = doc(db, 'users', data.authorId);
     const newExp = (data.author.exp || 0) + 20;
     const newLevel = calculateLevel(newExp);
@@ -159,7 +169,6 @@ export async function addCommentToPost(data: { postId: string, text: string, aut
         exp: increment(20),
         points: increment(20),
         level: newLevel,
-        studyBucks: increment(1) // Award 1 studybuck for a comment
     });
 
     await batch.commit();
@@ -178,12 +187,11 @@ export async function deletePost(postId: string, userId: string): Promise<void> 
     // 1. Delete the post document
     batch.delete(postRef);
 
-    // 2. Decrement user exp and studybucks
+    // 2. Decrement user exp and points
     const userRef = doc(db, 'users', userId);
     batch.update(userRef, {
         exp: increment(-100),
         points: increment(-100),
-        studyBucks: increment(-10) // Deduct 10 for deleting a post
     });
     
     // Note: Deleting subcollections (like comments) from the client/server-side SDK is complex.
@@ -196,37 +204,52 @@ export async function deletePost(postId: string, userId: string): Promise<void> 
 
 export async function updatePostLike(postId: string, userId: string): Promise<void> {
     const postRef = doc(db, 'posts', postId);
-    const postSnap = await getDoc(postRef);
+    
+    await runTransaction(db, async (transaction) => {
+        const postSnap = await transaction.get(postRef);
+        if (!postSnap.exists()) {
+            throw new Error("Post not found");
+        }
 
-    if (!postSnap.exists()) {
-        throw new Error("Post not found");
-    }
+        const postData = postSnap.data();
+        const postAuthorRef = doc(db, 'users', postData.authorId);
+        const postAuthorSnap = await transaction.get(postAuthorRef);
+        if (!postAuthorSnap.exists()) {
+            throw new Error("Post author not found");
+        }
+        const postAuthorData = postAuthorSnap.data() as User;
+        
+        const likers = postData.likers || [];
+        const userHasLiked = likers.includes(userId);
 
-    const postData = postSnap.data();
-    const likers = postData.likers || [];
-    const userHasLiked = likers.includes(userId);
-
-    const batch = writeBatch(db);
-
-    if (userHasLiked) {
-        // User is unliking the post
-        batch.update(postRef, { 
-            likers: arrayRemove(userId),
-            likesCount: increment(-1)
-        });
-        // Deduct from post author
-        batch.update(doc(db, 'users', postData.authorId), { studyBucks: increment(-1) });
-    } else {
-        // User is liking the post
-        batch.update(postRef, {
-            likers: arrayUnion(userId),
-            likesCount: increment(1)
-        });
-        // Award post author
-        batch.update(doc(db, 'users', postData.authorId), { studyBucks: increment(1) });
-    }
-
-    await batch.commit();
+        if (userHasLiked) {
+            // User is unliking the post
+            transaction.update(postRef, { 
+                likers: arrayRemove(userId),
+                likesCount: increment(-1)
+            });
+            // Deduct EXP and points from post author
+            const newExp = (postAuthorData.exp || 0) - 20;
+            transaction.update(postAuthorRef, { 
+                exp: increment(-20),
+                points: increment(-20),
+                level: calculateLevel(newExp)
+            });
+        } else {
+            // User is liking the post
+            transaction.update(postRef, {
+                likers: arrayUnion(userId),
+                likesCount: increment(1)
+            });
+            // Award EXP and points to post author
+            const newExp = (postAuthorData.exp || 0) + 20;
+            transaction.update(postAuthorRef, { 
+                exp: increment(20),
+                points: increment(20),
+                level: calculateLevel(newExp)
+            });
+        }
+    });
 }
 
 
@@ -280,15 +303,14 @@ export async function createDiscussion(data: { title: string; category: string; 
         createdAt: serverTimestamp(),
     });
     
-    // 3. Award EXP to the user
+    // 3. Award EXP and Points to the user
     const userRef = doc(db, 'users', data.author.id);
-    const newExp = (data.author.exp || 0) + 50;
+    const newExp = (data.author.exp || 0) + 100;
     const newLevel = calculateLevel(newExp);
     batch.update(userRef, {
-        exp: increment(50),
-        points: increment(50),
+        exp: increment(100),
+        points: increment(100),
         level: newLevel,
-        studyBucks: increment(5) // Award 5 studybucks for starting a discussion
     });
 
 
@@ -314,7 +336,7 @@ export async function addReplyToDiscussion(data: { discussionId: string; text: s
         lastActivity: serverTimestamp(),
     });
     
-    // 3. Award EXP to the user
+    // 3. Award EXP and Points to the user for replying
     const userRef = doc(db, 'users', data.author.id);
     const newExp = (data.author.exp || 0) + 20;
     const newLevel = calculateLevel(newExp);
@@ -322,7 +344,6 @@ export async function addReplyToDiscussion(data: { discussionId: string; text: s
         exp: increment(20),
         points: increment(20),
         level: newLevel,
-        studyBucks: increment(2) // Award 2 studybucks for a reply
     });
 
     await batch.commit();
@@ -331,58 +352,82 @@ export async function addReplyToDiscussion(data: { discussionId: string; text: s
 
 export async function updateDiscussionVote(discussionId: string, userId: string, voteType: 'upvote' | 'downvote') {
     const discussionRef = doc(db, 'discussions', discussionId);
-    const discussionSnap = await getDoc(discussionRef);
-    
-    if (!discussionSnap.exists()) {
-        throw new Error("Discussion not found");
-    }
+    const voterRef = doc(db, 'users', userId);
 
-    const discussionData = discussionSnap.data();
-    const upvoters = discussionData.upvoters || [];
-    const downvoters = discussionData.downvoters || [];
-    const userHasUpvoted = upvoters.includes(userId);
-    const userHasDownvoted = downvoters.includes(userId);
+    await runTransaction(db, async (transaction) => {
+        const discussionSnap = await transaction.get(discussionRef);
+        if (!discussionSnap.exists()) {
+            throw new Error("Discussion not found");
+        }
+        const voterSnap = await transaction.get(voterRef);
+        if (!voterSnap.exists()) {
+            throw new Error("Voter not found");
+        }
+        
+        const discussionData = discussionSnap.data();
+        const voterData = voterSnap.data() as User;
+        
+        const authorRef = doc(db, 'users', discussionData.author.id);
+        const authorSnap = await transaction.get(authorRef);
+        if (!authorSnap.exists()) {
+            throw new Error("Author not found");
+        }
+        const authorData = authorSnap.data() as User;
 
-    const batch = writeBatch(db);
-    let voteChange = 0;
+        const upvoters = discussionData.upvoters || [];
+        const downvoters = discussionData.downvoters || [];
+        const userHasUpvoted = upvoters.includes(userId);
+        const userHasDownvoted = downvoters.includes(userId);
+        let voteChange = 0;
 
-    if (voteType === 'upvote') {
-        if (userHasUpvoted) {
-            // User is removing their upvote
-            batch.update(discussionRef, { upvoters: arrayRemove(userId) });
-            voteChange = -1;
-        } else {
-            // User is adding an upvote
-            batch.update(discussionRef, { upvoters: arrayUnion(userId) });
-            voteChange = 1;
-            if (userHasDownvoted) {
-                // User is changing from downvote to upvote
-                batch.update(discussionRef, { downvoters: arrayRemove(userId) });
-                voteChange = 2; // +1 for removing downvote, +1 for adding upvote
+        // Award voter 10 EXP for the action
+        const newVoterExp = (voterData.exp || 0) + 10;
+        transaction.update(voterRef, {
+            exp: increment(10),
+            points: increment(10),
+            level: calculateLevel(newVoterExp)
+        });
+
+        if (voteType === 'upvote') {
+            if (userHasUpvoted) { // User is removing their upvote
+                transaction.update(discussionRef, { upvoters: arrayRemove(userId) });
+                voteChange = -1;
+                // Deduct EXP from author
+                const newAuthorExp = (authorData.exp || 0) - 10;
+                transaction.update(authorRef, { exp: increment(-10), points: increment(-10), level: calculateLevel(newAuthorExp) });
+            } else { // User is adding an upvote
+                transaction.update(discussionRef, { upvoters: arrayUnion(userId) });
+                voteChange = 1;
+                // Award EXP to author
+                const newAuthorExp = (authorData.exp || 0) + 10;
+                transaction.update(authorRef, { exp: increment(10), points: increment(10), level: calculateLevel(newAuthorExp) });
+
+                if (userHasDownvoted) { // User is changing from downvote to upvote
+                    transaction.update(discussionRef, { downvoters: arrayRemove(userId) });
+                    voteChange = 2; 
+                }
+            }
+        } else if (voteType === 'downvote') {
+            if (userHasDownvoted) { // User is removing their downvote
+                transaction.update(discussionRef, { downvoters: arrayRemove(userId) });
+                voteChange = 1;
+            } else { // User is adding a downvote
+                transaction.update(discussionRef, { downvoters: arrayUnion(userId) });
+                voteChange = -1;
+                if (userHasUpvoted) { // User is changing from upvote to downvote
+                    transaction.update(discussionRef, { upvoters: arrayRemove(userId) });
+                    voteChange = -2;
+                    // Deduct EXP from author
+                    const newAuthorExp = (authorData.exp || 0) - 10;
+                    transaction.update(authorRef, { exp: increment(-10), points: increment(-10), level: calculateLevel(newAuthorExp) });
+                }
             }
         }
-    } else if (voteType === 'downvote') {
-        if (userHasDownvoted) {
-            // User is removing their downvote
-            batch.update(discussionRef, { downvoters: arrayRemove(userId) });
-            voteChange = 1;
-        } else {
-            // User is adding a downvote
-            batch.update(discussionRef, { downvoters: arrayUnion(userId) });
-            voteChange = -1;
-            if (userHasUpvoted) {
-                // User is changing from upvote to downvote
-                batch.update(discussionRef, { upvoters: arrayRemove(userId) });
-                voteChange = -2; // -1 for removing upvote, -1 for adding downvote
-            }
+
+        if (voteChange !== 0) {
+            transaction.update(discussionRef, { votes: increment(voteChange) });
         }
-    }
-
-    if (voteChange !== 0) {
-        batch.update(discussionRef, { votes: increment(voteChange) });
-    }
-
-    await batch.commit();
+    });
 }
 
 
