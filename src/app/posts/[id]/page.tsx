@@ -152,10 +152,10 @@ export default function PostDetailPage() {
                   <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
                   <AvatarFallback>{post.author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <Badge variant="outline" className="text-xs font-bold">{post.author.level}</Badge>
                 <span className="font-medium text-foreground">{post.author.name}</span>
               </Link>
-              {post.author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
+                {post.author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
+                <Badge variant="outline" className="text-xs font-bold">{post.author.level}</Badge>
               {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}
               <span>•</span>
               <time dateTime={post.createdAt as string}>

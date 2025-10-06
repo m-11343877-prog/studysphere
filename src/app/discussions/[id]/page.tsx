@@ -99,10 +99,10 @@ export default function DiscussionDetailPage() {
                 <AvatarImage src={author.avatarUrl} alt={author.name} />
                 <AvatarFallback>{author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <Badge variant="outline" className="text-xs font-bold">{author.level}</Badge>
                 <span className="font-medium text-foreground">{author.name}</span>
             </Link>
             {author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
+             <Badge variant="outline" className="text-xs font-bold">{author.level}</Badge>
             {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}
             <span>{t('discussion_detail.on')} {formatDate(discussion.createdAt as string)}</span>
         </div>
@@ -121,9 +121,9 @@ export default function DiscussionDetailPage() {
             </Link>
             <div className="flex-1">
                 <div className="flex items-baseline gap-2">
-                <Badge variant="outline" className="text-xs font-bold">{message.author.level}</Badge>
                 <Link href={`/profile/${message.author.id}`} className="font-semibold hover:underline">{message.author.name}</Link>
                 {message.author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
+                <Badge variant="outline" className="text-xs font-bold">{message.author.level}</Badge>
                 {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}
                 <p className="text-xs text-muted-foreground">{formatDate(message.createdAt as string)}</p>
                 </div>
