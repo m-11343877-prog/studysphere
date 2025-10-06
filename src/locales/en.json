@@ -146,6 +146,7 @@
         "my_contributions_title": "My Contributions",
         "no_contributions": "You haven't made any contributions yet.",
         "points": "Points",
+        "exp": "EXP",
         "edit_dialog": {
             "title": "Edit Profile",
             "description": "Update your display name and profile picture.",
@@ -273,14 +274,14 @@
     },
     "leaderboard": {
         "title": "Leaderboard",
-        "description": "See who the top contributors are in the community. Earn points by sharing and engaging!",
+        "description": "See who the top contributors are in the community. Earn EXP by sharing and engaging!",
         "table_title": "Top Contributors",
         "table_description": "Our most active and helpful members.",
         "columns": {
             "rank": "Rank",
             "user": "User",
             "role": "Role",
-            "points": "Points"
+            "exp": "EXP"
         },
         "tabs": {
             "teachers": "Teachers",

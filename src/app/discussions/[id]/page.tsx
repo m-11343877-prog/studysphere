@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
-import { ChevronLeft, Loader2, Shield } from 'lucide-react';
+import { ChevronLeft, Loader2, Shield, ChevronUp } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import type { Discussion, DiscussionMessage } from '@/lib/types';
 import { useAuth } from '@/contexts/auth-context';
@@ -99,6 +99,7 @@ export default function DiscussionDetailPage() {
                 <AvatarImage src={author.avatarUrl} alt={author.name} />
                 <AvatarFallback>{author.name.charAt(0)}</AvatarFallback>
                 </Avatar>
+                <Badge variant="outline" className="text-xs font-bold"><ChevronUp className="mr-1 h-3 w-3"/>{author.level}</Badge>
                 <span className="font-medium text-foreground">{author.name}</span>
             </Link>
             {author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
@@ -120,6 +121,7 @@ export default function DiscussionDetailPage() {
             </Link>
             <div className="flex-1">
                 <div className="flex items-baseline gap-2">
+                <Badge variant="outline" className="text-xs font-bold"><ChevronUp className="mr-1 h-3 w-3"/>{message.author.level}</Badge>
                 <Link href={`/profile/${message.author.id}`} className="font-semibold hover:underline">{message.author.name}</Link>
                 {message.author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
                 {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}

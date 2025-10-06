@@ -12,7 +12,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '@/contexts/auth-context';
 import { addCommentAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, Shield } from 'lucide-react';
+import { Loader2, Shield, ChevronUp } from 'lucide-react';
 import { Badge } from './ui/badge';
 
 type CommentSectionProps = {
@@ -83,6 +83,7 @@ export default function CommentSection({ comments, postId, onCommentPosted }: Co
                 </Link>
                 <div className="flex-1">
                   <div className="flex items-baseline gap-2">
+                    <Badge variant="outline" className="text-xs font-bold"><ChevronUp className="mr-1 h-3 w-3"/>{comment.author.level}</Badge>
                     <Link href={`/profile/${comment.author.id}`} className="font-semibold hover:underline">{comment.author.name}</Link>
                     {comment.author.role === 'admin' && <Badge className="admin-badge"><Shield className="mr-1 h-3 w-3" />Admin</Badge>}
                     {displayRole && <Badge variant="outline" className="text-xs capitalize">{displayRole}</Badge>}

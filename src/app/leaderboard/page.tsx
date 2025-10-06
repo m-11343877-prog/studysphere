@@ -21,7 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Trophy, Award, Loader2, Gift, Clock } from "lucide-react";
+import { Trophy, Award, Loader2, Gift, Clock, ChevronUp } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const LeaderboardTable = ({ users }: { users: User[] }) => {
@@ -46,7 +46,8 @@ const LeaderboardTable = ({ users }: { users: User[] }) => {
         <TableRow>
           <TableHead className="w-[80px] text-center">{t('leaderboard.columns.rank')}</TableHead>
           <TableHead>{t('leaderboard.columns.user')}</TableHead>
-          <TableHead className="text-center">{t('leaderboard.columns.points')}</TableHead>
+          <TableHead className="text-center">Level</TableHead>
+          <TableHead className="text-center">{t('leaderboard.columns.exp')}</TableHead>
           <TableHead className="text-right">Weekly Reward</TableHead>
         </TableRow>
       </TableHeader>
@@ -78,9 +79,15 @@ const LeaderboardTable = ({ users }: { users: User[] }) => {
                 </div>
               </TableCell>
               <TableCell className="text-center">
+                 <div className="flex items-center justify-center gap-2">
+                  <ChevronUp className="h-5 w-5 text-primary" />
+                  <span className="font-bold text-lg">{user.level}</span>
+                </div>
+              </TableCell>
+              <TableCell className="text-center">
                 <div className="flex items-center justify-center gap-2">
                   <Award className="h-5 w-5 text-yellow-500" />
-                  <span className="font-bold text-lg">{user.points.toLocaleString()}</span>
+                  <span className="font-bold text-lg">{user.exp.toLocaleString()}</span>
                 </div>
               </TableCell>
               <TableCell className="text-right">
@@ -119,7 +126,7 @@ const CountdownTimer = () => {
             const dayOfWeek = now.getDay(); // Sunday is 0, Monday is 1, etc.
             const daysUntilMonday = (1 - dayOfWeek + 7) % 7;
             
-            if (daysUntilMonday === 0 && now.getHours() >= 0) { // If it's Monday but after midnight
+            if (daysUntilMonday === 0 && now.getTime() > nextMonday.getTime()) {
                  nextMonday.setDate(now.getDate() + 7);
             } else {
                 nextMonday.setDate(now.getDate() + daysUntilMonday);
@@ -198,8 +205,8 @@ export default function LeaderboardPage() {
     fetchUsers();
   }, []);
 
-  const teachers = users.filter(u => u.role === 'teacher');
-  const students = users.filter(u => u.role === 'student');
+  const teachers = users.filter(u => u.role === 'teacher' || u.baseRole === 'teacher');
+  const students = users.filter(u => u.role === 'student' || u.baseRole === 'student');
 
 
   return (

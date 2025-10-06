@@ -24,6 +24,7 @@ import {
 } from 'firebase/firestore';
 import type { Post, User, Discussion, DiscussionMessage, Comment, TeacherApplication } from './types';
 import { notFound } from 'next/navigation';
+import { calculateLevel } from './level-system';
 
 // Helper to convert Firestore Timestamps to serializable ISO strings
 const formatTimestamps = (obj: any): any => {
@@ -72,7 +73,7 @@ export async function getUser(uid: string): Promise<User | null> {
 
 export async function getUsers(): Promise<User[]> {
     const usersCol = collection(db, 'users');
-    const q = query(usersCol, orderBy('points', 'desc'));
+    const q = query(usersCol, orderBy('exp', 'desc'));
     const snapshot = await getDocs(q);
     const users = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as User));
     return formatTimestamps(users);
@@ -112,6 +113,11 @@ export async function getPost(id: string): Promise<Post | null> {
 }
 
 export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments' | 'likesCount' | 'likers'>): Promise<string> {
+  const userRef = doc(db, 'users', post.authorId);
+
+  const newExp = (post.author.exp || 0) + 100;
+  const newLevel = calculateLevel(newExp);
+
   const postsCol = collection(db, 'posts');
   const newPostData = {
     ...post,
@@ -121,9 +127,10 @@ export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments
   };
   const docRef = await addDoc(postsCol, newPostData);
   
-  const userRef = doc(db, 'users', post.authorId);
   await updateDoc(userRef, {
-    points: increment(10) // Award 10 points for a new post
+    exp: increment(100),
+    level: newLevel,
+    studyBucks: increment(10) // Award 10 studyBucks for a new post
   });
 
   return docRef.id;
@@ -143,10 +150,14 @@ export async function addCommentToPost(data: { postId: string, text: string, aut
         createdAt: serverTimestamp(),
     });
 
-    // 2. Award points to the user for commenting
+    // 2. Award EXP to the user for commenting
     const userRef = doc(db, 'users', data.authorId);
+    const newExp = (data.author.exp || 0) + 20;
+    const newLevel = calculateLevel(newExp);
     batch.update(userRef, {
-        points: increment(1) // Award 1 point for a comment
+        exp: increment(20),
+        level: newLevel,
+        studyBucks: increment(1) // Award 1 studybuck for a comment
     });
 
     await batch.commit();
@@ -165,10 +176,11 @@ export async function deletePost(postId: string, userId: string): Promise<void> 
     // 1. Delete the post document
     batch.delete(postRef);
 
-    // 2. Decrement user points
+    // 2. Decrement user exp and studybucks
     const userRef = doc(db, 'users', userId);
     batch.update(userRef, {
-        points: increment(-10) // Deduct 10 points for deleting a post
+        exp: increment(-100),
+        studyBucks: increment(-10) // Deduct 10 for deleting a post
     });
     
     // Note: Deleting subcollections (like comments) from the client/server-side SDK is complex.
@@ -199,16 +211,16 @@ export async function updatePostLike(postId: string, userId: string): Promise<vo
             likers: arrayRemove(userId),
             likesCount: increment(-1)
         });
-        // Deduct points from post author
-        batch.update(doc(db, 'users', postData.authorId), { points: increment(-1) });
+        // Deduct from post author
+        batch.update(doc(db, 'users', postData.authorId), { studyBucks: increment(-1) });
     } else {
         // User is liking the post
         batch.update(postRef, {
             likers: arrayUnion(userId),
             likesCount: increment(1)
         });
-        // Award points to post author
-        batch.update(doc(db, 'users', postData.authorId), { points: increment(1) });
+        // Award post author
+        batch.update(doc(db, 'users', postData.authorId), { studyBucks: increment(1) });
     }
 
     await batch.commit();
@@ -265,10 +277,14 @@ export async function createDiscussion(data: { title: string; category: string; 
         createdAt: serverTimestamp(),
     });
     
-    // 3. Award points to the user
+    // 3. Award EXP to the user
     const userRef = doc(db, 'users', data.author.id);
+    const newExp = (data.author.exp || 0) + 50;
+    const newLevel = calculateLevel(newExp);
     batch.update(userRef, {
-        points: increment(5) // Award 5 points for starting a discussion
+        exp: increment(50),
+        level: newLevel,
+        studyBucks: increment(5) // Award 5 studybucks for starting a discussion
     });
 
 
@@ -294,10 +310,14 @@ export async function addReplyToDiscussion(data: { discussionId: string; text: s
         lastActivity: serverTimestamp(),
     });
     
-    // 3. Award points to the user
+    // 3. Award EXP to the user
     const userRef = doc(db, 'users', data.author.id);
+    const newExp = (data.author.exp || 0) + 20;
+    const newLevel = calculateLevel(newExp);
     batch.update(userRef, {
-        points: increment(2) // Award 2 points for a reply
+        exp: increment(20),
+        level: newLevel,
+        studyBucks: increment(2) // Award 2 studybucks for a reply
     });
 
     await batch.commit();
@@ -385,11 +405,10 @@ export async function purchaseItem(userId: string, itemId: string, itemPrice: nu
             }
 
             const userData = userDoc.data();
-            const currentPoints = userData.points || 0;
-            const costInPoints = itemPrice * 10;
+            const currentStudyBucks = userData.studyBucks || 0;
 
-            if (currentPoints < costInPoints) {
-                throw new Error("Not enough points to purchase this item.");
+            if (currentStudyBucks < itemPrice) {
+                throw new Error("Not enough StudyBucks to purchase this item.");
             }
             
             const inventory = userData.inventory || [];
@@ -398,7 +417,7 @@ export async function purchaseItem(userId: string, itemId: string, itemPrice: nu
             }
 
             transaction.update(userRef, {
-                points: increment(-costInPoints),
+                studyBucks: increment(-itemPrice),
                 inventory: arrayUnion(itemId)
             });
         });

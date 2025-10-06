@@ -17,6 +17,7 @@ import {
   Users,
   GraduationCap,
   CircleDollarSign,
+  ChevronUp,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -35,6 +36,8 @@ import { useTranslation } from '@/hooks/use-translation';
 import { useAuth } from '@/contexts/auth-context';
 import { cn } from '@/lib/utils';
 import { useSettings } from '@/contexts/settings-context';
+import { Progress } from '../ui/progress';
+import { getLevelProgress } from '@/lib/level-system';
 
 
 export default function Header() {
@@ -83,7 +86,7 @@ export default function Header() {
   }
 
   // If loading or not logged in, render minimal header
-  if (loading || !isLoggedIn) {
+  if (loading || !isLoggedIn || !user) {
       return (
         <header className="sticky top-0 z-40 w-full border-b bg-card/80 px-4 backdrop-blur-sm sm:px-6 h-[60px] flex items-center shadow-sm">
              <Link href="/about" className="flex items-center gap-2">
@@ -101,6 +104,8 @@ export default function Header() {
     { href: "/people", label: t('header.people'), icon: Users },
     { href: "/about", label: t('header.about'), icon: Info },
   ];
+
+  const levelProgress = getLevelProgress(user.exp);
 
 
   return (
@@ -145,9 +150,16 @@ export default function Header() {
       </div>
 
       <div className="ml-auto flex items-center gap-4">
+        <div className="flex items-center gap-3 rounded-full bg-muted/50 px-3 py-1.5 text-sm font-medium">
+            <div className="flex items-center gap-2">
+                <ChevronUp className="h-5 w-5 text-primary" />
+                <span className="font-semibold">{user.level}</span>
+            </div>
+            <Progress value={levelProgress.progressPercentage} className="w-20 h-1.5" />
+        </div>
         <Link href="/shop" className="flex items-center gap-2 rounded-full bg-muted/50 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted">
             <CircleDollarSign className="h-5 w-5 text-yellow-500" />
-            <span className="font-semibold">{Math.floor((user?.points ?? 0) / 10)}</span>
+            <span className="font-semibold">{user.studyBucks}</span>
             <span className="text-muted-foreground">StudyBucks</span>
         </Link>
         <Button variant="outline" size="sm" asChild>

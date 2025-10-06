@@ -28,7 +28,7 @@ export default function ShopPage() {
     const { toast } = useToast();
     const [isPurchasing, setIsPurchasing] = useState<string | null>(null);
 
-    const userStudyBucks = Math.floor((user?.points || 0) / 10);
+    const userStudyBucks = user?.studyBucks || 0;
     const userInventory = user?.inventory || [];
 
     const handlePurchase = async (item: ShopItem) => {
@@ -51,10 +51,9 @@ export default function ShopPage() {
             });
             
             // Optimistically update user context
-            const costInPoints = item.price * 10;
             const updatedUser = {
                 ...user,
-                points: (user.points || 0) - costInPoints,
+                studyBucks: user.studyBucks - item.price,
                 inventory: [...userInventory, item.id],
             };
             updateUser(updatedUser);

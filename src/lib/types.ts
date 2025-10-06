@@ -9,7 +9,9 @@ export type User = {
   avatarUrl: string;
   role: 'student' | 'teacher' | 'admin';
   baseRole?: 'student' | 'teacher'; // For admins, what was their original role?
-  points: number;
+  level: number;
+  exp: number;
+  studyBucks: number;
   school?: string;
   aboutMe?: string;
   interests?: string[];

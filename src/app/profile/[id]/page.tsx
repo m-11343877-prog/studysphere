@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, FileText, Gem, Award, Shield, UserX, Trash2 } from "lucide-react";
+import { Loader2, FileText, Gem, Award, Shield, UserX, Trash2, ChevronUp } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -38,6 +38,8 @@ import { cn } from "@/lib/utils";
 import { format } from 'date-fns';
 import { useToast } from "@/hooks/use-toast";
 import { shopItems } from "@/lib/shop-items";
+import { Progress } from "@/components/ui/progress";
+import { getLevelProgress } from "@/lib/level-system";
 
 // SVG Icons
 const CameraIcon = () => (
@@ -273,6 +275,7 @@ export default function ProfilePage() {
   const userAwards = (profileUser.awards || []).map(id => awardsMap[id]).filter(Boolean);
 
   const displayRole = profileUser.role === 'admin' ? profileUser.baseRole : profileUser.role;
+  const levelProgress = getLevelProgress(profileUser.exp);
 
   return (
     <div className={cn("min-h-screen", theme === 'dark' ? 'dark' : '')}>
@@ -322,6 +325,7 @@ export default function ProfilePage() {
               <div className="flex justify-between items-start mb-6">
                 <div>
                     <div className="flex items-center gap-3 mb-1">
+                        <Badge variant="outline" className="text-lg font-bold border-primary text-primary"><ChevronUp className="mr-1"/>{profileUser.level}</Badge>
                         <h1 className="text-2xl font-bold text-foreground">
                             {profileUser.displayName}
                         </h1>
@@ -366,13 +370,22 @@ export default function ProfilePage() {
                     )}
                 </div>
               </div>
+
+              <div className="space-y-2 mb-6">
+                <div className="flex justify-between text-sm font-medium text-muted-foreground">
+                    <span>Level {profileUser.level}</span>
+                    <span>{levelProgress.currentLevelExp.toLocaleString()} / {levelProgress.expForNext.toLocaleString()} EXP</span>
+                    <span>Level {profileUser.level + 1}</span>
+                </div>
+                <Progress value={levelProgress.progressPercentage} />
+              </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-muted/50 rounded-xl p-4 text-center">
                   <div className="text-2xl font-bold text-primary mb-1">
-                    {profileUser.points}
+                    {profileUser.studyBucks}
                   </div>
-                  <div className="text-sm text-muted-foreground">Points</div>
+                  <div className="text-sm text-muted-foreground">StudyBucks</div>
                 </div>
                 <div className="bg-muted/50 rounded-xl p-4 text-center">
                   <div className="text-2xl font-bold text-green-600 dark:text-green-400 mb-1">
