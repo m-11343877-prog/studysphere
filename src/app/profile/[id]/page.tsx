@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PostCard from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, FileText, Gem, Award, Shield, UserX, Trash2, ChevronUp } from "lucide-react";
+import { Loader2, FileText, Gem, Award, Shield, UserX, Trash2 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useAuth } from "@/contexts/auth-context";
 import {
@@ -325,7 +325,7 @@ export default function ProfilePage() {
               <div className="flex justify-between items-start mb-6">
                 <div>
                     <div className="flex items-center gap-3 mb-1">
-                        <Badge variant="outline" className="text-lg font-bold border-primary text-primary"><ChevronUp className="mr-1"/>{profileUser.level}</Badge>
+                        <Badge variant="outline" className="text-lg font-bold border-primary text-primary">{profileUser.level}</Badge>
                         <h1 className="text-2xl font-bold text-foreground">
                             {profileUser.displayName}
                         </h1>
@@ -383,9 +383,9 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-muted/50 rounded-xl p-4 text-center">
                   <div className="text-2xl font-bold text-primary mb-1">
-                    {profileUser.studyBucks}
+                    {profileUser.exp.toLocaleString()}
                   </div>
-                  <div className="text-sm text-muted-foreground">StudyBucks</div>
+                  <div className="text-sm text-muted-foreground">EXP</div>
                 </div>
                 <div className="bg-muted/50 rounded-xl p-4 text-center">
                   <div className="text-2xl font-bold text-green-600 dark:text-green-400 mb-1">
