@@ -281,7 +281,7 @@
             "rank": "Rank",
             "user": "User",
             "role": "Role",
-            "exp": "EXP"
+            "points": "Points"
         },
         "tabs": {
             "teachers": "Teachers",

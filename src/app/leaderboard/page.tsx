@@ -47,7 +47,7 @@ const LeaderboardTable = ({ users }: { users: User[] }) => {
           <TableHead className="w-[80px] text-center">{t('leaderboard.columns.rank')}</TableHead>
           <TableHead>{t('leaderboard.columns.user')}</TableHead>
           <TableHead className="text-center">Level</TableHead>
-          <TableHead className="text-center">{t('leaderboard.columns.exp')}</TableHead>
+          <TableHead className="text-center">{t('leaderboard.columns.points')}</TableHead>
           <TableHead className="text-right">Weekly Reward</TableHead>
         </TableRow>
       </TableHeader>
@@ -80,14 +80,13 @@ const LeaderboardTable = ({ users }: { users: User[] }) => {
               </TableCell>
               <TableCell className="text-center">
                  <div className="flex items-center justify-center gap-2">
-                  <ChevronUp className="h-5 w-5 text-primary" />
                   <span className="font-bold text-lg">{user.level}</span>
                 </div>
               </TableCell>
               <TableCell className="text-center">
                 <div className="flex items-center justify-center gap-2">
                   <Award className="h-5 w-5 text-yellow-500" />
-                  <span className="font-bold text-lg">{user.exp.toLocaleString()}</span>
+                  <span className="font-bold text-lg">{(user.points || 0).toLocaleString()}</span>
                 </div>
               </TableCell>
               <TableCell className="text-right">
@@ -172,7 +171,7 @@ const CountdownTimer = () => {
             <CardHeader className="items-center text-center">
                 <CardTitle>Weekly Rewards Countdown</CardTitle>
                 <CardDescription>
-                    Rewards are distributed every Monday. Top 3 users win StudyBucks and top performers get an exclusive badge!
+                    Rewards are distributed every Monday. Top 3 users win StudyBucks and an exclusive badge!
                 </CardDescription>
             </CardHeader>
             <CardContent>

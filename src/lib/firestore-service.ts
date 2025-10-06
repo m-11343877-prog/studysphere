@@ -73,7 +73,7 @@ export async function getUser(uid: string): Promise<User | null> {
 
 export async function getUsers(): Promise<User[]> {
     const usersCol = collection(db, 'users');
-    const q = query(usersCol, orderBy('exp', 'desc'));
+    const q = query(usersCol, orderBy('points', 'desc'));
     const snapshot = await getDocs(q);
     const users = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as User));
     return formatTimestamps(users);
@@ -129,6 +129,7 @@ export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments
   
   await updateDoc(userRef, {
     exp: increment(100),
+    points: increment(100),
     level: newLevel,
     studyBucks: increment(10) // Award 10 studyBucks for a new post
   });
@@ -156,6 +157,7 @@ export async function addCommentToPost(data: { postId: string, text: string, aut
     const newLevel = calculateLevel(newExp);
     batch.update(userRef, {
         exp: increment(20),
+        points: increment(20),
         level: newLevel,
         studyBucks: increment(1) // Award 1 studybuck for a comment
     });
@@ -180,6 +182,7 @@ export async function deletePost(postId: string, userId: string): Promise<void> 
     const userRef = doc(db, 'users', userId);
     batch.update(userRef, {
         exp: increment(-100),
+        points: increment(-100),
         studyBucks: increment(-10) // Deduct 10 for deleting a post
     });
     
@@ -283,6 +286,7 @@ export async function createDiscussion(data: { title: string; category: string; 
     const newLevel = calculateLevel(newExp);
     batch.update(userRef, {
         exp: increment(50),
+        points: increment(50),
         level: newLevel,
         studyBucks: increment(5) // Award 5 studybucks for starting a discussion
     });
@@ -316,6 +320,7 @@ export async function addReplyToDiscussion(data: { discussionId: string; text: s
     const newLevel = calculateLevel(newExp);
     batch.update(userRef, {
         exp: increment(20),
+        points: increment(20),
         level: newLevel,
         studyBucks: increment(2) // Award 2 studybucks for a reply
     });

@@ -11,6 +11,7 @@ export type User = {
   baseRole?: 'student' | 'teacher'; // For admins, what was their original role?
   level: number;
   exp: number;
+  points: number;
   studyBucks: number;
   school?: string;
   aboutMe?: string;
