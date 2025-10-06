@@ -114,64 +114,84 @@ export async function getPost(id: string): Promise<Post | null> {
 
 export async function createPost(post: Omit<Post, 'id' | 'createdAt' | 'comments' | 'likesCount' | 'likers'>): Promise<string> {
   const userRef = doc(db, 'users', post.authorId);
-  const userSnap = await getDoc(userRef);
-  if (!userSnap.exists()) {
-    throw new Error("Author not found");
-  }
-  const authorData = userSnap.data() as User;
+  
+  const postRef = doc(collection(db, 'posts'));
 
-  const batch = writeBatch(db);
+  await runTransaction(db, async (transaction) => {
+    const userSnap = await transaction.get(userRef);
+    if (!userSnap.exists()) {
+      throw new Error("Author not found");
+    }
+    const authorData = userSnap.data() as User;
+    
+    // 1. Create the new post document
+    const newPostData = {
+      ...post,
+      createdAt: serverTimestamp(),
+      likesCount: 0,
+      likers: [],
+    };
+    transaction.set(postRef, newPostData);
+    
+    // 2. Award EXP and Points to the author for creating a post
+    const oldLevel = authorData.level || 1;
+    const newExp = (authorData.exp || 0) + 100;
+    const newLevel = calculateLevel(newExp);
+    
+    const updates: Partial<User> = {
+      exp: increment(100),
+      points: increment(100),
+      level: newLevel,
+    };
 
-  // 1. Create the new post document
-  const postsCol = collection(db, 'posts');
-  const newPostData = {
-    ...post,
-    createdAt: serverTimestamp(),
-    likesCount: 0,
-    likers: [],
-  };
-  const postRef = doc(postsCol);
-  batch.set(postRef, newPostData);
-
-  // 2. Award EXP and Points to the author for creating a post
-  const newExp = (authorData.exp || 0) + 100;
-  const newLevel = calculateLevel(newExp);
-  batch.update(userRef, {
-    exp: increment(100),
-    points: increment(100), // Also increment points
-    level: newLevel,
+    if (newLevel > oldLevel) {
+      updates.studyBucks = increment(newLevel * 5);
+    }
+    
+    transaction.update(userRef, updates);
   });
-
-  await batch.commit();
-
+  
   return postRef.id;
 }
 
 
 export async function addCommentToPost(data: { postId: string, text: string, author: User, authorId: string }): Promise<void> {
-    const batch = writeBatch(db);
     const postRef = doc(db, 'posts', data.postId);
-
-    // 1. Add new comment to the comments subcollection
-    const commentRef = doc(collection(postRef, 'comments'));
-    batch.set(commentRef, {
-        author: data.author,
-        authorId: data.authorId,
-        text: data.text,
-        createdAt: serverTimestamp(),
-    });
-
-    // 2. Award EXP and Points to the user for commenting
     const userRef = doc(db, 'users', data.authorId);
-    const newExp = (data.author.exp || 0) + 20;
-    const newLevel = calculateLevel(newExp);
-    batch.update(userRef, {
-        exp: increment(20),
-        points: increment(20),
-        level: newLevel,
-    });
+    
+    await runTransaction(db, async (transaction) => {
+        const userSnap = await transaction.get(userRef);
+        if (!userSnap.exists()) {
+            throw new Error("Author not found");
+        }
+        const authorData = userSnap.data() as User;
 
-    await batch.commit();
+        // 1. Add new comment to the comments subcollection
+        const commentRef = doc(collection(postRef, 'comments'));
+        transaction.set(commentRef, {
+            author: data.author,
+            authorId: data.authorId,
+            text: data.text,
+            createdAt: serverTimestamp(),
+        });
+
+        // 2. Award EXP and Points to the user for commenting
+        const oldLevel = authorData.level || 1;
+        const newExp = (authorData.exp || 0) + 20;
+        const newLevel = calculateLevel(newExp);
+
+        const updates: Partial<User> = {
+            exp: increment(20),
+            points: increment(20),
+            level: newLevel,
+        };
+
+        if (newLevel > oldLevel) {
+            updates.studyBucks = increment(newLevel * 5);
+        }
+
+        transaction.update(userRef, updates);
+    });
 }
 
 export async function deletePost(postId: string, userId: string): Promise<void> {
@@ -229,12 +249,18 @@ export async function updatePostLike(postId: string, userId: string): Promise<vo
                 likesCount: increment(-1)
             });
             // Deduct EXP and points from post author
+            const oldLevel = postAuthorData.level || 1;
             const newExp = (postAuthorData.exp || 0) - 20;
-            transaction.update(postAuthorRef, { 
+            const newLevel = calculateLevel(newExp);
+
+            const updates: Partial<User> = {
                 exp: increment(-20),
                 points: increment(-20),
-                level: calculateLevel(newExp)
-            });
+                level: newLevel
+            };
+            
+            transaction.update(postAuthorRef, updates);
+
         } else {
             // User is liking the post
             transaction.update(postRef, {
@@ -242,12 +268,21 @@ export async function updatePostLike(postId: string, userId: string): Promise<vo
                 likesCount: increment(1)
             });
             // Award EXP and points to post author
+            const oldLevel = postAuthorData.level || 1;
             const newExp = (postAuthorData.exp || 0) + 20;
-            transaction.update(postAuthorRef, { 
+            const newLevel = calculateLevel(newExp);
+            
+            const updates: Partial<User> = {
                 exp: increment(20),
                 points: increment(20),
-                level: calculateLevel(newExp)
-            });
+                level: newLevel
+            };
+            
+            if (newLevel > oldLevel) {
+              updates.studyBucks = increment(newLevel * 5);
+            }
+
+            transaction.update(postAuthorRef, updates);
         }
     });
 }
@@ -279,74 +314,100 @@ export async function getDiscussion(id: string): Promise<Discussion | null> {
 }
 
 export async function createDiscussion(data: { title: string; category: string; message: string; author: User; }): Promise<string> {
-    const batch = writeBatch(db);
-
-    // 1. Create the main discussion document
     const discussionRef = doc(collection(db, 'discussions'));
-    batch.set(discussionRef, {
-        title: data.title,
-        category: data.category,
-        author: data.author,
-        createdAt: serverTimestamp(),
-        lastActivity: serverTimestamp(),
-        messageCount: 1,
-        votes: 0,
-        upvoters: [],
-        downvoters: [],
-    });
+    
+    await runTransaction(db, async (transaction) => {
+        const userRef = doc(db, 'users', data.author.id);
+        const userSnap = await transaction.get(userRef);
+        if (!userSnap.exists()) {
+            throw new Error("Author not found");
+        }
+        const authorData = userSnap.data() as User;
+        
+        // 1. Create the main discussion document
+        transaction.set(discussionRef, {
+            title: data.title,
+            category: data.category,
+            author: data.author,
+            createdAt: serverTimestamp(),
+            lastActivity: serverTimestamp(),
+            messageCount: 1,
+            votes: 0,
+            upvoters: [],
+            downvoters: [],
+        });
 
-    // 2. Create the first message in the messages subcollection
-    const messageRef = doc(collection(discussionRef, 'messages'));
-    batch.set(messageRef, {
-        author: data.author,
-        text: data.message,
-        createdAt: serverTimestamp(),
+        // 2. Create the first message in the messages subcollection
+        const messageRef = doc(collection(discussionRef, 'messages'));
+        transaction.set(messageRef, {
+            author: data.author,
+            text: data.message,
+            createdAt: serverTimestamp(),
+        });
+        
+        // 3. Award EXP and Points to the user
+        const oldLevel = authorData.level || 1;
+        const newExp = (authorData.exp || 0) + 100;
+        const newLevel = calculateLevel(newExp);
+        
+        const updates: Partial<User> = {
+            exp: increment(100),
+            points: increment(100),
+            level: newLevel,
+        };
+
+        if (newLevel > oldLevel) {
+            updates.studyBucks = increment(newLevel * 5);
+        }
+        
+        transaction.update(userRef, updates);
     });
     
-    // 3. Award EXP and Points to the user
-    const userRef = doc(db, 'users', data.author.id);
-    const newExp = (data.author.exp || 0) + 100;
-    const newLevel = calculateLevel(newExp);
-    batch.update(userRef, {
-        exp: increment(100),
-        points: increment(100),
-        level: newLevel,
-    });
-
-
-    await batch.commit();
     return discussionRef.id;
 }
 
 export async function addReplyToDiscussion(data: { discussionId: string; text: string; author: User; }): Promise<void> {
-    const batch = writeBatch(db);
     const discussionRef = doc(db, 'discussions', data.discussionId);
-
-    // 1. Add new message to the messages subcollection
-    const messageRef = doc(collection(discussionRef, 'messages'));
-    batch.set(messageRef, {
-        author: data.author,
-        text: data.text,
-        createdAt: serverTimestamp(),
-    });
-
-    // 2. Update the parent discussion document
-    batch.update(discussionRef, {
-        messageCount: increment(1),
-        lastActivity: serverTimestamp(),
-    });
-    
-    // 3. Award EXP and Points to the user for replying
     const userRef = doc(db, 'users', data.author.id);
-    const newExp = (data.author.exp || 0) + 20;
-    const newLevel = calculateLevel(newExp);
-    batch.update(userRef, {
-        exp: increment(20),
-        points: increment(20),
-        level: newLevel,
-    });
+    
+    await runTransaction(db, async (transaction) => {
+        const userSnap = await transaction.get(userRef);
+        if (!userSnap.exists()) {
+            throw new Error("Author not found");
+        }
+        const authorData = userSnap.data() as User;
 
-    await batch.commit();
+        // 1. Add new message to the messages subcollection
+        const messageRef = doc(collection(discussionRef, 'messages'));
+        transaction.set(messageRef, {
+            author: data.author,
+            text: data.text,
+            createdAt: serverTimestamp(),
+        });
+
+        // 2. Update the parent discussion document
+        transaction.update(discussionRef, {
+            messageCount: increment(1),
+            lastActivity: serverTimestamp(),
+        });
+        
+        // 3. Award EXP and Points to the user for replying
+        const oldLevel = authorData.level || 1;
+        const newExp = (authorData.exp || 0) + 20;
+        const newLevel = calculateLevel(newExp);
+        
+        const updates: Partial<User> = {
+            exp: increment(20),
+            points: increment(20),
+            level: newLevel,
+        };
+
+        if (newLevel > oldLevel) {
+            updates.studyBucks = increment(newLevel * 5);
+        }
+        
+        transaction.update(userRef, updates);
+    });
 }
 
 
@@ -381,26 +442,41 @@ export async function updateDiscussionVote(discussionId: string, userId: string,
         let voteChange = 0;
 
         // Award voter 10 EXP for the action
-        const newVoterExp = (voterData.exp || 0) + 10;
-        transaction.update(voterRef, {
+        const voterOldLevel = voterData.level || 1;
+        const voterNewExp = (voterData.exp || 0) + 10;
+        const voterNewLevel = calculateLevel(voterNewExp);
+
+        const voterUpdates: Partial<User> = {
             exp: increment(10),
             points: increment(10),
-            level: calculateLevel(newVoterExp)
-        });
+            level: voterNewLevel,
+        };
+
+        if (voterNewLevel > voterOldLevel) {
+            voterUpdates.studyBucks = increment(voterNewLevel * 5);
+        }
+        transaction.update(voterRef, voterUpdates);
+
 
         if (voteType === 'upvote') {
             if (userHasUpvoted) { // User is removing their upvote
                 transaction.update(discussionRef, { upvoters: arrayRemove(userId) });
                 voteChange = -1;
                 // Deduct EXP from author
-                const newAuthorExp = (authorData.exp || 0) - 10;
-                transaction.update(authorRef, { exp: increment(-10), points: increment(-10), level: calculateLevel(newAuthorExp) });
+                const authorUpdates: Partial<User> = { exp: increment(-10), points: increment(-10) };
+                transaction.update(authorRef, authorUpdates);
             } else { // User is adding an upvote
                 transaction.update(discussionRef, { upvoters: arrayUnion(userId) });
                 voteChange = 1;
                 // Award EXP to author
-                const newAuthorExp = (authorData.exp || 0) + 10;
-                transaction.update(authorRef, { exp: increment(10), points: increment(10), level: calculateLevel(newAuthorExp) });
+                const authorOldLevel = authorData.level || 1;
+                const authorNewExp = (authorData.exp || 0) + 10;
+                const authorNewLevel = calculateLevel(authorNewExp);
+                const authorUpdates: Partial<User> = { exp: increment(10), points: increment(10), level: authorNewLevel };
+                if (authorNewLevel > authorOldLevel) {
+                    authorUpdates.studyBucks = increment(authorNewLevel * 5);
+                }
+                transaction.update(authorRef, authorUpdates);
 
                 if (userHasDownvoted) { // User is changing from downvote to upvote
                     transaction.update(discussionRef, { downvoters: arrayRemove(userId) });
@@ -417,9 +493,9 @@ export async function updateDiscussionVote(discussionId: string, userId: string,
                 if (userHasUpvoted) { // User is changing from upvote to downvote
                     transaction.update(discussionRef, { upvoters: arrayRemove(userId) });
                     voteChange = -2;
-                    // Deduct EXP from author
-                    const newAuthorExp = (authorData.exp || 0) - 10;
-                    transaction.update(authorRef, { exp: increment(-10), points: increment(-10), level: calculateLevel(newAuthorExp) });
+                    // Deduct EXP from author, no points deduction for downvote change
+                    const authorUpdates: Partial<User> = { exp: increment(-10) };
+                    transaction.update(authorRef, authorUpdates);
                 }
             }
         }
