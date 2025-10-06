@@ -85,7 +85,7 @@ export default function LoginPage() {
 
         setIsSignupLoading(true);
 
-        const isTeacher = !signupEmail.endsWith('@moe-dl.edu.my');
+        const isTeacher = signupEmail.startsWith('g-') || !signupEmail.endsWith('@moe-dl.edu.my');
         
         const { success, error } = await signup(signupEmail, signupPassword, { 
             name: signupFullName, 
