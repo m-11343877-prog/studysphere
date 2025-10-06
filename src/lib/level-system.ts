@@ -15,10 +15,8 @@ export const getTotalExpForLevel = (level: number): number => {
 
 // Calculates a user's current level based on their total EXP.
 export const calculateLevel = (exp: number): number => {
-  if (exp < 500) return 1;
-  // This formula is derived from reverse-engineering the getTotalExpForLevel function.
-  // It solves the quadratic equation for the level.
-  return Math.floor(1 + (Math.sqrt(1 + 8 * exp / 500) - 1) / 2);
+  // Always return level 1 as requested.
+  return 1;
 };
 
 // Calculates the user's progress towards the next level.
